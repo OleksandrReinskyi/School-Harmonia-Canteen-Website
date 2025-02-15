@@ -1,4 +1,4 @@
-import {formatData} from "./Utils/helpers.js"
+import {formatData} from "../../helpers/Helpers.js"
 //Adding menu info on page 
 
 
@@ -24,6 +24,8 @@ function renderWarning(info){
     
     `
 }
+
+
 
 function renderMenuInfo(info){
     return `

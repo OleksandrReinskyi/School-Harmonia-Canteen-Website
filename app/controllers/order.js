@@ -1,5 +1,5 @@
 import { SQLUserType } from "../helpers/data.js";
-import { successMessage, unforseenError } from "../helpers/ErrorMessages.js";
+import { successMessage, timeError, unforseenError } from "../helpers/ErrorMessages.js";
 import { timeCheck } from "../helpers/Helpers.js";
 import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
 import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherAdminRequest } from "../services/order.js";
@@ -53,14 +53,16 @@ export async function requestFromUser(req,res){
         query = insertOrder;
     }
     try{
-        timeCheck(body.day,body.month,body.year)
+        if(!timeCheck(body.day,body.month,body.year)){
+            throw timeError;
+        }
         if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
             handleTeacherAdminRequest(body,query);
         }else if(info.user_type == SQLUserType.pupil){
             handleStudentRequest(info.id,body,query)
         }
 
-        message = successMessage.message
+        message = successMessage
         res.statusCode = 200;
     } 
     catch(e){

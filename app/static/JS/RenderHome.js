@@ -1,4 +1,4 @@
-import {formatData} from "./Utils/helpers.js"
+import {formatData} from "../../helpers/Helpers.js"
 
 const table = document.querySelector("#table__body");
 let currentMonthTag = document.querySelector("#current__month");

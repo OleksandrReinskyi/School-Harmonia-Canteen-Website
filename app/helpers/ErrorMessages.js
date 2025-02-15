@@ -18,3 +18,4 @@ export let unforseenError = new Error("Йой, сталася непередба
 export let userTypeError = new Error("Такого типу користувача не існує!")
 export let accessError = new Error("У вас немає доступу до даної сторінки!")
 export let successMessage = "Ваш запит успішно опрацьовано!"
+export let invalidPasswordError = new Error("Неправильний пароль!")

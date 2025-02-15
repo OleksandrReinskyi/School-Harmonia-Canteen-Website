@@ -1,4 +1,4 @@
-import { formatData } from "../Utils/Helpers.js";
+import { formatData } from "../../../helpers/Helpers.js";
 /**
  * Rendering data about the menu that is already in DB 
  */

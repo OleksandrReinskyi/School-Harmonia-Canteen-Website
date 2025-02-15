@@ -28,27 +28,31 @@ async function connectServer(app){
 
     
 
-    // app.use("static/:file",(req,res)=>{
-    //     let MIMEType = mimeTypes[req.params.file.split(".")[1]];
-    //     let base = path.join(__dirname,"static");
-    //     console.log(base)
-    //     let filePath = path.resolve(base,req.params.dir,req.params.file);
-    //     console.log(filePath.match("ErrorMessages.js"))
-    //     if (!filePath.startsWith(base) || filePath.match("ErrorMessages.js")) {
-    //         return res.status(403).send(accessError.message);
-    //     }
+    app.use("/static/:file",(req,res)=>{
+        let MIMEType = mimeTypes[req.params.file.split(".")[1]];
+        let base = path.join(__dirname,"static");
+        let filePath = path.resolve(base,req.params.dir,req.params.file);
+        if (!filePath.startsWith(base)) {
+            return res.status(403).send(accessError.message);
+        }
 
-    //     res.set({
-    //         "Content-Type":MIMEType,
-    //     })
-    //     res.sendFile(filePath);
-    // })
+        res.set({
+            "Content-Type":MIMEType,
+        })
+        res.sendFile(filePath);
+    })
 
-    app.use("app/helpers",(req,res)=>{
-        
+    app.get("/helpers/:file",(req,res)=>{
+        let MIMEType = mimeTypes[req.params.file.split(".")[1]];
+        let base = path.join(__dirname,"app/helpers");
+        let filePath = path.resolve(base,req.params.file);
+        res.set({"Content-Type":MIMEType})
+        res.sendFile(filePath)
     })
     
     app.use(express.static("app/static"));
+    
+
     app.listen(process.env.PORT,()=>{
         console.log("Listening on "+process.env.PORT);
     })

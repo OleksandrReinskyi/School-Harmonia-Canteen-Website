@@ -1,5 +1,4 @@
 
-
 async function request(data,type) {
     let options = {
         method:type,
@@ -52,8 +51,7 @@ newIngridient.addEventListener("submit",async (event)=>{
     if(resp.status == 200){
         ingridients.insertAdjacentHTML("beforeend",createIngr(await resp.json()))
     }else{
-        alert("Сталася непередбачувана помилка!")
-        console.log(response.statusText)
+        alert(await resp.text())
     }
 })
 
@@ -135,8 +133,7 @@ async function changeButton(event){
                     name.innerText = data.name;
                     desc.innerText = data.desc
                 }else{
-                    alert("Сталася непередбачувана помилка!")
-                    console.log(response.statusText)
+                    alert(await response.text())
                 
                 }
 

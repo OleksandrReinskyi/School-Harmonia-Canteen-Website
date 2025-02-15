@@ -1,4 +1,4 @@
-import {formatData} from "../Utils/Helpers.js"
+import {formatData} from "../../../helpers/Helpers.js"
 
 let data = window.serverData;
 
