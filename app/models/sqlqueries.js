@@ -45,7 +45,7 @@ export let insertOrder = `INSERT INTO \`order\` (user_id,user_type,_day,_month,_
 
 export let allClasses = `SELECT * FROM class;`;
 
-export let ingridientsInMenu = `SELECT ing.id, ing._name, ing.photo, ing._description
+export let ingridientsInMenu = `SELECT ing.id, ing._name, ing.photo, ming.ingridient_price as price, ming.ingridient_weight as weight
         FROM ingridient as ing 
         LEFT JOIN menu_ingridients as ming ON ing.id = ming.ingridient_id 
         WHERE ming.menu_id IN (SELECT id FROM menu as mn WHERE _day=? AND _month=? AND _year=?)`
@@ -62,11 +62,11 @@ export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year,price) VALUES
 
 export let updateMenu = `UPDATE menu SET _name = ?, price = ? WHERE id = ?;`;
 
-export let createIngridientQuery = "INSERT INTO ingridient (_name,photo,_description) VALUES (?,?,?);"
+export let createIngridientQuery = "INSERT INTO ingridient (_name,photo) VALUES (?,?);"
 
 export let deleteingridientQuery = "DELETE FROM ingridient WHERE id = ?";
 
-export let updateIngridientQuery = "UPDATE ingridient SET _name = ?, _description = ?, photo = ? WHERE id = ?"
+export let updateIngridientQuery = "UPDATE ingridient SET _name = ?, photo = ? WHERE id = ?"
 
 export let dashboardQuery = `SELECT COUNT(ord.id) as "orders", cls._name as "class" FROM \`order\` as ord 
                 RIGHT JOIN pupil as ppl 

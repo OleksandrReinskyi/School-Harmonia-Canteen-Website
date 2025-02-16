@@ -1,7 +1,15 @@
 import { formatData } from "../../../helpers/Helpers.js";
 /**
- * Rendering data about the menu that is already in DB 
+ * Rendering data about the menu that is already in DB.
+ * Ingridients - are the ones that are currently in this menu (meaning they have price and weight fields)
+ * All ingridients - are all the ones that are available in ingridient table (without that fields)
  */
+
+/**
+ * ----- WARNING -----
+ * This script doesn't send all of the changes immediately to server, it sends them in group when user clicks "refresh menu" button.
+ */
+
 let {ingridients,menu,date,allIngridients} = window.serverData;
 let menuCurrent = document.querySelector("#menu__current");
 let menuBody = document.querySelector("#menu__body");
@@ -9,7 +17,23 @@ let menuBody = document.querySelector("#menu__body");
 let normalizedStartIngridients = normalizeData(ingridients);
 let normalizedAllIngridients = normalizeData(allIngridients);
 
-let currentIngridients = [...(Object.keys(normalizedStartIngridients))]; // global object, is not passed to functions
+
+// Contains ids of ingridients in current menu in array. Is not passed to functions
+
+let currentIngridients = {};
+
+for(let i in normalizedStartIngridients){
+    currentIngridients[i] = {
+        price: normalizedStartIngridients[i].price,
+        weight: normalizedStartIngridients[i].weight
+    }
+}
+
+/**
+ * Returns data the next way: {idOfItem:{itsInfo}}
+ * @param {Array} data 
+ * @returns {Object}
+ */
 
 function normalizeData(data){
     let obj = {};
@@ -18,6 +42,10 @@ function normalizeData(data){
     }
     return obj
 }
+
+/**
+ * If there's no menu assigned, redners only menu info with empty values for price and name.
+ */
 
 function renderMenu(){
     if(menu){
@@ -28,85 +56,77 @@ function renderMenu(){
     }
 }
 
+/**
+ * Renders menu info. Price is calculated after based on ingridients price
+ */
 
-function renderMenuInfo({_name = "",price = ""},date){
+function renderMenuInfo({_name = ""},date){
 
     let menuInfo = `<section id="menu__info">
                         <h1 id="info__date">Дата: ${formatData(date.day,date.month,date.year)}</h2>
                         <label for="">
                             Назва:<input type="text" required name="name" id="info__name" value="${_name}"> 
                         </label>
-                        <label for="">
-                            Ціна:<input type="number" required name="price" id="info__price" value="${price}"> 
-                        </label>
+                        <p info__price> Ціна: </p>
                     </section>`
     menuCurrent.insertAdjacentHTML("afterbegin",menuInfo);
 }
 
-function createItem(item){
-    let menuItem = document.createElement("div");
-    menuItem.setAttribute("class","menu__item");
 
-    let itemContainer = document.createElement("div");
-    itemContainer.setAttribute("class","item__container");
 
-    let img = document.createElement("img")
-    img.setAttribute("src","../../"+item.photo)
-    img.setAttribute("class","item__img");
 
-    let itemInfo = document.createElement("div");
-    itemInfo.setAttribute("class","item__info");
 
-    let description = document.createElement("p");
-    description.setAttribute("class","menu__body");
-    description.innerText = item._description;
-
-    let deleteButton = document.createElement("button");
-    deleteButton.setAttribute("class","item__delete");
-    deleteButton.setAttribute("data-itemId",item.id);
-    deleteButton.addEventListener("click",deleteItem);
-    deleteButton.innerText = "Видалити елемент з меню"
-
-    itemInfo.appendChild(description);
-    itemContainer.appendChild(img);
-    itemContainer.appendChild(itemInfo);
-
-    menuItem.appendChild(itemContainer);
-    menuItem.appendChild(deleteButton)
-
-    return menuItem;
+function createItem(item,{price,weight}){
+    return `<div class="menu__item" data-itemid="${item.id}">
+    <div class="item__container">
+        <img src="${item.photo}" alt="" class="item__img">
+        <p class="item__name">${item._name}</p>
+        <form class="item__info">
+            <label> Ціна: <input type="text" required name="price" class="item__price" value="${price}"></label>
+            <label> Вага (у грамах): <input type="text" name="weight" required class="item__weight" value="${weight}"></label>
+        </form>
+        <button class="item__delete" type="button">Видалити елемент з меню</button>
+    </div>
+</div> `;
 }
+
+/**
+ * Renders ingridients present in menu based on information in all ingridients object. If there's also such an ingridient in current menu - renders also its price and weight. 
+ */
 
 function renderBody(){   
     menuBody.innerHTML = "";
-    for(let item of currentIngridients){
-        menuBody.insertAdjacentElement("beforeend",createItem(normalizedAllIngridients[item]))
+    for(let item in currentIngridients){
+        menuBody.insertAdjacentHTML("beforeend",createItem(normalizedAllIngridients[item],currentIngridients[item]))
     }
 }
 
+/**
+ * Deletes item from view and from array. 
+ */
+
 function deleteItem(event){
-    event.preventDefault();
     let target = event.target;
-    let id = target.getAttribute("data-itemid");
     let parent = target.closest(".menu__item");
+    let id = parent.getAttribute("data-itemid");
 
-    let index = currentIngridients.findIndex((item)=>item==id);
-
-    if(index!=-1){
-        currentIngridients.splice(index,1)
+    if(currentIngridients[id]){
+        delete currentIngridients[id];
         parent.remove();
     }
 }
 
+/**
+ * Adds an ingridients to array and to the view. Rerendres the body afterwards
+ */
+
 function updateBody(event){
     event.preventDefault();
     let selectedIngridient = (document.querySelector("#form__ingridients")).value;
-    if((currentIngridients.findIndex(item=>{
-        return Number(item)==Number(selectedIngridient)
-     })) != -1){
+    if(currentIngridients[selectedIngridient]){
         return;
     }
-    currentIngridients.push(selectedIngridient);
+    currentIngridients[selectedIngridient] = {price:0,weight:0};
     renderBody()
 }
 
@@ -121,6 +141,8 @@ async function prepareAndSendRequest(event){
     let nameInputValue = (document.querySelector("#info__name")).value;
     let priceInputValue = (document.querySelector("#info__price")).value;
 
+
+    //Check for menu updates
     
     let updateInfo;
 
@@ -131,39 +153,63 @@ async function prepareAndSendRequest(event){
     }
 
 
+    //Update weight and price 
+
+    document.querySelectorAll(".item__price").forEach((item)=>{
+        let parent = target.closest(".menu__item");
+        let id = parent.getAttribute("data-itemid");
+
+        currentIngridients[i].price = item.value;
+    })
+
+    document.querySelectorAll(".item__weight").forEach((item)=>{
+        let parent = target.closest(".menu__item");
+        let id = parent.getAttribute("data-itemid");
+
+        currentIngridients[i].weight = item.value;
+    })
+
+    //Check for ingridients updates
+
     let deleteObj = {deleteIngridients:[]}
     let insertObj = {insertIngridients:[]}
+    let updateObj = {updateIngridients:[]}
 
     let startIngridients = Object.keys(normalizedStartIngridients);
 
-    for(let i = 0;i<currentIngridients.length;i++){ // checks for new elements (not present in startIngr and present in currIngr)
-        if(normalizedStartIngridients[currentIngridients[i]]){
-            continue;
+    for(let i in currentIngridients){ // checks for new elements (not present in startIngr and present in currIngr)
+        let startItem = normalizedStartIngridients[i];
+        let currentItem = currentIngridients[i];
+        if(startItem){
+            if(startItem.price != currentItem.price || startItem.weight != currentItem.weight){
+                updateObj.updateIngridients.push({id:i,price:currentItem.price,weight:currentItem.weight})
+            }
         }else{
             insertObj.insertIngridients.push(currentIngridients[i]);
         }
     }
 
-    for(let i = 0;i<startIngridients.length;i++){ // cheks for deleted elements (presetn in startIng and not present in currIngr)
-        if(currentIngridients.findIndex((item)=>{return item==startIngridients[i]}) == -1){
-            deleteObj.deleteIngridients.push(startIngridients[i]);
+    for(let i in currentIngridients){ // cheks for deleted elements (presetn in startIng and not present in currIngr)
+        if(Object.keys(currentIngridients).findIndex((item)=>{return item==startIngridients[i]}) == -1){
+            deleteObj.deleteIngridients.push(i);
         }else{
             continue;
         }
     }
 
-    if(updateInfo) await sendRequest(updateInfo,"PUT");
-    if(insertObj.insertIngridients.length!=0) await sendRequest(insertObj,"POST");
-    if(deleteObj.deleteIngridients.length!=0){
-        await sendRequest(deleteObj,"DELETE");
-    }
+    if(updateInfo) await sendRequest(updateInfo,"POST","/menu/menuUpdate");
+
+    if(insertObj.insertIngridients.length!=0) await sendRequest(insertObj,"PUT", "/menu/ingridientsUpdate");
+    if(deleteObj.deleteIngridients.length!=0) await sendRequest(deleteObj,"DELETE", "/menu/ingridientsUpdate");
+    if(updateObj.updateIngridients.length!=0) await sendRequest(updateObj,"POST", "/menu/ingridientsUpdate")
+
 }
 
-async function sendRequest(obj,type) {
+async function sendRequest(obj,type,path) {
     let info = {date:date,menuId: menu.id ? menu.id : null};
     obj.info = info;
 
-    let response = await fetch("/menu",{
+    let response = await fetch(path,{
         method:type,
         body:JSON.stringify(obj),
         headers:{
@@ -171,11 +217,10 @@ async function sendRequest(obj,type) {
         }
     })
     if(response.status != 200){
-        throw new Error(await response.text())
+        alert(await response.text())
     }else{
-        if(type == "PUT" && !menu.id){
+        if(type == "POST" && !menu.id){
             menu.id = await response.text();
-            console.log(menu.id)
         }else{
             alert(await response.text())
         }
@@ -188,10 +233,16 @@ async function sendRequest(obj,type) {
  */
 
 
-let mainForm = document.querySelector("#menu");
+let buttonFormSubmit = document.querySelector("#form__submit");
 let buttonAddIngridient = document.querySelector("#form__add-ingridient");
 
 document.addEventListener("DOMContentLoaded",renderMenu)
 
-mainForm.addEventListener("submit",prepareAndSendRequest)
+buttonFormSubmit.addEventListener("submit",prepareAndSendRequest)
 buttonAddIngridient.addEventListener("click",updateBody)
+
+window.addEventListener("click",(event)=>{
+    if(event.target.classList.contains("item__delete")){
+        deleteItem(event);
+    }
+})

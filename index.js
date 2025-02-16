@@ -38,7 +38,7 @@ app.use("/login",loginRouter)
 app.get("/",errorHandler((req,res,next)=>{
     res.redirect("/login")
 }))
-
+ 
 
 app.use("/home",homeRouter)
 
@@ -57,20 +57,3 @@ app.use("/dashboard", dashboardRouter)
 app.use("/profile",profileRouter)
 
 app.use(errorLogger)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -13,8 +13,15 @@ const router = new express.Router();
 router
 .route("/")
 .get(adminOnly,errorHandler(getMenuUpdatePage))
-.post(adminOnly,errorHandler(updateMenuIngridients))
+
+router
+.route("/menuUpdate")
+.post(adminOnly,errorHandler(updateMenuInfo)) 
+
+router
+.route("/ingridientsUpdate")
+.post(adminOnly,errorHandler(updateMenuIngridients)) 
 .delete(adminOnly,errorHandler(updateMenuIngridients))
-.put(adminOnly,errorHandler(updateMenuInfo))
+.put(adminOnly,errorHandler())
 
 export default router;

@@ -35,12 +35,14 @@ export async function updateMenuIngridients(req,res){
     let ingridients;
     let query;
 
-    if(req.method=="POST"){
+    if(req.method=="PUT"){
         ingridients = req.body.insertIngridients;
         query = insertIngridients
     }else if(req.method=="DELETE"){
         ingridients = req.body.deleteIngridients;
         query = deleteIngridients
+    }else if(req.mehtod=="POST"){
+        
     }
 
     for await(let i of ingridients){

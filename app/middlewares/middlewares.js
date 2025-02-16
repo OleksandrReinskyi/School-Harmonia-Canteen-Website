@@ -20,7 +20,11 @@ export async function adminCheck(req,res,next){
             }
             next()
         }).catch((err)=>{
-            next(err)
+            if(err.name === "TokenExpiredError"){
+                next()
+            }else{
+                next(err)
+            }
         })
     }else{
         res.locals.admin = false;

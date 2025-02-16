@@ -20,31 +20,25 @@ async function request(data,type) {
 }
 
 
-/**
- * Adding new ingridients
- */
-
-/**
- * 1) Take all the data
- * 2) Send rightaway as post request 
- * If there are any changes - warn user before reload
- */
 
 
 
 const newIngridient = document.querySelector("#new-ingridient__form");
 const nameInput = document.querySelector("#form__name")
-const desc = document.querySelector("#form__desc")
 const file = document.querySelector("#form__img")
 const ingridients = document.querySelector("#ingridients__body")
 
+
+
+/**
+ * Creating new ingridients based on user input and immediately rendering them to the page. Data is sent from server.
+ */
 
 newIngridient.addEventListener("submit",async (event)=>{
     event.preventDefault();
     let formData = new FormData();
     formData.append("img",file.files[0]);
     formData.append("name",nameInput.value);
-    formData.append("desc",desc.value);
 
     let resp = await request(formData,"PUT")
     
@@ -62,7 +56,6 @@ function createIngr(data){
             <div class="ingridient__container">
                 <img class="ingridient__img" src="../${data.photo}" alt="">
                 <p class="ingridient__name">${data.name}</p>
-                <p class="ingridient__description">${data.desc}</p>
             </div>
             <div class="ingridient__control">
                 <button onclick="deleteButton(event)" class="ingridient__delete">Видалити</button>
@@ -73,7 +66,7 @@ function createIngr(data){
 }
 
 /**
- * Deleting ingridients
+ * Deleting ingridients while also removing them from page.
  */
 
 
@@ -85,14 +78,23 @@ async function deleteButton(event) {
     let parent = event.target.closest(".ingridient");
     let id = parent.getAttribute("data-id");
     let imgPath = parent.querySelector(".ingridient__img").getAttribute("src").replace("../","")
-    await request(JSON.stringify({id:id,img:imgPath}),"DELETE");
-    parent.remove()
+    let response = await request(JSON.stringify({id:id,img:imgPath}),"DELETE");
+    if(response.status==200){
+        parent.remove()
+    }else{
+        alert(await response.text());
+    }
+
 }
 
 
 
 /**
- * Changing ingridients
+ * Changing ingridients this way:
+ * 1) Render inputs for every field accordingly 
+ * 2) Hide current info 
+ * 3) Make a request if something has changed 
+ * 4) Get new field values from request (image photo and stuff)
  */
 
 
@@ -107,13 +109,13 @@ async function changeButton(event){
 
     let img = parent.querySelector(".ingridient__img");
     let name = parent.querySelector(".ingridient__name");
-    let desc = parent.querySelector(".ingridient__description");
+
 
 
 
     if(target.classList.contains("active")){
         ingrContainer.style.display = "none";
-        ingrContainer.insertAdjacentHTML("afterend",renderInputs(name.innerText,desc.innerText))
+        ingrContainer.insertAdjacentHTML("afterend",renderInputs(name.innerText))
         target.innerText = "Завершити зміни"
     }else{
         let ingrInputs = parent.querySelector(".ingridient__inputs");
@@ -122,7 +124,6 @@ async function changeButton(event){
         formData.append("id",id);
         formData.append("prevImg",img.getAttribute("src").replace("../",""));
         if(formData.get("name") != name.innerText ||
-            formData.get("desc") != desc.innerText || 
             formData.get("img").size != 0){
                 let response = await request(formData,"POST");
                 
@@ -131,7 +132,6 @@ async function changeButton(event){
                 
                     img.setAttribute("src","../"+data.photo);
                     name.innerText = data.name;
-                    desc.innerText = data.desc
                 }else{
                     alert(await response.text())
                 
@@ -146,12 +146,11 @@ async function changeButton(event){
 }
 
 
-function renderInputs(name,desc){
+function renderInputs(name){
     return `
         <form class="ingridient__inputs">
             <input type="file" name="img" id="form__img">
             <input type="text" name="name" value="${name}">
-            <textarea name="desc">${desc}</textarea>
         </form>
     `
 }

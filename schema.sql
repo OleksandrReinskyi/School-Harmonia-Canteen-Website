@@ -4,18 +4,23 @@ USE project;
 
 CREATE TABLE class(
     id integer PRIMARY KEY,
-    _name varchar(255) NOT NULL
+    _name VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE user_type(
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
-    _name TEXT NOT NULL
+    _name VARCHAR(15) NOT NULL
+);
+
+CREATE TABLE privilege(
+    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+    name TEXT NOT NULL
 );
 
 CREATE TABLE teacher(
     id integer PRIMARY KEY AUTO_INCREMENT,
     _name varchar(255) NOT NULL UNIQUE,
-    class_tutor integer DEFAULT NULL ,
+    class_tutor integer DEFAULT NULL,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
 
@@ -28,8 +33,10 @@ CREATE TABLE pupil(
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
     class integer NOT NULL,
-    privileged boolean NOT NULL,
+    privileged INTEGER DEFAULT NULL,
 
+
+    FOREIGN KEY (privileged) REFERENCES privilege(id),
     FOREIGN KEY (class) REFERENCES class(id)
 );
 
@@ -59,8 +66,7 @@ CREATE TABLE `order`(
 CREATE TABLE ingridient(
     id integer PRIMARY KEY AUTO_INCREMENT,
     _name TEXT NOT NULL,
-    photo VARCHAR(100) DEFAULT "imgs/static.png",
-    _description TEXT NOT NULL 
+    photo VARCHAR(100) DEFAULT "imgs/static.png"
 );
 
 
@@ -69,13 +75,14 @@ CREATE TABLE menu(
     _name TEXT NOT NULL, 
     _day INTEGER NOT NULL,
     _month INTEGER NOT NULL,       
-    _year INTEGER NOT NULL,
-    price INTEGER NOT NULL
+    _year INTEGER NOT NULL
 );
 
 CREATE TABLE menu_ingridients(
     menu_id INTEGER NOT NULL,
     ingridient_id INTEGER NOT NULL,
+    ingridient_price FLOAT(2) NOT NULL,
+    ingridient_weight FLOAT(2) NOT NULL, 
 
     FOREIGN KEY(menu_id) REFERENCES menu(id) ON DELETE CASCADE,
     FOREIGN KEY(ingridient_id) REFERENCES ingridient(id) ON DELETE CASCADE
@@ -85,30 +92,34 @@ INSERT INTO class VALUES(1,"11-A");
 INSERT INTO class VALUES(2,"11-B");
 INSERT INTO class VALUES(3,"11-C");
 
-INSERT INTO ingridient(id,_name,_description) VALUES (1,"Kotlet","Котлета зі свинини");
-INSERT INTO ingridient(id,_name,_description) VALUES (2,"Chaiok","Чай зелений без цукру");
-INSERT INTO ingridient(id,_name,_description) VALUES (3,"Salatik","Салат зі шпинатом, стружкою буряка та горохом");
+INSERT INTO ingridient(id,_name) VALUES (1,"Kotlet");
+INSERT INTO ingridient(id,_name) VALUES (2,"Chaiok");
+INSERT INTO ingridient(id,_name) VALUES (3,"Salatik");
 
-INSERT INTO menu VAlUES(1,"Full house",1,11,2024,60);
-INSERT INTO menu VAlUES(2,"Popej Govna",2,11,2024,60);
-INSERT INTO menu VAlUES(3,"Vegan",3,11,2024,60);
+INSERT INTO menu VAlUES(1,"Full house",1,11,2024);
+INSERT INTO menu VAlUES(2,"Popej Govna",2,11,2024);
+INSERT INTO menu VAlUES(3,"Vegan",3,11,2024);
 
-INSERT INTO menu_ingridients VALUES(1,1);
-INSERT INTO menu_ingridients VALUES(1,2);
-INSERT INTO menu_ingridients VALUES(1,3);
-INSERT INTO menu_ingridients VALUES(2,2);
-INSERT INTO menu_ingridients VALUES(3,3);
+INSERT INTO menu_ingridients VALUES(1,1,15,100);
+INSERT INTO menu_ingridients VALUES(1,2,10,25);
+INSERT INTO menu_ingridients VALUES(1,3,35,200);
+INSERT INTO menu_ingridients VALUES(2,2,10,200);
+INSERT INTO menu_ingridients VALUES(3,3,50,10);
 
 INSERT INTO user_type VALUES(1,"pupil");
 INSERT INTO user_type VALUES(2,"teacher");
 INSERT INTO user_type VALUES(3,"admin");
 
-INSERT INTO pupil VALUES(1,"oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,false);
-INSERT INTO pupil VALUES(2,"orest","orest","orest",2,false);
-INSERT INTO pupil VALUES(3,"slavik","slavik","123",2,true);
+INSERT INTO privilege VALUES(1,"ЧАЕС");
+INSERT INTO privilege VALUES(2,"ЗСУ");
 
-INSERT INTO pupil VALUES(4,"vasyl","vasyl sergiovych","$2b$10$GZ1o3J.oJ6Qr0sE1MQWduuHbnBwguiopvpRps6HpmDTRCOnZsXAvS",1,true);
-INSERT INTO pupil VALUES(5,"yaroslav","yaroslav","$2b$10$EqnxAu6601DcXQeM6vMHRuE7Z7IgekZoZyCK2Io/EUCnS347D2PG.",1, false);
+
+INSERT INTO pupil VALUES(1,"oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,NULL);
+INSERT INTO pupil VALUES(2,"orest","orest","orest",2,2);
+INSERT INTO pupil VALUES(3,"slavik","slavik","123",2,1);
+
+INSERT INTO pupil VALUES(4,"vasyl","vasyl sergiovych","$2b$10$GZ1o3J.oJ6Qr0sE1MQWduuHbnBwguiopvpRps6HpmDTRCOnZsXAvS",1,NULL);
+INSERT INTO pupil VALUES(5,"yaroslav","yaroslav","$2b$10$EqnxAu6601DcXQeM6vMHRuE7Z7IgekZoZyCK2Io/EUCnS347D2PG.",1,2);
 
 
 INSERT INTO teacher VALUES(1,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO"); 
@@ -119,7 +130,6 @@ INSERT INTO teacher VALUES(2,"olga",1,"olga","$2b$10$JDitbgYwodzzNNfylNm.y.jJHOX
 INSERT INTO admin VALUES(1,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi");
 
 INSERT INTO `order` VAlUES(1,1,11,2024,1,1);
-INSERT INTO `order` VAlUES(2,1,11,2024,1,2);
 INSERT INTO `order` VAlUES(3,1,11,2024,2,1);
 INSERT INTO `order` VAlUES(4,1,11,2024,3,1);
 
