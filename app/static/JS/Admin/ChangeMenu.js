@@ -11,50 +11,76 @@ import { formatData } from "../../../helpers/Helpers.js";
  */
 
 let {ingridients,menu,date,allIngridients} = window.serverData;
-console.log(ingridients)
+
+
+class Helpers{
+    static normalizeData(data){
+        let obj = {};
+        for(let i of data){
+            obj[i.id] = i;
+        }
+        return obj
+    }
+}
 
 class MenuData{
-    static updateObj = {};
-    static deleteList = [];
-    static insertList = [];
-    static currentIngridients = [];
-
-    constructor(info,date){
+    constructor(info,date,startIngridients){
         this.info = info;
         info.price = 0;
         this.date = date;  
         this.view = new MenuView(document.querySelector("#menu__info"),document.querySelector("#menu__body"),this)
 
+        this.updateObj = {};
+        this.deleteList = [];
+        this.insertList = [];
+        this.currentIngridients = [];
+        this.startIngridients = startIngridients;
     }
 
-    changePrice(newPrice){
-        this.price = newPrice;
+    calculatePrice(){
+        let newPrice = 0;
+        for(let i of this.currentIngridients){
+            newPrice += i.price;
+        } 
+        this.info.price = newPrice;
         this.view.renderMenuInfo();
     }
 
     RenderAll(){
         this.view.menuBody.innerHTML = "";
-        MenuData.currentIngridients.forEach((item)=>{
+        this.currentIngridients.forEach((item)=>{
             item.view.render();
             this.view.menuBody.insertAdjacentElement("beforeend",item.view.menuItem)
         })
     }
-    makeRequest(){
-
-    }
 
     createIngridients(arr){
         for(let ingr of arr){
-            let ingrData = new IngridientData(ingr);
+            let ingrData = new IngridientData(ingr,this);
             ingrData.createView()
-            MenuData.currentIngridients.push(ingrData);
+            this.currentIngridients.push(ingrData);
         }
     }
     addIngridient(ingr){
-        let ingrData = new IngridientData(ingr);
+        for(let i of this.currentIngridients){
+            if (i.id == ingr.id){
+                console.log("asd")
+                return;
+            }
+        }
+        let ingrData = new IngridientData(ingr,this);
         ingrData.createView()
-        MenuData.currentIngridients.push(ingrData)
-        MenuData.insertList.push(ingrData.id)
+        this.currentIngridients.push(ingrData)
+
+        let startIndex = this.startIngridients.findIndex((val)=>{return val.id==ingrData.id});
+        if(startIndex == -1){
+            this.insertList.push(ingrData.id)
+        }
+
+        let deleteIndex = this.deleteList.findIndex((val)=>{return val==ingrData.id});
+        if(deleteIndex != -1){
+            this.deleteList.splice(deleteIndex,1);
+        }
     }
 
 }
@@ -66,14 +92,14 @@ class MenuView{
         this.menuBody = menuBody;
     }
     renderMenuInfo(){
-        menuInfo.innerHTML = "";
+        this.menuInfo.innerHTML = "";
         let contents = `
                             <h1 id="info__date">Дата: ${formatData(this.menuData.date.day,this.menuData.date.month,this.menuData.date.year)}</h2>
                             <label for="">
                                 Назва:<input type="text" required name="name" id="info__name" value="${this.menuData.info._name || ""}"> 
                             </label>
                             <p id="info__price"> Ціна: ${this.menuData.info.price || ""}</p>`
-        menuInfo.insertAdjacentHTML("afterbegin",contents);
+       this.menuInfo.insertAdjacentHTML("afterbegin",contents);
     }
 
 }
@@ -107,32 +133,45 @@ class IngridientView {
     }
     delete(event,obj){
         let id = obj.dataClass.id;
-        let insertIndex = MenuData.insertList.findIndex((val)=>{return val==id});
-        let deleteIndex =  MenuData.deleteList.findIndex((val)=>{return val==id});
-        if(insertIndex != -1){ // if there's such an ingridient in insert list, just remove it from view 
-            this.menuItem.remove();
-            MenuData.slice(insertIndex,1)
-        }else if (deleteIndex != -1){
+        let menu = this.dataClass.menu;
+        
+        let insertIndex = menu.insertList.findIndex((val)=>{return val==id});
+        let deleteIndex =  menu.deleteList.findIndex((val)=>{return val==id});
+
+        if(insertIndex != -1){ // if there's such an ingridient in insert list, just remove it from view ;
+            menu.insertList.splice(insertIndex,1)
+        }else if (deleteIndex != -1){ // if there's for some reason an element in delete list, skip
             return
-        }else{
-            let currentIndex = MenuData.currentIngridients.findIndex((val)=>{return val.id == id});
-            MenuData.currentIngridients.splice(currentIndex,1);
-            this.menuItem.remove();
-            console.log(MenuData.currentIngridients)
+        }else{ // if there's an element in currentIngridients 
+            menu.deleteList.push(id)
         }
+
+        let currentIndex = menu.currentIngridients.findIndex((val)=>{return val.id == id});
+        menu.currentIngridients.splice(currentIndex,1);
+        delete menu.updateObj[id]
+        this.menuItem.remove();
+
+        menu.calculatePrice()
     }
 
     inputPrice(event,obj){
-        let target = event.target;
-        target.value = target.value.match(/^\d+\.\d+$/g) ? target.value : "0"  // rework
-        obj.dataClass.changeInfo(Number(target.value), target.getAttribute("name"));
+        let value = event.target.value;
+
+        value = value.replace(/[^0-9.]/g, ""); 
+        let parts = value.split(".");
+        if (parts.length > 2) {
+            value = parts[0] + "." + parts.slice(1).join("");
+        }
+        event.target.value = value;
+        obj.dataClass.changeInfo(Number(event.target.value), event.target.getAttribute("name"));
+        this.dataClass.menu.calculatePrice()
     }
 }
 
 
 
 class IngridientData {
-    constructor({_name,id,photo,price=0,weight=0}){
+    constructor({_name,id,photo,price=0,weight=0},menu){
         this._name=_name;
         this.id=id;
         this.photo = photo;
@@ -140,19 +179,20 @@ class IngridientData {
         this.weight = weight
 
         this.view = null;
+        this.menu = menu;
     }
     
     changeInfo(value,type){
         if(type == "price"){
             this.price = value;
-            MenuData.updateObj[this.id] = {
-                ...MenuData.updateObj[this.id],
+            this.menu.updateObj[this.id] = {
+                ...this.menu.updateObj[this.id],
                 price: this.price,
             }
         }else{
             this.weight = value;
-            MenuData.updateObj[this.id] = {
-                ...MenuData.updateObj[this.id],
+            this.menu.updateObj[this.id] = {
+                ...this.menu.updateObj[this.id],
                 weight: this.weight,
             } 
         }
@@ -164,13 +204,24 @@ class IngridientData {
 }
 
 
-let menuElem = new MenuData(menu,date);
+let menuElem = new MenuData(menu,date,ingridients);
 menuElem.createIngridients(ingridients);
+menuElem.calculatePrice()
 menuElem.RenderAll()
-console.log(MenuData.currentIngridients)
+allIngridients = Helpers.normalizeData(allIngridients)
 
 
+let addIngridientButton = document.querySelector("#form__add-ingridient");
+let formIngridient = document.querySelector("#form__ingridients");
 
+addIngridientButton.addEventListener("click",(event)=>{
+    event.preventDefault();
+    let ingr = formIngridient.value;
+    console.log(ingr)
+    menuElem.addIngridient(allIngridients[ingr]);
+    console.log(allIngridients)
+    menuElem.RenderAll();
+})
 
 
 
