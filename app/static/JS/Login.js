@@ -7,14 +7,12 @@ let currentHref = window.location;
 async function login(event){
     try{
         event.preventDefault();
-        const selectedRadio = document.querySelector("input[name=type]:checked");
     
         const response = await fetch("/login",{
             method:"POST",
             body:JSON.stringify({
                 userName:inputName.value,
-                userPassword: inputPassword.value,
-                type:selectedRadio.value
+                userPassword: inputPassword.value
             }),
             headers:{"Content-Type":"application/json"},
             credentials:"include"

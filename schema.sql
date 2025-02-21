@@ -75,7 +75,8 @@ CREATE TABLE menu(
     _name TEXT NOT NULL, 
     _day INTEGER NOT NULL,
     _month INTEGER NOT NULL,       
-    _year INTEGER NOT NULL
+    _year INTEGER NOT NULL,
+    price FLOAT(2) NOT NULL
 );
 
 CREATE TABLE menu_ingridients(
@@ -96,9 +97,9 @@ INSERT INTO ingridient(id,_name) VALUES (1,"Kotlet");
 INSERT INTO ingridient(id,_name) VALUES (2,"Chaiok");
 INSERT INTO ingridient(id,_name) VALUES (3,"Salatik");
 
-INSERT INTO menu VAlUES(1,"Full house",1,11,2024);
-INSERT INTO menu VAlUES(2,"Popej Govna",2,11,2024);
-INSERT INTO menu VAlUES(3,"Vegan",3,11,2024);
+INSERT INTO menu VAlUES(1,"Full house",1,11,2024,60);
+INSERT INTO menu VAlUES(2,"Popej Govna",2,11,2024,10);
+INSERT INTO menu VAlUES(3,"Vegan",3,11,2024,50);
 
 INSERT INTO menu_ingridients VALUES(1,1,15,100);
 INSERT INTO menu_ingridients VALUES(1,2,10,25);

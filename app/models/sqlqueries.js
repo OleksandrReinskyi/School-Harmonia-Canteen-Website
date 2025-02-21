@@ -50,13 +50,17 @@ export let ingridientsInMenu = `SELECT ing.id, ing._name, ing.photo, ming.ingrid
         LEFT JOIN menu_ingridients as ming ON ing.id = ming.ingridient_id 
         WHERE ming.menu_id IN (SELECT id FROM menu as mn WHERE _day=? AND _month=? AND _year=?)`
 
-export let menuQuery = `SELECT * FROM menu WHERE _day=? AND _month=? AND _year=?;`
+export let menuQuery = `SELECT id,_name,price FROM menu WHERE _day=? AND _month=? AND _year=?;`
 
 export let allIngridientsQuery = `SELECT * FROM ingridient;`
 
-export let insertIngridients = `INSERT INTO menu_ingridients (menu_id,ingridient_id) VALUES (?,?)`;
+export let insertIngridients = `INSERT INTO menu_ingridients (menu_id,ingridient_id,ingridient_price,ingridient_weight) VALUES (?,?,?,?)`;
 
 export let deleteIngridients = `DELETE FROM menu_ingridients WHERE menu_id=? AND ingridient_id = ?;`;
+
+export let updateIngridientPrice = `UPDATE menu_ingridients SET ingridient_price = ? WHERE menu_id = ? AND ingridient_id = ?;`
+
+export let updateIngridientWeight = `UPDATE menu_ingridients SET ingridient_weight = ? WHERE menu_id = ? AND ingridient_id = ?;`
 
 export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year,price) VALUES (?,?,?,?,?)`;
 

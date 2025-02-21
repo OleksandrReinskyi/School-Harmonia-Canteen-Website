@@ -12,25 +12,18 @@ import { SQLUserType } from "../helpers/data.js";
  
 */
 
-export async function findUser(login,password,type){ 
+export async function findUser(login,password){ 
 
     let rows;
-    switch(type){
-        case SQLUserType.teacher:
-            [rows] = await pool.query(`
-                SELECT * FROM teacher WHERE _login = ?;`
-                ,[login]);
-            break;
-        case SQLUserType.pupil:
-            [rows] = await pool.query(`
-                SELECT * FROM pupil WHERE _login = ?;`
-                ,[login]);
-            break;
-        case SQLUserType.admin:
-            [rows] = await pool.query(`
-                SELECT * FROM admin WHERE _login = ?;`
-                ,[login]);
-            break;
+    for await(let i of Object.keys(SQLUserType)){
+        [rows] = await pool.query(`
+            SELECT * FROM ${i} WHERE _login = ?;`
+            ,[login]);
+
+        if(rows.length != 0){
+            rows[0].user_type = SQLUserType[i];
+            break
+        } 
     }
     if (rows.length > 0 && bcrypt.compareSync(password, rows[0]._password)) {
         return rows[0];

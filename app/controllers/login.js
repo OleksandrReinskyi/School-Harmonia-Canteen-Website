@@ -30,14 +30,14 @@ export async function getView(req,res,next) {
  */
 
 export async function login(req,res) {
-    let {userName,userPassword,type} = req.body;
-    type = Number(type);
-    let user = (await findUser(userName,userPassword,type));
-
+    let {userName,userPassword} = req.body;
+    let user = (await findUser(userName,userPassword));
+    
     if(user){
+        let type = user.user_type
         let jwtObject = {
             id:user.id,
-            name:userName,
+            name:user._name,
             login:user._login,
             user_type: type
         };
