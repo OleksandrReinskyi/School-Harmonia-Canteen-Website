@@ -8,13 +8,17 @@ let windowHeight = window.innerHeight;
 let svgWidth = windowWidth-50;
 let svgHeight = windowHeight/3;
 
-let maxOrders = 35 
-let scaleKoef = svgHeight/maxOrders;
+let maxOrders = 35 // assumed maxAmount of orders.
+let scaleKoef = svgHeight/maxOrders; // the height of "one order"
 
 
 let barPadding = 5;
 
-
+/**
+ * Adds plots to created svgs for every class.
+ * @param {Object}
+ * @return {Number} Sum of all orders
+ */
 function renderRects(data){
     let allSum = 0;
     for(let i in data){
@@ -82,11 +86,12 @@ function renderRects(data){
         svg.append("g")
         .attr("transform",`translate(${xOffset},${svgHeight-yOffset})`).call(xAxis);
 
-        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього: ${itemSum}</p>`)
+        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього: ${itemSum}</p>`) // Adds  the number of orders for these classes after a diagram 
+
         allSum+=itemSum
-        data[i]["Всього"] = itemSum;
+        data[i]["Всього"] = itemSum; // modifies passed object for further export
     }
-    return allSum;
+    return allSum; 
 }
 
 
@@ -119,6 +124,10 @@ function extractText(data){
     }
     return string;
 }
+
+/**
+ * Exports data about today's orders in .txt file;
+ */
 
 function exportData(data){
     const file = new Blob([extractText(data)], { type: 'text/plain' });

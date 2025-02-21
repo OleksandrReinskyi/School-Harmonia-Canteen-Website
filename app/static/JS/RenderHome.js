@@ -10,18 +10,18 @@ let buttonNext = document.querySelector("#button__next");
  */
 
 const months = [
-    "Січень",   // January
-    "Лютий",    // February
-    "Березень", // March
-    "Квітень",  // April
-    "Травень",  // May
-    "Червень",  // June
-    "Липень",   // July
-    "Серпень",  // August
-    "Вересень", // September
-    "Жовтень",  // October
-    "Листопад", // November
-    "Грудень"   // December
+    "Січень",   
+    "Лютий",    
+    "Березень", 
+    "Квітень",  
+    "Травень",  
+    "Червень",  
+    "Липень",   
+    "Серпень",  
+    "Вересень", 
+    "Жовтень",  
+    "Листопад", 
+    "Грудень"   
 ];
 
 let numberOfRows = 6;
@@ -35,8 +35,8 @@ export let currentYear = date.getFullYear();
 function loadTable(currMonth,currYear){
     table.innerHTML = "";
 
-    let firstDayOfMonth = ((new Date(currYear,currMonth,1)).getDay())-1
-    let lastDateOfMonth = ((new Date(currYear,currMonth+1,0)).getDate());
+    let firstDayOfMonth = ((new Date(currYear,currMonth,1)).getDay())-1 // the day of the week of the first day of month
+    let lastDateOfMonth = ((new Date(currYear,currMonth+1,0)).getDate()); // the number of days in month
 
     if(firstDayOfMonth == -1) firstDayOfMonth = 6;
 
@@ -46,7 +46,7 @@ function loadTable(currMonth,currYear){
         
         for(let dayNumber = 0; dayNumber<7;dayNumber++){
             let cell;
-            if((rowNumber==0 && dayNumber<firstDayOfMonth) || date>lastDateOfMonth){
+            if((rowNumber==0 && dayNumber<firstDayOfMonth) || date>lastDateOfMonth){ // create cells for days that are not in the current month to keep calendar with rectangular shape
                 cell = createCell()
             }else{
                 cell = createCell(date, currMonth,currYear)
@@ -72,9 +72,10 @@ function createCell(day,month,year){
         let link = document.createElement("a")
         link.setAttribute("href",href);
         link.innerText = text;
-
-        if(window.displayPrompt){ // a function that is created in modeSwitch.js
-            link.addEventListener("click",window.displayPrompt) // e.g if we are in admin mode (security is questionable)
+        
+        // e.g if we are in admin mode display a prompt for user to choose where to go
+        if(window.isAdmin){ 
+            link.addEventListener("click",window.displayPrompt) // a function that is created in modeSwitch.js
         }
         cell.insertAdjacentElement("beforeend",link)
     }

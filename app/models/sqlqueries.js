@@ -18,7 +18,9 @@ export let pupilOrder = `SELECT * FROM \`order\` WHERE _day=? AND _month=? AND _
         `
 export let menuOrder = `SELECT id,_name,price FROM menu WHERE _day = ? AND _month = ? AND _year = ?;`; 
 
-export let ingridientsOrder = `SELECT _name, photo, _description FROM ingridient WHERE id IN (SELECT ingridient_id FROM menu_ingridients WHERE menu_id = ?); `;
+export let ingridientsOrder = `SELECT ing._name, ing.photo, ming.ingridient_price as price, ming.ingridient_weight as weight
+FROM ingridient as ing 
+CROSS JOIN menu_ingridients as ming ON ing.id = ming.ingridient_id WHERE menu_id = ?; `;
 
 export let classOrders = `SELECT ppl.id as user_id, _name, privileged,
         CASE 

@@ -1,5 +1,6 @@
+import { scriptError } from "../../helpers/ErrorMessages.js";
 import {formatData} from "../../helpers/Helpers.js"
-//Adding menu info on page 
+
 
 
 const menuElement = document.querySelector("#menu_wrapper");
@@ -32,7 +33,7 @@ function renderMenuInfo(info){
     <div id="menu_info">
         <h1 id="menu_name">Назва: ${info.name}</h1>
         <h3 id="menu_price">Ціна: ${info.price}</h3>
-        <h3 id="menu_date">Дата: ${info.day}-${Number(info.month)+1 }-${info.year}</h3>
+        <h3 id="menu_date">Дата: ${formatData(info.day,info.month,info.year)}</h3>
     </div>
     
     `
@@ -54,15 +55,15 @@ function createMenuItem(item){
             <img src="${item.photo}" alt="" class="item_image">
             <div class="item_info">
                 <h1 class="item_name">${item._name}</h1>
-                <p class="item_description">${item._description}</p>
+                <p class="item_price">Ціна: ${item.price}</p>
+                <p class="item_weight">Вага: ${item.weight}</p>
             </div>
         </div>
     `
 }
 
 if(window.serverData == undefined){
-    alert("Щось пішло не так. Це не Ви, це сервер. Спробуйте перезавантажити сторінку.")
-    throw new Error("ServerData is undefined")
+    alert(scriptError("ServerData is undefined"))
 }else{
     const {menu} = window.serverData;
     document.addEventListener("DOMContentLoaded",(addEventListener)=>{

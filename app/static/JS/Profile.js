@@ -6,7 +6,6 @@ let url = "/profile"
 
 formReset.addEventListener("submit",async (event)=>{
     event.preventDefault();
-    let formData = new FormData(formReset);
     let response = await fetch(url,{
         method:"POST",
         body:JSON.stringify({

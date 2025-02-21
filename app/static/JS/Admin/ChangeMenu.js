@@ -9,6 +9,11 @@ import { formatData } from "../../../helpers/Helpers.js";
 let {ingridients,menu,allIngridients} = window.serverData;
 
 class Helpers{
+    /**
+     * Makes data more convenient to search
+     * @param {Array} data 
+     * @returns {Object}
+     */
     static normalizeData(data){
         let obj = {};
         for(let i of data){
@@ -17,11 +22,19 @@ class Helpers{
         return obj
     }
 
+    /**
+     * Sends a request and alerts a success message or throws an error
+     * @param {Array | Object} data 
+     * @param {Object} date 
+     * @param {Integer} menuId - id of menu
+     * @param {String} type - type of request
+     * @param {String} path - url of request
+     */
     static async sendIngridientRequest(data,date,menuId,type,path) {
         let obj = {
-            data,
-            date,
-            menuId
+            data:data,
+            date:date,
+            menuId:menuId
         }
 
         let response = await fetch(path,{
@@ -33,11 +46,17 @@ class Helpers{
         })
         if(response.status != 200){
             throw new Error(await response.text())
+        }else{
+            alert(await response.text())
         }
     }
 
+    /**
+     * Sends a request only that updates a menu. If server returns a newly created menu id, this function returns it. Otherwise returns undefined.
+     * @param {Object} info - current info about the object
+     * @returns {Integer | undefined}
+     */
     static async sendMenuRequest(info){
-        console.log(info)
         let response = await fetch("menu/menuUpdate",{
             method:"POST",
             body:JSON.stringify(info),
@@ -56,6 +75,10 @@ class Helpers{
 
 }
 
+/**
+ * These two classes are interconnected with each other
+ */
+
 class MenuData{
     constructor(info,startIngridients){
         this.info = info;
@@ -68,6 +91,10 @@ class MenuData{
         this.startIngridients = startIngridients;
     }
 
+    /**
+     * Calculates the price of current menu by suming prices of all of the ingridients present in currentIngridients
+     */
+
     calculatePrice(){
         let newPrice = 0;
         for(let i of this.currentIngridients){
@@ -77,6 +104,10 @@ class MenuData{
         this.view.renderMenuInfo();
     }
 
+    /**
+     * Renders all ingridients to the page
+     */
+
     RenderAll(){
         this.view.menuBody.innerHTML = "";
         this.currentIngridients.forEach((item)=>{
@@ -85,6 +116,11 @@ class MenuData{
         })
     }
 
+    /**
+     * Based on array with ingridients with an appropriate data schema (according to IngridientData class) creates objects that represent these ingridients
+     * @param {Array} arr - Array[Object{id,_name,photo,price,weight}]
+     */
+
     createIngridients(arr){
         for(let ingr of arr){
             let ingrData = new IngridientData(ingr,this);
@@ -92,37 +128,44 @@ class MenuData{
             this.currentIngridients.push(ingrData);
         }
     }
+
+    /**
+     * Handles adding a new ingridient to a menu. 
+     * @param {Object} ingr - ingridient Object {id,_name,photo}
+     */
     addIngridient(ingr){
-        for(let i of this.currentIngridients){
+        for(let i of this.currentIngridients){ // cheks if there's already such an ingridient 
             if (i.id == ingr.id){
-                console.log("asd")
                 return;
             }
         }
         let ingrData = new IngridientData(ingr,this);
-        ingrData.createView()
+        ingrData.createView() 
         this.currentIngridients.push(ingrData)
 
         let startIndex = this.startIngridients.findIndex((val)=>{return val.id==ingrData.id});
-        if(startIndex == -1){
+        if(startIndex == -1){ // if such an ingridient wasn't present in this menu from the start, it is pushed to insertList
             this.insertList.push(ingrData.id)
         }
 
         let deleteIndex = this.deleteList.findIndex((val)=>{return val==ingrData.id});
-        if(deleteIndex != -1){
+        if(deleteIndex != -1){ //If such an ingridient was deleted earlier, it gets removed from deleteList
             this.deleteList.splice(deleteIndex,1);
         }
     }
 
-    async sendAllRequests(){
+    /**
+     * Sends all requests to servers;
+     */
+    async sendAllRequests(){ 
         try {
-            let menuId = await Helpers.sendMenuRequest(this.info);
+            let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
 
-            if(this.insertList.length!=0) await Helpers.sendIngridientRequest(this.insertObj,this.info.date,menuId,"PUT", "/menu/ingridientsUpdate");
+            if(this.insertList.length!=0) await Helpers.sendIngridientRequest(this.insertList,this.info.date,menuId,"PUT", "/menu/ingridientsUpdate");
     
-            if(this.deleteList.length!=0) await  Helpers.sendIngridientRequest(this.insertObj,this.info.date,menuId,"DELETE", "/menu/ingridientsUpdate");
+            if(this.deleteList.length!=0) await  Helpers.sendIngridientRequest(this.deleteList,this.info.date,menuId,"DELETE", "/menu/ingridientsUpdate");
     
-            if(Object.keys(this.updateObj).length!=0) await Helpers.sendIngridientRequest(this.insertObj,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");  
+            if(Object.keys(this.updateObj).length!=0) await Helpers.sendIngridientRequest(this.updateObj,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");  
         } catch (error) {
             alert(error.message)
         }
@@ -137,6 +180,11 @@ class MenuView{
         this.menuData = menuData
         this.menuBody = menuBody;
     }
+
+    /**
+     * Renders data for menu and inserts it into menuInfo
+     */
+
     renderMenuInfo(){
         let date = this.menuData.info.date;
         this.menuInfo.innerHTML = "";
@@ -150,11 +198,18 @@ class MenuView{
        this.menuInfo.querySelector("#info__name").addEventListener("input",(event)=>{this.inputName(event,this)})
     }
 
+    /**
+     * Changes the name of menu when the user inputs something to an appropriate input
+     */
     inputName(event,obj){
         let value = event.target.value;
         obj.menuData.info._name = value;
     }
 }
+
+/**
+ * These two classes are interconnected with each other either + ingridientData class is "the main one" and it holds a link to the menu this ingridient is in;
+ */
 
 class IngridientView {
     constructor(data){
@@ -163,6 +218,11 @@ class IngridientView {
         this.menuItem = document.createElement("div");
         this.menuItem.classList.add("menu__item")
     }
+
+    /**
+     * Renders the view of an ingridient
+     */
+
     render(){
         this.menuItem.innerHTML = "";
         let contents = `
@@ -180,6 +240,11 @@ class IngridientView {
         this.menuItem.querySelector(".item__weight").addEventListener("input",(event)=>{this.inputValue(event,this)}); 
         this.menuItem.querySelector(".item__delete").addEventListener("click",(event)=>{this.delete(event,this)}); 
     }
+
+    /**
+     * Handles deletion of an ingridient when the user presses "delete key"
+     */
+
     delete(event,obj){
         let id = obj.dataClass.id;
         let menu = this.dataClass.menu;
@@ -187,22 +252,25 @@ class IngridientView {
         let insertIndex = menu.insertList.findIndex((val)=>{return val==id});
         let deleteIndex =  menu.deleteList.findIndex((val)=>{return val==id});
 
-        if(insertIndex != -1){ // if there's such an ingridient in insert list, just remove it from view ;
+        if(insertIndex != -1){ // if there's such an ingridient in insert list, remove it from it
             menu.insertList.splice(insertIndex,1)
         }else if (deleteIndex != -1){ // if there's for some reason an element in delete list, skip
             return
-        }else{ // if there's an element in currentIngridients 
+        }else{ // if there's an element in currentIngridients, push its id to deleteList
             menu.deleteList.push(id)
         }
 
         let currentIndex = menu.currentIngridients.findIndex((val)=>{return val.id == id});
         menu.currentIngridients.splice(currentIndex,1);
         delete menu.updateObj[id]
-        this.menuItem.remove();
+        this.menuItem.remove(); //remove ingridient from view
 
-        menu.calculatePrice()
+        menu.calculatePrice() // recalculate the price
     }
 
+    /**
+     * Allows the user to enter only float data with only 2 chars after decimal point. Triggered when the input in each ingridient is changed. 
+     */
     inputValue(event,obj){
         let value = event.target.value;
 
@@ -230,6 +298,11 @@ class IngridientData {
         this.menu = menu;
     }
     
+    /**
+     * Changes price or weight of this ingridient and adds this change to updateObj 
+     * @param {Float} value 
+     * @param {String} type 
+     */
     changeInfo(value,type){
         if(type == "price"){
             this.price = value;
@@ -250,6 +323,7 @@ class IngridientData {
         this.view = new IngridientView(this);
     }
 }
+
 
 
 window.addEventListener("load",(event)=>{
@@ -282,6 +356,3 @@ window.addEventListener("load",(event)=>{
 
     
 })
-
-
-

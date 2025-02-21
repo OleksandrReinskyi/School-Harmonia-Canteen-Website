@@ -1,4 +1,4 @@
-import { allIngridientsQuery, updateMenu, deleteIngridients, ingridientsInMenu, insertIngridients, insertMenu, menuQuery } from "../models/sqlqueries.js";
+import { allIngridientsQuery, updateMenu, deleteIngridients, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, updateIngridientPrice, updateIngridientWeight } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
 import { successMessage } from "../helpers/ErrorMessages.js";
 
@@ -33,31 +33,52 @@ export async function getMenuUpdatePage(req,res){
 }
 
 /**
- * Handles deletion and insetion of ingridients into a certain menu
+ * Handles insertion (firstly it inserts with price=0 and weight=0, because then the request regarding update of ingridients is made from client side) of ingridients into a certain menu
  */
 
-export async function changeMenuIngridients(req,res){
+export async function insertIngridientsIntoMenu(req,res){
+    const menuId = req.body.menuId;
+    let ingridients = req.body.data;
 
-    console.log(req.body)
-    // const menuId = req.body.info.menuId;
-    // let ingridients;
-    // let query;
-    // if(req.method=="PUT"){
-    //     ingridients = req.body.data;
-    //     query = insertIngridients
-    // }else if(req.method=="DELETE"){
-    //     ingridients = req.body.data;
-    //     query = deleteIngridients
-    // }
+    for await(let i of ingridients){
+        await pool.query(insertIngridients,[menuId,i,0,0])
+    }
+    res.status(200).send(successMessage)
 
-    // for await(let i of ingridients){
-    //     await pool.query(query,[menuId,i])
-    // }
-    // res.status(200).send(successMessage)
 }
 
 
+/**
+ * Handles deletion of ingridients
+ */
+export async function deleteIngridientsFromMenu(req,res) {
+    const menuId = req.body.menuId;
+    let ingridients = req.body.data;
+    for await(let i of ingridients){
+        await pool.query(deleteIngridients,[menuId,i])
+    }
+    res.status(200).send(successMessage)
+}
+
+
+/**
+ * Updates ingridients info in menu_ingridients table. The code structure is ass because the client side logic does not allow to set new price and weight simultaneously.
+ */
+
 export async function updateMenuIngridients(req,res){
+    const menuId = req.body.menuId;
+    let ingridients = req.body.data;
+    for await(let i of Object.keys(ingridients)){
+        let item = ingridients[i];
+        if(!(typeof item.price == "undefined")){
+            await pool.query(updateIngridientPrice,[item.price,menuId,i])
+        }
+        if(!(typeof item.weight == "undefined")){
+            await pool.query(updateIngridientWeight,[item.weight,menuId,i])
+        }
+    }
+
+    res.status(200).send(successMessage)
 
 }
 
