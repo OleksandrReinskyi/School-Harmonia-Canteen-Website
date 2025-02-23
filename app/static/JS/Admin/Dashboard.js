@@ -130,10 +130,11 @@ function extractText(data){
  */
 
 function exportData(data){
-    const file = new Blob([extractText(data)], { type: 'text/plain' });
+    let fileName = `Замовлення на ${getDate()}`
+    const file = new File([extractText(data)], { type: 'text/plain' });
     const link = document.querySelector("#info__link");
     link.href = URL.createObjectURL(file);
-    link.download = `${getDate()}.txt`;
+    link.download = `${fileName}.txt`;
     link.click();
 }
 

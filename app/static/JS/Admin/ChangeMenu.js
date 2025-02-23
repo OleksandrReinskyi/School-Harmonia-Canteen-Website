@@ -1,11 +1,13 @@
 import { scriptError } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
-let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType} = window.docx;
 /**
  * ----- WARNING -----
  * This script doesn't send all of the changes immediately to server, it sends them in group when user clicks "refresh menu" button.
  */
+
+let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders} = window.docx; // webpack assigns this one to window only if the .bundle.js file is included into html through <script>  
+
 
 let {ingridients,menu,allIngridients} = window.serverData;
 
@@ -71,8 +73,41 @@ class Helpers{
         return (await response.json()).menuId;
     }
 
+    /**
+     * Creates multiple text node if a sign of line break is present in text with default styling.
+     * @param {String} text 
+     */
+    static makeDefaultText(text,bold){
 
+        const lines = text.split("\n").map((line, index) =>{
+            return new TextRun({ text: line, bold: bold, font: "Times New Roman", size: 28,break: index > 0 ? 1 : 0 })
+        });
+
+        if(lines.length == 1){
+            return lines[0];
+        }
+        return lines;
+    }
     
+    static makeDefaultCell(text,bold,borders){
+
+        let textNode = Helpers.makeDefaultText(text,bold);
+        let children = [];
+
+        if(textNode.length){ // if function returned an array - destructure, otherwise - paste the only text
+            children = [...textNode]
+        } else{
+            children = [textNode];
+        }
+
+        return new TableCell({
+            children:[ new Paragraph({
+                children:children
+            })],
+            verticalAlign:VerticalAlign.CENTER,
+            alignment: AlignmentType.CENTER,
+        })
+    }
 
 }
 
@@ -173,6 +208,134 @@ class MenuData{
        
     }
 
+
+    /**
+     * Makes a .word file and downloads it to the user's computer with info of today's menu.
+     */
+
+    exportMenuInWord(){
+        let nameOfDocument = "Меню на " + formatData(this.info.date.day,this.info.date.month,this.info.date.year)
+
+        // A table with ingridients data
+        const table = new Table({ 
+            rows:[
+                new TableRow({
+                    children: [
+                        Helpers.makeDefaultCell("Вихід", true),
+                        Helpers.makeDefaultCell("Назва страви", true),
+                        Helpers.makeDefaultCell("Ціна", true),
+                    ]
+                }),
+                ...(this.renderTableRows())
+            ],
+            width: {
+                size: 100,
+                type: WidthType.PERCENTAGE
+            }
+        })
+
+        // A table with no borders to position correctly some text
+        const headerTable = new Table({
+            rows:[
+                new TableRow({
+                    children:[
+                        Helpers.makeDefaultCell("ЗАТВЕРДЖУЮ\n_______________ ФОП", true),
+                        Helpers.makeDefaultCell("ПОГОДЖУЮ\n_______________ ДИРЕКТОР", true),
+                    ]
+                })
+            ],
+            borders: TableBorders.NONE,
+            width: {
+                size: 100,
+                type: WidthType.PERCENTAGE
+            }
+            
+        })
+
+ 
+        const menuTitle = new Paragraph({children:[
+            new TextRun({
+                text: "МЕНЮ",
+                font: "Times New Roman",
+                size: 28,
+                bold: true,
+                heading: HeadingLevel.HEADING_2     
+            }),
+        ],
+        alignment: AlignmentType.CENTER
+        });
+
+        const launchTitle = new Paragraph({children:[
+            Helpers.makeDefaultText("Обід",true)
+        ],
+        alignment:AlignmentType.CENTER});
+
+        const date = new Paragraph({
+            children:[
+                Helpers.makeDefaultText(`Дата: ${formatData(this.info.date.day,this.info.date.month,this.info.date.year)}`,true)
+            ]
+        });
+        const cookerSignature = new Paragraph({children:[
+            Helpers.makeDefaultText("Кухар _______________",true)
+        ]});
+        const allSum = new Paragraph({
+            children:[
+                Helpers.makeDefaultText(`Всього: ${this.info.price} грн`)
+            ]
+        })
+        
+        const doc = new Document({
+            sections:[
+                {children:[
+                    headerTable,
+                    new Paragraph({children:[]}), // these ones act as spaces
+                    new Paragraph({children:[]}),
+                    new Paragraph({children:[]}),
+                    menuTitle,
+                    new Paragraph({children:[]}),
+                    date,
+                    new Paragraph({children:[]}),
+                    launchTitle,
+                    table,
+                    new Paragraph({children:[]}),
+                    allSum,
+                    new Paragraph({children:[]}),
+                    new Paragraph({children:[]}),
+                    new Paragraph({children:[]}),
+                    cookerSignature,
+
+                ]}
+            ]
+        })
+
+        // Exports data in blob, then creates a file from it and downloads it
+        Packer.toBlob(doc).then((buffer)=>{
+            let file = new File([buffer],nameOfDocument,{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})
+            const link = document.querySelector("#export__link");
+    
+            link.href = URL.createObjectURL(file);
+            link.download = `${nameOfDocument}.docx`;
+            link.click();
+        });
+
+        
+    }
+
+    renderTableRows(){
+        let rows = []
+        for(let i of this.currentIngridients){
+            rows.push(
+                new TableRow({
+                    children:[
+                        Helpers.makeDefaultCell(String(i.weight),false),
+                        Helpers.makeDefaultCell(i._name,false),
+                        Helpers.makeDefaultCell(String(i.price),false)
+                    ]
+                })
+            )
+        }
+        return rows;
+    }
 }
 
 class MenuView{
@@ -325,42 +488,11 @@ class IngridientData {
     }
 }
 
-function makeDefaultText(text){
-    return new TextRun({
-        text:text,
-        font: "Times New Roman",
-        size: 28,
-        bold: true,      
-    })
-}
 
-function exportMenuInWord(){
-    const table = new Table({
-        rows:[
-            new TableRow()
-        ]
-    })
-    const admitParagraph = new Paragraph({
-        children:[
-            makeDefaultText("ЗАТВЕРДЖУЮ\n_______________ ФОП")
-        ],
-        alignment: AlignmentType.LEFT
-    })
-    const acceptParagraph = new Paragraph({
-        children:[
-            makeDefaultText("ПОГОДЖЕНО\n_______________ ДИРЕКТОР")
-        ],
-        alignment: AlignmentType.RIGHT
-    })
-    const menuTitle = new Paragraph({children:[
-        makeDefaultText("МЕНЮ")
-    ]});
-    const date = new Paragraph();
-    const cokkerSignature = new Paragraph();
 
-}
 
-window.addEventListener("load",(event)=>{
+
+window.addEventListener("load",async (event)=>{
     try {
         let menuElem = new MenuData(menu,ingridients);
         menuElem.createIngridients(ingridients);
@@ -372,6 +504,7 @@ window.addEventListener("load",(event)=>{
         let addIngridientButton = document.querySelector("#form__add-ingridient");
         let formIngridient = document.querySelector("#form__ingridients");
         let formSubmit = document.querySelector("#form__submit");
+        let menuExport = document.querySelector("#menu__export");
         
         addIngridientButton.addEventListener("click",(event)=>{
             event.preventDefault();
@@ -379,13 +512,20 @@ window.addEventListener("load",(event)=>{
             menuElem.addIngridient(allIngridients[ingr]);
             menuElem.RenderAll();
         })
-        console.log(menuElem.currentIngridients)
+
         formSubmit.addEventListener("click",(event)=>{
             event.preventDefault();
             menuElem.sendAllRequests();
         }) 
+
+        menuExport.addEventListener("click",(event)=>{
+            event.preventDefault();
+            menuElem.exportMenuInWord()
+        })
+       
     } catch (error) {
         alert(scriptError(error))
+        console.error(error)
     }
 
     
