@@ -12,7 +12,7 @@ let staticPath = "static.png";
 export async function getView(req,res){
     let ingridients = (await pool.query(allIngridientsQuery))[0]
 
-    res.render("Admin/IngridientsControl.ejs",{data:ingridients})
+    res.render("Admin/IngridientsControl.ejs",{data:JSON.stringify({ingridients})})
 }
     
 

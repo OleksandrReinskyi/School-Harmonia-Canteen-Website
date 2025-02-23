@@ -1,4 +1,5 @@
 <%- include("../partials/Header.ejs")%>
+<link rel="stylesheet" href="../CSS/ingridientsControl.css">
 <main>
     <form id="new-ingridient__form">
         <label>Виберіть зображення інгрідієнту: <input type="file" name="img" id="form__img"></label>
@@ -7,20 +8,11 @@
     </form>
     <section id="ingridients">
         <div id="ingridients__body">
-            <% data.map((item)=>{ %>
-                <div class="ingridient" data-id="<%= item.id %>">
-                    <div class="ingridient__container">
-                        <img class="ingridient__img" src="../<%= item.photo %>" alt="">
-                        <p class="ingridient__name"><%= item._name %></p>
-                    </div>
-                    <div class="ingridient__control">
-                        <button onclick="deleteButton(event)" class="ingridient__delete">Видалити</button>
-                        <button onclick="changeButton(event)" class="ingridient__change">Змінити</button>
-                    </div>
-                </div>
-            <%});%>
+
         </div>
     </section>
+    <%- include("../partials/ServerData.ejs")%>
     <script src="../JS/Admin/IngridientsControl.js" defer></script>
 </main>
 
+ 

@@ -1,21 +1,127 @@
+class Helpers{
+    static async request(data,type) {
+        let options = {
+            method:type,
+            body:data,
+            credentials:"include",
+            
+        }
 
-async function request(data,type) {
-    let options = {
-        method:type,
-        body:data,
-        credentials:"include",
+        if(type=="DELETE"){
+            options.headers = {
+                "Content-Type":"application/json;charset=utf-8"
+            }
+        }
+
+        let response = await fetch("/control/ingridients",options);
+        if(response.status != 200){
+            throw new Error(await response.text())
+        }
+        return await response.json();
+
+    }
+    static renderInputs(name){
+        return `
+            <form class="ingridient__inputs">
+                <input type="file" name="img" id="form__img">
+                <input type="text" name="name" value="${name}">
+            </form>
+        `
+}
+}
+
+class IngridientData{
+    constructor(id,_name,photo){
+        this.id = id;
+        this._name = _name;
+        this.photo = photo;
+
+        this.view = null
         
     }
+    createView(){
+        this.view = new IngridientView(this)
+    }
 
-    if(type=="DELETE"){
-        options.headers = {
-            "Content-Type":"application/json;charset=utf-8"
+}
+
+class IngridientView{
+    constructor(dataObj){
+        this.dataObj = dataObj;
+        this.container = document.createElement("div").classList.add("ingridient");
+        this.editorState = false;
+    }
+
+    changeEditorState(){
+        if(this.editorState == true){
+            this.editorState = false
+        }else if(this.editorState == false){
+            this.editorState = true;
         }
     }
 
-    let response = await fetch("/control/ingridients",options);
+    render(){
+        this.container.innerHTML = "";
+        let ingrBody = `
+                <div class="ingridient__container">
+                    <img class="ingridient__img" src="../${this.photo}" alt="">
+                    <p class="ingridient__name">${this._name}</p>
+                </div>
+                <div class="ingridient__control">
+                    <button onclick="deleteButton(event)" class="ingridient__delete">Видалити</button>
+                    <button onclick="changeButton(event)" class="ingridient__change">Змінити</button>
+                </div>
+        `
+        this.container.insertAdjacentHTML("beforeend",ingrBody);
+        this.container.querySelector(".ingridient__delete").addEventListener("click",(event)=>{
+            this.delete(event,this)
+        })
+    }
+    async delete(event,obj) {
+        if(!confirm("Ви дійсно бажаєте видалити даний інгдієнт? Його видалення призведе до зміни всіх меню, де він задіяний.")){
+            return;
+        }
+    
+        let id = obj.dataObj.id;
+        let imagePath = obj.dataObj.photo;
 
-    return response;
+        let data = await Helpers.request(JSON.stringify({id:id,img:imagePath}),"DELETE");
+        obj.container.remove();
+    
+    }
+    
+    async change(event,obj){
+        obj.changeEditorState();
+
+        obj.container.classList.toggle("hidden");
+        
+        let id = obj.dataObj.id
+        let target = event.target;
+
+        let ingrContainer = obj.container.querySelector(".ingridient__container");
+
+
+        if(obj.editorState == true){
+            ingrContainer.insertAdjacentHTML("afterend",Helpers.renderInputs(obj.dataObj._name))
+            target.innerText = "Завершити зміни"
+        }else if(obj.editorState == false){
+            let ingrInputs = obj.container.querySelector(".ingridient__inputs");
+
+            let formData = new FormData(ingrInputs);
+            formData.append("id",id);
+            formData.append("prevImg",obj.dataObj.photo);
+
+            if(formData.get("name") != obj.dataObj._name ||
+                formData.get("img").size != 0){
+                    let data = await Helpers.request(formData,"POST");
+                    obj.dataObj.photo = data.photo
+                    obj.dataObj._name = data.name;
+                }
+
+            ingrInputs.remove()
+            target.innerText = "Змінити"
+        }
+    }
 
 }
 
@@ -23,134 +129,61 @@ async function request(data,type) {
 
 
 
-const newIngridient = document.querySelector("#new-ingridient__form");
-const nameInput = document.querySelector("#form__name")
-const file = document.querySelector("#form__img")
-const ingridients = document.querySelector("#ingridients__body")
+document.addEventListener("DOMContentLoaded",(event)=>{
+    const newIngridient = document.querySelector("#new-ingridient__form");
+    const nameInput = document.querySelector("#form__name")
+    const file = document.querySelector("#form__img")
+    const ingridients = document.querySelector("#ingridients__body")
+    let {startIngridients} = window.serverData;
 
-
-
-/**
- * Creating new ingridients based on user input and immediately rendering them to the page. Data is sent from server.
- */
-
-newIngridient.addEventListener("submit",async (event)=>{
-    event.preventDefault();
-    let formData = new FormData();
-    formData.append("img",file.files[0]);
-    formData.append("name",nameInput.value);
-
-    let resp = await request(formData,"PUT")
     
-    if(resp.status == 200){
-        ingridients.insertAdjacentHTML("beforeend",createIngr(await resp.json()))
-    }else{
-        alert(await resp.text())
-    }
+
+    newIngridient.addEventListener("submit",async (event)=>{
+        event.preventDefault();
+        let formData = new FormData();
+        formData.append("img",file.files[0]);
+        formData.append("name",nameInput.value);
+    
+        let resp = await request(formData,"PUT")
+        
+        if(resp.status == 200){
+            ingridients.insertAdjacentHTML("beforeend",createIngr(await resp.json()))
+        }else{
+            alert(await resp.text())
+        }
+    })
 })
 
 
-function createIngr(data){
-    return `
-        <div class="ingridient" data-id="${data.id}">
-            <div class="ingridient__container">
-                <img class="ingridient__img" src="../${data.photo}" alt="">
-                <p class="ingridient__name">${data.name}</p>
-            </div>
-            <div class="ingridient__control">
-                <button onclick="deleteButton(event)" class="ingridient__delete">Видалити</button>
-                <button onclick="changeButton(event)" class="ingridient__change">Змінити</button>
-            </div>
-        </div>
-    `
-}
-
-/**
- * Deleting ingridients while also removing them from page.
- */
-
-
-async function deleteButton(event) {
-    if(!confirm("Ви дійсно бажаєте видалити даний інгдієнт? Його видалення призведе до зміни всіх меню, де він задіяний.")){
-        return;
-    }
-
-    let parent = event.target.closest(".ingridient");
-    let id = parent.getAttribute("data-id");
-    let imgPath = parent.querySelector(".ingridient__img").getAttribute("src").replace("../","")
-    let response = await request(JSON.stringify({id:id,img:imgPath}),"DELETE");
-    if(response.status==200){
-        parent.remove()
-    }else{
-        alert(await response.text());
-    }
-
-}
 
 
 
-/**
- * Changing ingridients this way:
- * 1) Render inputs for every field accordingly 
- * 2) Hide current info 
- * 3) Make a request if something has changed 
- * 4) Get new field values from request (image photo and stuff)
- */
-
-
-async function changeButton(event){
-    let target = event.target;
-    target.classList.toggle("active");
-    
-    let parent = target.closest(".ingridient");
-    let id = parent.getAttribute("data-id");
-
-    let ingrContainer = parent.querySelector(".ingridient__container");
-
-    let img = parent.querySelector(".ingridient__img");
-    let name = parent.querySelector(".ingridient__name");
+// /**
+//  * Creating new ingridients based on user input and immediately rendering them to the page. Data is sent from server.
+//  */
 
 
 
 
-    if(target.classList.contains("active")){
-        ingrContainer.style.display = "none";
-        ingrContainer.insertAdjacentHTML("afterend",renderInputs(name.innerText))
-        target.innerText = "Завершити зміни"
-    }else{
-        let ingrInputs = parent.querySelector(".ingridient__inputs");
-
-        let formData = new FormData(ingrInputs);
-        formData.append("id",id);
-        formData.append("prevImg",img.getAttribute("src").replace("../",""));
-        if(formData.get("name") != name.innerText ||
-            formData.get("img").size != 0){
-                let response = await request(formData,"POST");
-                
-                if(response.status == 200){
-                    let data = await response.json()
-                
-                    img.setAttribute("src","../"+data.photo);
-                    name.innerText = data.name;
-                }else{
-                    alert(await response.text())
-                
-                }
-
-            }
-
-        ingrContainer.style.display = "block";
-        ingrInputs.remove()
-        target.innerText = "Змінити"
-    }
-}
 
 
-function renderInputs(name){
-    return `
-        <form class="ingridient__inputs">
-            <input type="file" name="img" id="form__img">
-            <input type="text" name="name" value="${name}">
-        </form>
-    `
-}
+// /**
+//  * Deleting ingridients while also removing them from page.
+//  */
+
+
+
+
+
+
+// /**
+//  * Changing ingridients this way:
+//  * 1) Render inputs for every field accordingly 
+//  * 2) Hide current info 
+//  * 3) Make a request if something has changed 
+//  * 4) Get new field values from request (image photo and stuff)
+//  */
+
+
+
+
