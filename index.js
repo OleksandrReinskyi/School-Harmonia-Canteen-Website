@@ -19,7 +19,6 @@ import profileRouter from "./app/routers/profile.js"
 
 import { errorHandler } from "./app/helpers/Helpers.js";
 
-
 dotenv.config();
 
 const app = express();

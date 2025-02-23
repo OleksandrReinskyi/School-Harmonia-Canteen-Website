@@ -7,13 +7,34 @@ import cors from "cors"
 import { accessError } from "../helpers/ErrorMessages.js";
 
 
+
 let __dirname = process.cwd();
+
 const mimeTypes = {
     "css": "text/css",
     "js": "application/javascript",
     "json": "application/json",
     "csv": "text/csv",
+    "cjs":"application/javascript",
+    "mjs":"application/javascript"
 };
+const allowedModules = ["docx","xlsx-js-style"]
+
+
+function sendFiles(req,res,pathToFolder){
+    let extension = req.params.file.split(".").pop()
+    let MIMEType = mimeTypes[extension];
+
+    let base = path.join(__dirname,pathToFolder);
+    let filePath = path.resolve(base,req.params.file);
+
+    if (!filePath.startsWith(base)) {
+        return res.status(403).send(accessError.message);
+    }
+
+    res.set({"Content-Type":MIMEType})
+    res.sendFile(filePath)
+}
 
 async function connectServer(app){
     app.use(layouts);
@@ -26,30 +47,14 @@ async function connectServer(app){
     app.use(express.json())
     app.use(cors({origin:["localhost:3000"],credentials:true}))
 
-    
-
     app.use("/static/:file",(req,res)=>{
-        let MIMEType = mimeTypes[req.params.file.split(".")[1]];
-        let base = path.join(__dirname,"static");
-        let filePath = path.resolve(base,req.params.dir,req.params.file);
-        if (!filePath.startsWith(base)) {
-            return res.status(403).send(accessError.message);
-        }
-
-        res.set({
-            "Content-Type":MIMEType,
-        })
-        res.sendFile(filePath);
+        sendFiles(req,res,"static")
     })
 
-    app.get("/helpers/:file",(req,res)=>{
-        let MIMEType = mimeTypes[req.params.file.split(".")[1]];
-        let base = path.join(__dirname,"app/helpers");
-        let filePath = path.resolve(base,req.params.file);
-        res.set({"Content-Type":MIMEType})
-        res.sendFile(filePath)
-    })
-    
+    app.use("/utils/:file",(req,res)=>{sendFiles(req,res,"app/utils")})
+
+    app.get("/helpers/:file",(req,res)=>{sendFiles(req,res,"app/helpers")})
+
     app.use(express.static("app/static"));
     
 

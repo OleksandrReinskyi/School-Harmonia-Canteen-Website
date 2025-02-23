@@ -1,5 +1,6 @@
 
 
+
 /**
  * Adds zeros to the date for it to be shown in this format: xx.xx.xxxx
  * @returns {String}
@@ -53,3 +54,5 @@ export function timeCheck(dayAccessed,monthAccessed,yearAccessed){
     }
     return true;
 }   
+
+

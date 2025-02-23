@@ -1,6 +1,7 @@
 import { scriptError } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
+let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType} = window.docx;
 /**
  * ----- WARNING -----
  * This script doesn't send all of the changes immediately to server, it sends them in group when user clicks "refresh menu" button.
@@ -324,7 +325,40 @@ class IngridientData {
     }
 }
 
+function makeDefaultText(text){
+    return new TextRun({
+        text:text,
+        font: "Times New Roman",
+        size: 28,
+        bold: true,      
+    })
+}
 
+function exportMenuInWord(){
+    const table = new Table({
+        rows:[
+            new TableRow()
+        ]
+    })
+    const admitParagraph = new Paragraph({
+        children:[
+            makeDefaultText("ЗАТВЕРДЖУЮ\n_______________ ФОП")
+        ],
+        alignment: AlignmentType.LEFT
+    })
+    const acceptParagraph = new Paragraph({
+        children:[
+            makeDefaultText("ПОГОДЖЕНО\n_______________ ДИРЕКТОР")
+        ],
+        alignment: AlignmentType.RIGHT
+    })
+    const menuTitle = new Paragraph({children:[
+        makeDefaultText("МЕНЮ")
+    ]});
+    const date = new Paragraph();
+    const cokkerSignature = new Paragraph();
+
+}
 
 window.addEventListener("load",(event)=>{
     try {
@@ -345,7 +379,7 @@ window.addEventListener("load",(event)=>{
             menuElem.addIngridient(allIngridients[ingr]);
             menuElem.RenderAll();
         })
-        
+        console.log(menuElem.currentIngridients)
         formSubmit.addEventListener("click",(event)=>{
             event.preventDefault();
             menuElem.sendAllRequests();

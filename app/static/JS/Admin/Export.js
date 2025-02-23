@@ -1,7 +1,6 @@
-import XLSX from "./../Utils/xlsx.bundle.js" // very unsafe import (copy-pasted file from node_module into this directory)
 import { currentMonth,currentYear } from "../RenderHome.js";
 
-
+const XLSX = window.xlsx;
 
 /**
  * Makes a request to server to send data for all classes orders for this month and then exports it in .csv file
@@ -31,7 +30,11 @@ exportButton.addEventListener("click",async (event)=>{
 
             for(let index in data){
                 const ws = XLSX.utils.aoa_to_sheet([[]]);
+
                 let item = data[index];
+                if(Object.keys(item).length == 0){
+                    continue;
+                }
                 let days = []; // Create days arr for columns in excel sheet
                 for(let i of (((Object.values(item)[0])["orders"]).keys())){
                     let index = i+1;
