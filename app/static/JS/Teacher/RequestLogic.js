@@ -1,5 +1,5 @@
-import {idValidityError,timeError,scriptError} from "../../../helpers/ErrorMessages.js"
-const {canOrderToday,menu,pupils} = window.serverData;
+import {idValidityError,scriptError} from "../../../helpers/ErrorMessages.js"
+const {menu,pupils} = window.serverData;
 
 
 /**
@@ -62,16 +62,12 @@ function addPostRequestLogic(){
         })
         if(response.status != 200){
             throw new Error(await response.text())
-        }else{
-            alert(await response.text())
         }
     }
     
-    form.addEventListener("submit",(e)=>{
+    form.addEventListener("submit", async(event)=>{
         e.preventDefault()
         try{
-            if(!canOrderToday) throw timeError
-
             let currentInfo = extractInfo(checkboxes);
 
             let organizedAllPupils = organizeInitialInfo(pupils);
@@ -100,13 +96,13 @@ function addPostRequestLogic(){
             }
     
             if(deleteObj.pupils.length!=0){
-                sendRequest(deleteObj,"DELETE");
+                await sendRequest(deleteObj,"DELETE");
             }
             if(insertObj.pupils.length!=0){
-                sendRequest(insertObj,"POST");
+                await sendRequest(insertObj,"POST");
             }
         }catch(e){
-            alert(scriptError(e));
+            alert(e.message);
         }
     });
     

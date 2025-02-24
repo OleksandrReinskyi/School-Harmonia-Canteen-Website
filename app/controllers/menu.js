@@ -22,11 +22,14 @@ export async function getMenuUpdatePage(req,res){
     }
     menu.date = date;
     res.render("Admin/ChangeMenu.ejs",{
-        data:JSON.stringify({
+        data:{
             ingridients:ingridients,
-            allIngridients,
-            menu:menu ? menu : {}
-        })
+            allIngridients: allIngridients,
+            menu:menu ? menu : {},
+            toString(){
+                return JSON.stringify(this)
+            }
+        }
     })
 }
 

@@ -1,11 +1,9 @@
 import express from "express";
 import dotenv from "dotenv"
 
-
 import connectServer from "./app/api/connectServer.js";
 
 import { adminCheck, errorLogger, redirectMiddleware } from "./app/middlewares/middlewares.js";
-
 
 import loginRouter from "./app/routers/login.js";
 import homeRouter from "./app/routers/home.js"

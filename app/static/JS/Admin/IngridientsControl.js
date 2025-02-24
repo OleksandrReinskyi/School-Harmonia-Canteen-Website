@@ -1,3 +1,5 @@
+import { scriptError } from "../../../helpers/ErrorMessages.js";
+
 class Helpers{
     static async request(data,type) {
         let options = {
@@ -7,6 +9,7 @@ class Helpers{
             
         }
 
+        // We need to send data in json {id,imagePath (not to make another request to DB)}
         if(type=="DELETE"){
             options.headers = {
                 "Content-Type":"application/json;charset=utf-8"
@@ -22,6 +25,9 @@ class Helpers{
     }
 }
 
+/**
+ * A class that contains all of the ingridients and renders them
+ */
 class IngridientsBody{
     constructor(elemBody){
         this.ingridients = [];
@@ -33,7 +39,7 @@ class IngridientsBody{
         }
     }
     addIngridient(ingr){
-        let item = new IngridientData(ingr);
+        let item = new IngridientData(ingr,this);
         item.createView()
         this.ingridients.push(item)
     }
@@ -47,11 +53,16 @@ class IngridientsBody{
     }
 }
 
+/**
+ * Class that contains data about an ingridient and a link to its view
+ */
+
 class IngridientData{
-    constructor({id,_name,photo}){
+    constructor({id,_name,photo},parent){
         this.id = id;
         this._name = _name;
         this.photo = photo;
+        this.parent = parent;
 
         this.view = null
         
@@ -67,9 +78,14 @@ class IngridientView{
         this.dataObj = dataObj;
         this.container = document.createElement("div");
         this.container.classList.add("ingridient");
+        
         this.editorState = false;
+        this.inputs = null;
     }
-
+    
+    /**
+     * editorState is an indicator of the fact if an ingrdient is being edited with inputs
+     */
     changeEditorState(){
         if(this.editorState == true){
             this.editorState = false
@@ -98,6 +114,11 @@ class IngridientView{
             this.change(event,this)
         })
     }
+
+    /**
+     * Deletes and object from view, from database and from array
+     * @param {this} obj 
+     */
     async delete(event,obj) {
         if(!confirm("Ви дійсно бажаєте видалити даний інгдієнт? Його видалення призведе до зміни всіх меню, де він задіяний.")){
             return;
@@ -107,19 +128,35 @@ class IngridientView{
         let imagePath = obj.dataObj.photo;
 
         let data = await Helpers.request(JSON.stringify({id:id,img:imagePath}),"DELETE");
+
+
         obj.container.remove();
+        obj.dataObj.parent.ingridients.splice(obj.dataObj.parent.ingridients.findIndex((val)=>val==id),1)
     
     }
 
     renderInputs(name){
-        return `
-            <form class="ingridient__inputs">
-                <input type="file" name="img" id="form__img">
-                <input type="text" name="name" value="${name}">
-            </form>
-        `
+        let form = document.createElement("form");
+        form.classList.add("ingridient__inputs")
+        let imgInput = document.createElement("input");
+        imgInput.setAttribute("type","file");
+        imgInput.setAttribute("name","img")
+
+        let nameInput = document.createElement("input");
+        nameInput.setAttribute("type","text");
+        nameInput.setAttribute("name","name")
+        nameInput.value = name
+        
+        form.appendChild(imgInput)
+        form.appendChild(nameInput);
+
+        this.inputs = form;
     }
     
+    /**
+     * Toggles an editor state to an ingridient
+     * @param {this} obj 
+     */
     async change(event,obj){
         obj.changeEditorState();
 
@@ -130,14 +167,18 @@ class IngridientView{
         ingrContainer.classList.toggle("hidden");
         
 
-        if(obj.editorState == true){
-            ingrContainer.insertAdjacentHTML("afterend",obj.renderInputs(obj.dataObj._name)) //finish inputs
+        if(obj.editorState == true){ // adds inputs
+            obj.renderInputs(obj.dataObj._name)
+            ingrContainer.insertAdjacentElement("afterend",obj.inputs) 
             target.innerText = "Завершити зміни"
-        }else if(obj.editorState == false){
+        }else if(obj.editorState == false){ //reads values from inputs and sends a request if something has changed
 
-            let formData = new FormData(ingrInputs);
+            let formData = new FormData(obj.inputs);
             formData.append("id",id);
             formData.append("prevImg",obj.dataObj.photo);
+
+            obj.inputs.remove();
+            obj.inputs = null;
 
             if(formData.get("name") != obj.dataObj._name ||
                 formData.get("img").size != 0){
@@ -155,35 +196,40 @@ class IngridientView{
 
 }
 
-
-
-
-
-document.addEventListener("DOMContentLoaded",(event)=>{
-    const newIngridient = document.querySelector("#new-ingridient__form");
-    const nameInput = document.querySelector("#form__name")
-    const file = document.querySelector("#form__img")
-    const ingridientsElem = document.querySelector("#ingridients__body")
-    
-    let {ingridients} = window.serverData;
-    
-    let ingrBody = new IngridientsBody(ingridientsElem);
-    ingrBody.addIngridients(ingridients);
-    ingrBody.renderAll();
-
-    newIngridient.addEventListener("submit",async (event)=>{
-        event.preventDefault();
-        let formData = new FormData();
-        formData.append("img",file.files[0]);
-        formData.append("name",nameInput.value);
-    
-        let resp = await request(formData,"PUT")
-        let data = await resp.json();
-
-        ingrBody.addIngridient(data);
+function setUpDocument(){
+    try {
+        const newIngridient = document.querySelector("#new-ingridient__form");
+        const nameInput = document.querySelector("#form__name")
+        const file = document.querySelector("#form__img")
+        const ingridientsElem = document.querySelector("#ingridients__body")
+        
+        let {ingridients} = window.serverData;
+        
+        let ingrBody = new IngridientsBody(ingridientsElem);
+        ingrBody.addIngridients(ingridients);
         ingrBody.renderAll();
+
+        newIngridient.addEventListener("submit",async (event)=>{
+            event.preventDefault();
+            let formData = new FormData();
+            formData.append("img",file.files[0]);
+            formData.append("name",nameInput.value);
+        
+            let resp = await Helpers.request(formData,"PUT")
+            let data = await resp.json();
+
+            ingrBody.addIngridient(data);
+            ingrBody.renderAll();
     })
-})
+    } catch (error) {
+        alert(scriptError(error))
+        console.error(error)
+    }
+}
+
+
+
+document.addEventListener("DOMContentLoaded",setUpDocument)
 
 
 

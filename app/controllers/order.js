@@ -1,6 +1,6 @@
 import { SQLUserType } from "../helpers/data.js";
 import { successMessage, timeError, unforseenError } from "../helpers/ErrorMessages.js";
-import { timeCheck } from "../helpers/Helpers.js";
+import { timeCheck, weekEndCheck } from "../helpers/Helpers.js";
 import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
 import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherAdminRequest } from "../services/order.js";
 
@@ -12,13 +12,18 @@ import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherA
 export async function getView(req,res) {
     let info = res.locals.info
     let {day,month,year} = req.query;
-    
+
+    if(weekEndCheck(day,month,year)){
+        res.status(404).send("Не можна замовляти на вихідних!");
+        return;
+    }
+
     let userId = info.id; 
     let userType = info.user_type;
 
 
     let clientData = {};
-    clientData.canOrderToday = timeCheck(day,month,year)
+
     clientData.toString = function(){
         return JSON.stringify(this);
     }
@@ -36,7 +41,8 @@ export async function getView(req,res) {
 
 
 /**
-* Handles delete/post request on /order from users;
+ * Handles delete/post request on /order from users;
+ * --WARNING-- Admin can make an order anytime
  * @param {*} req 
  * @param {*} res 
  */
@@ -47,13 +53,19 @@ export async function requestFromUser(req,res){
     let message;
     let query
 
+    if(weekEndCheck(body.day,body.month,body.year)){
+        res.status(404).send("Не можна замовляти на вихідних!");
+        return
+    }
+
     if(req.method == "DELETE"){
         query = deleteOrder;
     }else if(req.method == "POST"){
         query = insertOrder;
     }
+
     try{
-        if(!timeCheck(body.day,body.month,body.year)){
+        if(!timeCheck(body.day,body.month,body.year) && (info.user_type !=  SQLUserType.admin)){
             throw timeError;
         }
         if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
@@ -64,18 +76,8 @@ export async function requestFromUser(req,res){
 
         message = successMessage
         res.statusCode = 200;
-    } 
-    catch(e){
-        
-        if(e instanceof TypeError){
-            message = e.message
-            res.statusCode = 400;
-        }else{
-            message = unforseenError.message
-            res.statusCode = 500;
-        }
-    }finally{
-        res.send(message);
+    }catch(e){
+        res.status(500).send(e.message)
     }
     
 

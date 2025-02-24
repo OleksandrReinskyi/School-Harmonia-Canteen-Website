@@ -1,4 +1,4 @@
-import {formatData} from "../../helpers/Helpers.js"
+import {formatData,weekEndCheck} from "../../helpers/Helpers.js"
 
 const table = document.querySelector("#table__body");
 let currentMonthTag = document.querySelector("#current__month");
@@ -32,6 +32,7 @@ export let currentMonth = date.getMonth();
 export let currentYear = date.getFullYear();
 
 
+
 function loadTable(currMonth,currYear){
     table.innerHTML = "";
 
@@ -40,17 +41,23 @@ function loadTable(currMonth,currYear){
 
     if(firstDayOfMonth == -1) firstDayOfMonth = 6;
 
-    let date = 1;
+    let dayOfMonth = 1;
     for(let rowNumber = 0; rowNumber<numberOfRows;rowNumber++){
         let row = document.createElement("tr");
         
         for(let dayNumber = 0; dayNumber<7;dayNumber++){
+
             let cell;
-            if((rowNumber==0 && dayNumber<firstDayOfMonth) || date>lastDateOfMonth){ // create cells for days that are not in the current month to keep calendar with rectangular shape
+            if((rowNumber==0 && dayNumber<firstDayOfMonth) || dayOfMonth>lastDateOfMonth){ // create cells for days that are not in the current month to keep calendar with rectangular shape
                 cell = createCell()
             }else{
-                cell = createCell(date, currMonth,currYear)
-                date = date+1;
+                if(weekEndCheck(dayOfMonth,currMonth,currYear)){
+                    dayOfMonth = dayOfMonth+1;
+                    continue;
+                }else{
+                    cell = createCell(dayOfMonth, currMonth,currYear)
+                }
+                dayOfMonth = dayOfMonth+1;
             }
 
             row.insertAdjacentElement("beforeend",cell);

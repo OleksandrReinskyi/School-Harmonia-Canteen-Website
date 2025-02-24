@@ -1,5 +1,5 @@
-import {idValidityError,timeError,scriptError} from "../../../helpers/ErrorMessages.js"
-let {ordered,menu,canOrderToday} = window.serverData;
+import {scriptError} from "../../../helpers/ErrorMessages.js"
+let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");
 const orderStatus =  document.getElementById("order__status");
@@ -39,8 +39,6 @@ async function sendRequest(type) {
     })
     if(response.status != 200){
         throw new Error(await response.text())
-    }else{
-        alert(await response.text())
     }
 }
 
@@ -50,7 +48,6 @@ changeOrderInfo(ordered);
 form.addEventListener("submit", async (event)=>{
     event.preventDefault();
     try{
-        if(!canOrderToday) {throw timeError}
         if(ordered == true){
             await sendRequest("DELETE");
             ordered = false;
@@ -59,11 +56,9 @@ form.addEventListener("submit", async (event)=>{
             await sendRequest("POST");
             ordered = true;
             changeOrderInfo(ordered)
-        }else{
-            throw new Error("Ordered is null of undefined!");
         }
     }catch(e){
-        alert(scriptError(e))
+        alert(e.message)
     }
     
 })

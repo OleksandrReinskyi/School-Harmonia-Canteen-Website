@@ -66,7 +66,7 @@ CREATE TABLE `order`(
 CREATE TABLE ingridient(
     id integer PRIMARY KEY AUTO_INCREMENT,
     _name TEXT NOT NULL,
-    photo VARCHAR(100) DEFAULT "imgs/static.png"
+    photo VARCHAR(100) DEFAULT "imgs/ingridients/static.png"
 );
 
 

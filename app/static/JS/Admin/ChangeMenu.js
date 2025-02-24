@@ -492,7 +492,7 @@ class IngridientData {
 
 
 
-window.addEventListener("load",async (event)=>{
+window.addEventListener("DOMContentLoaded",async (event)=>{
     try {
         let menuElem = new MenuData(menu,ingridients);
         menuElem.createIngridients(ingridients);

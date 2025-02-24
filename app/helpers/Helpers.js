@@ -56,3 +56,11 @@ export function timeCheck(dayAccessed,monthAccessed,yearAccessed){
 }   
 
 
+export function weekEndCheck(day,month,year){
+    let currDate = (new Date(year,month,day)).getDay();
+    if(currDate == 0|| currDate == 6){ // eg if the day is the weekend day;
+        return true;
+    }
+    return false;
+}
+

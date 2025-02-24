@@ -3,7 +3,7 @@ import pool from "../../api/connectDB.js"
 import { successMessage } from "../../helpers/ErrorMessages.js"
 import { deleteImage, getImagePath } from "../../services/control/ingridients.js"
 
-let staticPath = "static.png";
+
 
 /** 
  * Gets ingridients control view page for admin with all of the ingridients in database
@@ -21,10 +21,10 @@ export async function getView(req,res){
  */
 
 export async function createIngridient(req,res){
-    let imagePath = getImagePath(req,staticPath)
+    let imagePath = getImagePath(req)
     let {name} = req.body;
     let createdIngr = (await pool.query(createIngridientQuery,[name,imagePath]))[0].insertId;
-    res.status(200).send(JSON.stringify({id:createdIngr, photo:imagePath,name:name}))
+    res.status(200).send(JSON.stringify({id:createdIngr, photo:imagePath,_name:name}))
 }
 
 /**
@@ -35,7 +35,7 @@ export async function deleteIngridient(req,res){
     let {img,id} = req.body;
     
     await pool.query(deleteingridientQuery,[id]);
-    deleteImage(img,staticPath);
+    deleteImage(img);
     res.status(200).send(successMessage)
 }
 
@@ -46,12 +46,12 @@ export async function deleteIngridient(req,res){
 export async function updateIngridient(req,res){
     let {name,prevImg,id} = req.body;
     
-    let imagePath = getImagePath(req,staticPath)
+    let imagePath = getImagePath(req)
 
     await pool.query(updateIngridientQuery,[name,imagePath,id])
 
-    deleteImage(prevImg,staticPath)
+    deleteImage(prevImg)
 
     res.status(200).send(JSON.stringify({photo:imagePath,name:name}))
 
-}
+} 
