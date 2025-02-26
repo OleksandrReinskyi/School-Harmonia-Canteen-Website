@@ -22,3 +22,51 @@
     at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
     at insertIngridientsIntoMenu (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/menu.js:45:20)
     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Feb 26 2025 19:5 
+ METHOD: PUT, URL: http://localhost:3000/menu/ingridientsUpdate  
+ Error: Column 'menu_id' cannot be null
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at insertIngridientsIntoMenu (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/menu.js:45:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Feb 26 2025 19:8 
+ METHOD: PUT, URL: http://localhost:3000/menu/ingridientsUpdate  
+ Error: Column 'menu_id' cannot be null
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at insertIngridientsIntoMenu (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/menu.js:45:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Feb 26 2025 19:11 
+ METHOD: PUT, URL: http://localhost:3000/menu/ingridientsUpdate  
+ Error: Incorrect integer value: 'Ваш запит успішно опрацьовано!' for column 'menu_id' at row 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at insertIngridientsIntoMenu (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/menu.js:45:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Feb 26 2025 19:24 
+ METHOD: POST, URL: http://localhost:3000/order  
+ Error: Нажаль замовляти після 9 години не можна!
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/helpers/ErrorMessages.js:8:25
+    at ModuleJob.run (node:internal/modules/esm/module_job:272:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:583:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:98:5)
+
+
+ 0: Wed Feb 26 2025 19:30 
+ METHOD: POST, URL: http://localhost:3000/order  
+ SyntaxError: Unexpected token 'E', "Error: Наж"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at requestFromUser (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/order.js:69:35)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/helpers/Helpers.js:31:26
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:145:7)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:145:7)
+    at Route.dispatch (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\index.js:284:15

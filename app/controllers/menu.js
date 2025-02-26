@@ -13,7 +13,7 @@ export async function getMenuUpdatePage(req,res){
     let menu = (await pool.query(menuQuery,[date.day,date.month,date.year]))[0][0] ;
     
     let allIngridients = (await pool.query(allIngridientsQuery,[date.day,date.month,date.year]))[0]; 
-    if(!menu){
+    if(!menu){ // if menu wasn't created yet, we send an empty object to just be able to crate a class without an error
         menu = {
             id:null,
             price: 0,
@@ -44,7 +44,7 @@ export async function insertIngridientsIntoMenu(req,res){
     for await(let i of ingridients){
         await pool.query(insertIngridients,[menuId,i,0,0])
     }
-    res.status(200).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
 
 }
 
@@ -91,14 +91,14 @@ export async function updateMenuInfo(req,res){
     const {_name,price} = req.body;
     const date = req.body.date;
     const menuId = req.body.id;
-    let message;
+    let message = {};
 
     if(menuId==null){ // create a menu and send its id as response
         let result = (await pool.query(insertMenu,[_name,date.day,date.month,date.year,price]));
-        message = result[0].insertId
+        message.menuId = result[0].insertId;
     }else{
         await pool.query(updateMenu,[_name,price,menuId])
-        message = successMessage;
+        message.message = successMessage;
     }
 
     res.status(200).send(JSON.stringify(message))

@@ -55,6 +55,6 @@ export async function login(req,res) {
                 res.status(200).send(successMessage)
         });
     }else{
-        res.status(404).send(loginError.message);
+        res.status(loginError.code).send(loginError.message);
     } 
 }

@@ -1,21 +1,66 @@
-class TimeError extends Error{
-    constructor(message){
+// 403 - forbidden resource
+// 409 - conflict with server state
+// 404 - not found
+// 500 - internal server error
+
+class DetailedError extends Error{
+    constructor(message,code){
         super(message)
+        this.code = code;
     }
 }
 
-export let idValidityError =  new Error("У Вас немає доступу до користувачів, дані яких Ви намагаєтесь змінити!");
-export let timeError =  new TimeError("Нажаль замовляти після 9 години не можна!");
+export let idValidityError =  new DetailedError("У Вас немає доступу до користувачів, дані яких Ви намагаєтесь змінити!",403);
+export let timeError =  new DetailedError("Нажаль замовляти після 9 години не можна!",409);
 export let scriptError = function (e){
-    if(e instanceof TimeError){
-        return e.message
-    }
-    return `Сталася помилка. Повторіть запит ще раз та, по можливості, повідомте про неї адміністратора! \n Текст помилки: ${e.message}`
+    return `Сталася помилка на користувацькій частині, повідомте про неї адміністратора! \n Назва помилки: ${e.name}\n Текст помилки: ${e.message}\n Причина помилки: ${e.cause}`
 }
 
-export let loginError = new Error("Неправильний логін або пароль!")
-export let unforseenError = new Error("Йой, сталася непередбачувана помилка, повідомте про неї адміністратора!")
-export let userTypeError = new Error("Такого типу користувача не існує!")
-export let accessError = new Error("У вас немає доступу до даної сторінки!")
-export let successMessage = "Ваш запит успішно опрацьовано!"
-export let invalidPasswordError = new Error("Неправильний пароль!")
+export let loginError = new DetailedError("Неправильний логін або пароль!",404)
+export let unforseenError = new DetailedError("Йой, сталася непередбачувана помилка на сервері, повідомте про неї адміністратора!",500)
+export let userTypeError = new DetailedError("Такого типу користувача не існує!",404)
+export let accessError = new DetailedError("У вас немає доступу до даної сторінки!",403)
+export let successMessage = new DetailedError("Ваш запит успішно опрацьовано!",200)
+export let invalidPasswordError = new DetailedError("Неправильний пароль!",404)
+
+class ServerError extends Error{
+    constructor(message){
+        super(message);
+        this.serverError = true;
+    }
+}
+
+export async function formatErrors(response){
+    return new ServerError(await response.text())
+}
+
+/**
+ * Differentiates server errors from script errors. Then creates a place between <header> and <main>, where info about those errors will be inserted.
+ * @param {Error} err 
+ * @param {Document} document 
+ */
+
+export function handleErrors(err,document){
+    let error = "";
+    if(err.serverError){
+        error = err.message;
+    }else{
+        console.error(err);
+        error = scriptError(err);
+    }
+    let place = document.createElement("div");
+    place.setAttribute("id","errorPlace")
+
+    let text = document.createElement("p");
+    text.innerHTML = error.replace(/\n/g,"<br>");;
+    place.appendChild(text);
+
+    let button = document.createElement("button");
+    button.innerText = "Закрити";
+    button.addEventListener("click",(event)=>{
+        place.remove()
+    })
+    place.appendChild(button)
+
+    document.querySelector("main").insertAdjacentElement("beforebegin",place)
+}

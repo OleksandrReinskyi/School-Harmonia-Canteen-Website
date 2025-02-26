@@ -1,4 +1,4 @@
-import {scriptError} from "../../../helpers/ErrorMessages.js"
+import {scriptError, timeError} from "../../../helpers/ErrorMessages.js"
 let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");
@@ -37,15 +37,18 @@ async function sendRequest(type) {
             "Content-Type":"application/json;charset=utf-8"
         }
     })
-    if(response.status != 200){
+    if(!response.ok){
         throw new Error(await response.text())
+    }else{
+        return await response.text()
     }
+
 }
 
 
 changeOrderInfo(ordered);
 
-form.addEventListener("submit", async (event)=>{
+async function formSubmit(event){
     event.preventDefault();
     try{
         if(ordered == true){
@@ -58,7 +61,14 @@ form.addEventListener("submit", async (event)=>{
             changeOrderInfo(ordered)
         }
     }catch(e){
-        alert(e.message)
+        if(e.message == timeError.message){
+            alert(e.message)
+        }else{
+            console.error(e)
+            alert(scriptError(e));
+        }
+
     }
-    
-})
+}
+
+form.addEventListener("submit", formSubmit);

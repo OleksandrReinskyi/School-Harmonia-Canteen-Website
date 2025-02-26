@@ -9,44 +9,42 @@ const {menu,pupils} = window.serverData;
  * 2) It checks if the data was changed and which way (deleted a check or added a check)
  * 3) Puts users` ids into appropriate objects and makes a request with them
  */
+function extractInfo(checkboxes){ // extracts all info from checkboxes
+    let array = [];
+    for(let i in checkboxes){
+        let obj = {};
+        let element = checkboxes[i]; 
+
+        obj.user_id = element.getAttribute("name");
+        obj.ordered = element.checked ? true : false;
+        array.push(obj)
+    }
+    return array;
+}
+
+function checkIDValidity(currentInfo,allPupils){
+    for(let i = 0; i<currentInfo.length;i++){
+        if(typeof allPupils[currentInfo[i].user_id] === undefined){
+            throw idValidityError
+        }else{
+            continue
+        }
+    }
+}
+
+function organizeInitialInfo(pupilsThatOrdered){ // makes object more compact for further search {id:ordered}
+    let obj={};
+    for(let i = 0; i < pupilsThatOrdered.length;i++){
+        let element = pupilsThatOrdered[i];
+        obj[element.user_id] = element.ordered;
+    }
+    return obj;
+}
 
 function addPostRequestLogic(){
 
     const form = document.querySelector("#orders");
     const checkboxes = Array.from(document.querySelectorAll(".orders_checkbox"));
-
-    function extractInfo(checkboxes){ // extracts all info from checkboxes
-        let array = [];
-        for(let i in checkboxes){
-            let obj = {};
-            let element = checkboxes[i]; 
-
-            obj.user_id = element.getAttribute("name");
-            obj.ordered = element.checked ? true : false;
-            array.push(obj)
-        }
-        return array;
-    }
-
-    function checkIDValidity(currentInfo,allPupils){
-        for(let i = 0; i<currentInfo.length;i++){
-            if(typeof allPupils[currentInfo[i].user_id] === undefined){
-                throw idValidityError
-            }else{
-                continue
-            }
-        }
-    }
-
-    function organizeInitialInfo(pupilsThatOrdered){ // makes object more compact for further search {id:ordered}
-        let obj={};
-        for(let i = 0; i < pupilsThatOrdered.length;i++){
-            let element = pupilsThatOrdered[i];
-            obj[element.user_id] = element.ordered;
-        }
-        return obj;
-    }
-    
 
     async function sendRequest(obj,type) {
         obj.day = menu.info.day;
@@ -102,12 +100,13 @@ function addPostRequestLogic(){
                 await sendRequest(insertObj,"POST");
             }
         }catch(e){
-            alert(e.message);
+            console.error(e)
+            alert(scriptError(e));
         }
     });
     
 }
 
-document.addEventListener("DOMContentLoaded",(addEventListener)=>{
+document.addEventListener("DOMContentLoaded",(event)=>{
     addPostRequestLogic();
 })

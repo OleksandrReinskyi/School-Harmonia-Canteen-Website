@@ -196,7 +196,7 @@ class MenuData{
     async sendAllRequests(){ 
         try {
             let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
-
+            console.log(menuId)
             if(this.insertList.length!=0) await Helpers.sendIngridientRequest(this.insertList,this.info.date,menuId,"PUT", "/menu/ingridientsUpdate");
     
             if(this.deleteList.length!=0) await  Helpers.sendIngridientRequest(this.deleteList,this.info.date,menuId,"DELETE", "/menu/ingridientsUpdate");
@@ -492,7 +492,7 @@ class IngridientData {
 
 
 
-window.addEventListener("DOMContentLoaded",async (event)=>{
+window.addEventListener("DOMContentLoaded",async (event)=>{ 
     try {
         let menuElem = new MenuData(menu,ingridients);
         menuElem.createIngridients(ingridients);

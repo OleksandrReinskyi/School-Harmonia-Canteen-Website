@@ -49,7 +49,7 @@ export function errorLogger(err, req, res, next){
     
     fs.appendFileSync(path.join(process.cwd(),"ErrorLog.txt"),errorData)
 
-    res.status(500).send(unforseenError.message + "\nКод помилки: " + errorId);
+    res.status(unforseenError.code).send(unforseenError.message + "\nКод помилки: " + errorId);
 };
 
 

@@ -24,6 +24,7 @@ export async function createIngridient(req,res){
     let imagePath = getImagePath(req)
     let {name} = req.body;
     let createdIngr = (await pool.query(createIngridientQuery,[name,imagePath]))[0].insertId;
+    
     res.status(200).send(JSON.stringify({id:createdIngr, photo:imagePath,_name:name}))
 }
 
@@ -33,10 +34,11 @@ export async function createIngridient(req,res){
 
 export async function deleteIngridient(req,res){
     let {img,id} = req.body;
-    
     await pool.query(deleteingridientQuery,[id]);
+
+
     deleteImage(img);
-    res.status(200).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
 }
 
 /**

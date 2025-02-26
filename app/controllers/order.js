@@ -14,7 +14,7 @@ export async function getView(req,res) {
     let {day,month,year} = req.query;
 
     if(weekEndCheck(day,month,year)){
-        res.status(404).send("Не можна замовляти на вихідних!");
+        res.status(404).send();
         return;
     }
 
@@ -64,21 +64,19 @@ export async function requestFromUser(req,res){
         query = insertOrder;
     }
 
-    try{
-        if(!timeCheck(body.day,body.month,body.year) && (info.user_type !=  SQLUserType.admin)){
-            throw timeError;
-        }
-        if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
-            handleTeacherAdminRequest(body,query);
-        }else if(info.user_type == SQLUserType.pupil){
-            handleStudentRequest(info.id,body,query)
-        }
 
-        message = successMessage
-        res.statusCode = 200;
-    }catch(e){
-        res.status(500).send(e.message)
+    if(!timeCheck(body.day,body.month,body.year) && (info.user_type !=  SQLUserType.admin)){
+        res.status(403).send(timeError.message);
+        return;
     }
+    if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
+        handleTeacherAdminRequest(body,query);
+    }else if(info.user_type == SQLUserType.pupil){
+        handleStudentRequest(info.id,body,query)
+    }
+
+    res.status(200).send(successMessage)
+    
     
 
 }

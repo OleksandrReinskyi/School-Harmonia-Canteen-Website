@@ -1,3 +1,4 @@
+import { handleErrors } from "../../../helpers/ErrorMessages.js";
 import {formatData} from "../../../helpers/Helpers.js"
 
 let data = window.serverData;
@@ -138,5 +139,14 @@ function exportData(data){
     link.click();
 }
 
-document.querySelector("#info__export").addEventListener("click",(event)=>{exportData(data)})
-renderSVG();
+document.addEventListener("DOMContentLoaded",(event)=>{
+    try{
+        document.querySelector("#info__export").addEventListener("click",(event)=>{exportData(data)})
+        renderSVG(); 
+    }catch(err){
+        handleErrors(err,document)
+    }
+
+})
+
+

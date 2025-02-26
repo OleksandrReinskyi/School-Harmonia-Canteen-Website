@@ -1,4 +1,4 @@
-import { scriptError } from "../../../helpers/ErrorMessages.js";
+import {formatErrors, handleErrors} from "../../../helpers/ErrorMessages.js";
 
 class Helpers{
     static async request(data,type) {
@@ -17,8 +17,8 @@ class Helpers{
         }
 
         let response = await fetch("/control/ingridients",options);
-        if(response.status != 200){
-            throw new Error(await response.text())
+        if(!response.ok){
+            throw await formatErrors(response)
         }
         return response;
 
@@ -197,7 +197,7 @@ class IngridientView{
 }
 
 function setUpDocument(){
-    try {
+
         const newIngridient = document.querySelector("#new-ingridient__form");
         const nameInput = document.querySelector("#form__name")
         const file = document.querySelector("#form__img")
@@ -221,13 +221,15 @@ function setUpDocument(){
             ingrBody.addIngridient(data);
             ingrBody.renderAll();
     })
-    } catch (error) {
-        alert(scriptError(error))
-        console.error(error)
-    }
+
 }
 
-
+window.addEventListener("error",function(e){
+    handleErrors(e.error,document)
+})
+window.addEventListener("unhandledrejection",function(e){
+    handleErrors(e.reason,document)
+})
 
 document.addEventListener("DOMContentLoaded",setUpDocument)
 
