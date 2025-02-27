@@ -1,4 +1,4 @@
-import {scriptError, timeError} from "../../../helpers/ErrorMessages.js"
+import {formatErrors, scriptError, setUpErrorHandling, timeError} from "../../../helpers/ErrorMessages.js"
 let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");
@@ -38,37 +38,28 @@ async function sendRequest(type) {
         }
     })
     if(!response.ok){
-        throw new Error(await response.text())
+        throw await formatErrors(response)
     }else{
-        return await response.text()
+        alert(await response.text())
     }
 
 }
-
-
-changeOrderInfo(ordered);
 
 async function formSubmit(event){
     event.preventDefault();
-    try{
-        if(ordered == true){
-            await sendRequest("DELETE");
-            ordered = false;
-            changeOrderInfo(ordered)
-        }else if(ordered == false){
-            await sendRequest("POST");
-            ordered = true;
-            changeOrderInfo(ordered)
-        }
-    }catch(e){
-        if(e.message == timeError.message){
-            alert(e.message)
-        }else{
-            console.error(e)
-            alert(scriptError(e));
-        }
-
+    if(ordered == true){
+        await sendRequest("DELETE");
+        ordered = false;
+        changeOrderInfo(ordered)
+    }else if(ordered == false){
+        await sendRequest("POST");
+        ordered = true;
+        changeOrderInfo(ordered)
     }
+
 }
 
+setUpErrorHandling(window)
+
+changeOrderInfo(ordered);
 form.addEventListener("submit", formSubmit);

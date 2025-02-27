@@ -1,4 +1,4 @@
-import {formatErrors, handleErrors} from "../../../helpers/ErrorMessages.js";
+import {formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js";
 
 class Helpers{
     static async request(data,type) {
@@ -224,12 +224,7 @@ function setUpDocument(){
 
 }
 
-window.addEventListener("error",function(e){
-    handleErrors(e.error,document)
-})
-window.addEventListener("unhandledrejection",function(e){
-    handleErrors(e.reason,document)
-})
+setUpErrorHandling(window)
 
 document.addEventListener("DOMContentLoaded",setUpDocument)
 

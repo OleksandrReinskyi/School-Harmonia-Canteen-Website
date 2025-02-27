@@ -88,6 +88,6 @@ export async function handleTeacherAdminRequest(body,query) {
  * @param {Object} body // object from user
  * @param {String} query // the query
  */
-export async function handleStudentRequest(id,body,query) { 
+export async function handleStudentRequest(id,body,query) {
     await pool.query(query,[id,SQLUserType.pupil,body.day,body.month,body.year]);
 }

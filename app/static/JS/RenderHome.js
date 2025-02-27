@@ -1,3 +1,5 @@
+import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { handleErrors } from "../../helpers/ErrorMessages.js";
 import {formatData,weekEndCheck} from "../../helpers/Helpers.js"
 
 const table = document.querySelector("#table__body");
@@ -88,6 +90,11 @@ function createCell(day,month,year){
     }
     return cell;
 }
+
+
+setUpErrorHandling(window)
+
+
 loadTable(currentMonth,currentYear)
 
 buttonNext.addEventListener("click",(event)=>{
@@ -110,3 +117,4 @@ buttonPrev.addEventListener("click",(event)=>{
 
     loadTable(currentMonth,currentYear)
 })
+

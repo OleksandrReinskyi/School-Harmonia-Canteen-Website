@@ -8,7 +8,15 @@
 
 export function formatData(day,month,year){
     let formattedMoth = Number(month) + 1;
-    return `${day<10 ? "0" + day : day}.${formattedMoth < 10 ? "0"+formattedMoth : formattedMoth}.${year}`
+
+    let dayFin; 
+    let monthFin = formattedMoth < 10 ? "0"+formattedMoth : formattedMoth;
+    if(day == null){
+        dayFin = "";
+    }else{
+        dayFin = (day<10 ? "0" + day : day)+"."
+    }
+    return `${dayFin}${monthFin}.${year}`
 }
 
 

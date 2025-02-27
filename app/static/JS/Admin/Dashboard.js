@@ -139,14 +139,17 @@ function exportData(data){
     link.click();
 }
 
-document.addEventListener("DOMContentLoaded",(event)=>{
-    try{
-        document.querySelector("#info__export").addEventListener("click",(event)=>{exportData(data)})
-        renderSVG(); 
-    }catch(err){
-        handleErrors(err,document)
-    }
 
+window.addEventListener("error",function(e){
+    handleErrors(e.error,document)
+})
+window.addEventListener("unhandledrejection",function(e){
+    handleErrors(e.reason,document)
+})
+
+document.addEventListener("DOMContentLoaded",(event)=>{
+    document.querySelector("#info__export").addEventListener("click",(event)=>{exportData(data)})
+    renderSVG(); 
 })
 
 

@@ -1,4 +1,5 @@
-import {formatErrors, handleErrors } from "../../helpers/ErrorMessages.js";
+import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import {formatErrors } from "../../helpers/ErrorMessages.js";
 
 const form = document.querySelector("form");
 const inputName = document.querySelector("#inputName");
@@ -26,11 +27,6 @@ async function login(event){
    
 }
 
-window.addEventListener("error",function(e){
-    handleErrors(e.error,document)
-})
-window.addEventListener("unhandledrejection",function(e){
-    handleErrors(e.reason,document)
-})
+setUpErrorHandling(window)
 
 form.addEventListener("submit",login)

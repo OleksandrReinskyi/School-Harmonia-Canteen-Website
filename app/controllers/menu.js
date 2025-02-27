@@ -58,7 +58,7 @@ export async function deleteIngridientsFromMenu(req,res) {
     for await(let i of ingridients){
         await pool.query(deleteIngridients,[menuId,i])
     }
-    res.status(200).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
 }
 
 
@@ -79,7 +79,7 @@ export async function updateMenuIngridients(req,res){
         }
     }
 
-    res.status(200).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
 
 }
 
@@ -98,8 +98,8 @@ export async function updateMenuInfo(req,res){
         message.menuId = result[0].insertId;
     }else{
         await pool.query(updateMenu,[_name,price,menuId])
-        message.message = successMessage;
+        message.message = successMessage.message;
     }
 
-    res.status(200).send(JSON.stringify(message))
+    res.status(successMessage.code).send(JSON.stringify(message))
 }

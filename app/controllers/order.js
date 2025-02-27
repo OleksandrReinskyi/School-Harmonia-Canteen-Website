@@ -1,5 +1,5 @@
 import { SQLUserType } from "../helpers/data.js";
-import { successMessage, timeError, unforseenError } from "../helpers/ErrorMessages.js";
+import { successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
 import { timeCheck, weekEndCheck } from "../helpers/Helpers.js";
 import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
 import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherAdminRequest } from "../services/order.js";
@@ -14,7 +14,7 @@ export async function getView(req,res) {
     let {day,month,year} = req.query;
 
     if(weekEndCheck(day,month,year)){
-        res.status(404).send();
+        res.status(weekendForbiddenError.code).send(weekendForbiddenError.message);
         return;
     }
 
@@ -50,11 +50,10 @@ export async function getView(req,res) {
 export async function requestFromUser(req,res){ 
     let info = res.locals.info;
     let body = req.body;
-    let message;
-    let query
+    let query;
 
     if(weekEndCheck(body.day,body.month,body.year)){
-        res.status(404).send("Не можна замовляти на вихідних!");
+        res.status(weekendForbiddenError.code).send(weekendForbiddenError.message);
         return
     }
 
@@ -66,7 +65,7 @@ export async function requestFromUser(req,res){
 
 
     if(!timeCheck(body.day,body.month,body.year) && (info.user_type !=  SQLUserType.admin)){
-        res.status(403).send(timeError.message);
+        res.status(timeError.code).send(timeError.message);
         return;
     }
     if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
@@ -75,7 +74,7 @@ export async function requestFromUser(req,res){
         handleStudentRequest(info.id,body,query)
     }
 
-    res.status(200).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
     
     
 

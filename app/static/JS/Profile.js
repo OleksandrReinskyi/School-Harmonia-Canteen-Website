@@ -1,8 +1,15 @@
+import { formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
+
 const formReset = document.getElementById("main__formReset");
 const oldInput = document.getElementById("oldPassword");
 const newInput = document.getElementById("newPassword");
 
 let url = "/profile"
+
+
+
+setUpErrorHandling(window);
+
 
 formReset.addEventListener("submit",async (event)=>{
     event.preventDefault();
@@ -16,6 +23,10 @@ formReset.addEventListener("submit",async (event)=>{
         headers:{"Content-Type":"application/json"}
     })
 
+    if(!response.ok){
+        throw await formatErrors(response);
+    }
     alert(await response.text())
 
 })
+

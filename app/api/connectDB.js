@@ -20,6 +20,7 @@ class Database {
             });
             Database.instance = this;
         }
+
         return Database.instance;
     }
 

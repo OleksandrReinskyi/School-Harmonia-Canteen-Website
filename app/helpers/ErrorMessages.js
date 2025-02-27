@@ -23,12 +23,18 @@ export let accessError = new DetailedError("У вас немає доступу 
 export let successMessage = new DetailedError("Ваш запит успішно опрацьовано!",200)
 export let invalidPasswordError = new DetailedError("Неправильний пароль!",404)
 
+export let weekendForbiddenError = new DetailedError("Нажаль замовляти на вихідні не можна!", 409)
+
 class ServerError extends Error{
     constructor(message){
         super(message);
         this.serverError = true;
     }
 }
+
+/**
+ * Formats server errors so they contain an addtional field, indication that they occured on server
+ */
 
 export async function formatErrors(response){
     return new ServerError(await response.text())
@@ -48,6 +54,8 @@ export function handleErrors(err,document){
         console.error(err);
         error = scriptError(err);
     }
+    document.querySelector("#errorPlace")?.remove();
+
     let place = document.createElement("div");
     place.setAttribute("id","errorPlace")
 
@@ -63,4 +71,19 @@ export function handleErrors(err,document){
     place.appendChild(button)
 
     document.querySelector("main").insertAdjacentElement("beforebegin",place)
+}
+
+
+/**
+ * Sets up error handling on client side
+ */
+
+export function setUpErrorHandling(window){
+    window.addEventListener("error",function(e){
+        handleErrors(e.error,document)
+
+    })
+    window.addEventListener("unhandledrejection",function(e){
+        handleErrors(e.reason,document)    
+    })
 }

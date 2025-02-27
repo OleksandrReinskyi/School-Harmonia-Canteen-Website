@@ -1,3 +1,5 @@
+import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+
 const {pupils} = window.serverData;
 
 const table = document.querySelector("#orders_table");
@@ -23,6 +25,9 @@ function createTableRow(pupil){
     `
 }
 
+setUpErrorHandling(window)
+
 document.addEventListener("DOMContentLoaded",(addEventListener)=>{
     renderTable(pupils);
 })
+

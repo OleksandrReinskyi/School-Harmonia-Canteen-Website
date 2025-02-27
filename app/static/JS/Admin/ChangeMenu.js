@@ -1,4 +1,4 @@
-import { scriptError } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, scriptError, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
 /**
@@ -47,8 +47,8 @@ class Helpers{
                 "Content-Type":"application/json;charset=utf-8"
             }
         })
-        if(response.status != 200){
-            throw new Error(await response.text())
+        if(!response.ok){
+            throw await formatErrors(response)
         }else{
             alert(await response.text())
         }
@@ -67,8 +67,8 @@ class Helpers{
                 "Content-Type":"application/json;charset=utf-8"
             }
         })
-        if(response.status != 200){
-            throw new Error(await response.text())
+        if(!response.ok){
+            throw await formatErrors(response)
         }
         return (await response.json()).menuId;
     }
@@ -194,17 +194,15 @@ class MenuData{
      * Sends all requests to servers;
      */
     async sendAllRequests(){ 
-        try {
-            let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
-            console.log(menuId)
-            if(this.insertList.length!=0) await Helpers.sendIngridientRequest(this.insertList,this.info.date,menuId,"PUT", "/menu/ingridientsUpdate");
-    
-            if(this.deleteList.length!=0) await  Helpers.sendIngridientRequest(this.deleteList,this.info.date,menuId,"DELETE", "/menu/ingridientsUpdate");
-    
-            if(Object.keys(this.updateObj).length!=0) await Helpers.sendIngridientRequest(this.updateObj,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");  
-        } catch (error) {
-            alert(error.message)
-        }
+
+        let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
+        console.log(menuId)
+        if(this.insertList.length!=0) await Helpers.sendIngridientRequest(this.insertList,this.info.date,menuId,"PUT", "/menu/ingridientsUpdate");
+
+        if(this.deleteList.length!=0) await  Helpers.sendIngridientRequest(this.deleteList,this.info.date,menuId,"DELETE", "/menu/ingridientsUpdate");
+
+        if(Object.keys(this.updateObj).length!=0) await Helpers.sendIngridientRequest(this.updateObj,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");  
+
        
     }
 
@@ -490,43 +488,40 @@ class IngridientData {
 
 
 
-
-
-window.addEventListener("DOMContentLoaded",async (event)=>{ 
-    try {
-        let menuElem = new MenuData(menu,ingridients);
-        menuElem.createIngridients(ingridients);
-        menuElem.calculatePrice()
-        menuElem.RenderAll()
-        allIngridients = Helpers.normalizeData(allIngridients)
-        
-        
-        let addIngridientButton = document.querySelector("#form__add-ingridient");
-        let formIngridient = document.querySelector("#form__ingridients");
-        let formSubmit = document.querySelector("#form__submit");
-        let menuExport = document.querySelector("#menu__export");
-        
-        addIngridientButton.addEventListener("click",(event)=>{
-            event.preventDefault();
-            let ingr = formIngridient.value;
-            menuElem.addIngridient(allIngridients[ingr]);
-            menuElem.RenderAll();
-        })
-
-        formSubmit.addEventListener("click",(event)=>{
-            event.preventDefault();
-            menuElem.sendAllRequests();
-        }) 
-
-        menuExport.addEventListener("click",(event)=>{
-            event.preventDefault();
-            menuElem.exportMenuInWord()
-        })
-       
-    } catch (error) {
-        alert(scriptError(error))
-        console.error(error)
-    }
-
+async function setUpDocument(event){
+    let menuElem = new MenuData(menu,ingridients);
+    menuElem.createIngridients(ingridients);
+    menuElem.calculatePrice()
+    menuElem.RenderAll()
+    allIngridients = Helpers.normalizeData(allIngridients)
     
-})
+    
+    let addIngridientButton = document.querySelector("#form__add-ingridient");
+    let formIngridient = document.querySelector("#form__ingridients");
+    let formSubmit = document.querySelector("#form__submit");
+    let menuExport = document.querySelector("#menu__export");
+    
+    addIngridientButton.addEventListener("click",(event)=>{
+        event.preventDefault();
+        let ingr = formIngridient.value;
+        menuElem.addIngridient(allIngridients[ingr]);
+        menuElem.RenderAll();
+    })
+
+    formSubmit.addEventListener("click",(event)=>{
+        event.preventDefault();
+        menuElem.sendAllRequests();
+    }) 
+
+    menuExport.addEventListener("click",(event)=>{
+        event.preventDefault();
+        menuElem.exportMenuInWord()
+    })
+}
+
+
+setUpErrorHandling(window)
+
+
+
+window.addEventListener("DOMContentLoaded",setUpDocument)

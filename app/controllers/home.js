@@ -26,7 +26,6 @@ export async function exportHome(req,res,next) {
     let maxDate = new Date(year,month+1)
     maxDate.setDate(maxDate.getDate()-1)
     let maxDay = maxDate.getDate();
-
     let finalObj = {}
     
     for await(let item of classes){
@@ -46,7 +45,7 @@ export async function exportHome(req,res,next) {
             }
         }
 
-        for (let day = 1;day<=maxDay;day++){
+        for (let day = 1;day<=maxDay;day++){ // make order requests
             let orders = (await pool.query(classOrdersForDay,[day,month,year,SQLUserType.pupil,classId]))[0];
             for(let order of orders){
                 classObj[order._name].orders.push(order.ordered)
