@@ -18,7 +18,7 @@ CREATE TABLE privilege(
 );
 
 CREATE TABLE teacher(
-    id integer PRIMARY KEY AUTO_INCREMENT,
+    id integer PRIMARY KEY,
     _name varchar(255) NOT NULL UNIQUE,
     class_tutor integer DEFAULT NULL,
     _login varchar(255) NOT NULL UNIQUE,
@@ -28,7 +28,7 @@ CREATE TABLE teacher(
 );
 
 CREATE TABLE pupil(
-    id integer PRIMARY KEY AUTO_INCREMENT,
+    id integer PRIMARY KEY ,
     _name varchar(255) NOT NULL UNIQUE,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE pupil(
 
 
 CREATE TABLE admin(
-    id integer PRIMARY KEY AUTO_INCREMENT,
+    id integer PRIMARY KEY,
     _name varchar(255) NOT NULL UNIQUE,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL
@@ -119,16 +119,16 @@ INSERT INTO pupil VALUES(1,"oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbp
 INSERT INTO pupil VALUES(2,"orest","orest","orest",2,2);
 INSERT INTO pupil VALUES(3,"slavik","slavik","123",2,1);
 
-INSERT INTO pupil VALUES(4,"vasyl","vasyl sergiovych","$2b$10$GZ1o3J.oJ6Qr0sE1MQWduuHbnBwguiopvpRps6HpmDTRCOnZsXAvS",1,NULL);
-INSERT INTO pupil VALUES(5,"yaroslav","yaroslav","$2b$10$EqnxAu6601DcXQeM6vMHRuE7Z7IgekZoZyCK2Io/EUCnS347D2PG.",1,2);
+INSERT INTO pupil VALUES(100,"vasyl","vasyl sergiovych","$2b$10$GZ1o3J.oJ6Qr0sE1MQWduuHbnBwguiopvpRps6HpmDTRCOnZsXAvS",1,NULL);
+INSERT INTO pupil VALUES(4,"yaroslav","yaroslav","$2b$10$EqnxAu6601DcXQeM6vMHRuE7Z7IgekZoZyCK2Io/EUCnS347D2PG.",1,2);
 
 
-INSERT INTO teacher VALUES(1,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO"); 
+INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO"); 
 
-INSERT INTO teacher VALUES(2,"olga",1,"olga","$2b$10$JDitbgYwodzzNNfylNm.y.jJHOXi1uW497gFCr2Y/9aA5beafYbDu"); 
+INSERT INTO teacher VALUES(31,"olga",1,"olga","$2b$10$JDitbgYwodzzNNfylNm.y.jJHOXi1uW497gFCr2Y/9aA5beafYbDu"); 
 
 
-INSERT INTO admin VALUES(1,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi");
+INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi");
 
 INSERT INTO `order` VAlUES(1,1,11,2024,1,1);
 INSERT INTO `order` VAlUES(3,1,11,2024,2,1);

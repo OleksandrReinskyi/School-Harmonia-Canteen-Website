@@ -12,8 +12,10 @@ import orderRouter from "./app/routers/order.js"
 import classesRouter from "./app/routers/classes.js"
 import menuRouter from "./app/routers/menu.js"
 import controlIngridientsRouter from "./app/routers/control/ingridients.js"
+import controlUsersRouter from "./app/routers/control/users.js"
 import dashboardRouter from "./app/routers/dashboard.js"
 import profileRouter from "./app/routers/profile.js"
+
 
 import { errorHandler } from "./app/helpers/Helpers.js";
 
@@ -48,6 +50,8 @@ app.use ("/classes",classesRouter)
 app.use("/menu",menuRouter)
 
 app.use("/control/ingridients", controlIngridientsRouter)
+
+app.use("/control/pupils",controlUsersRouter)
 
 app.use("/dashboard", dashboardRouter)
  
