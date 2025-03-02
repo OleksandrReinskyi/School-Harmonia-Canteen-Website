@@ -2,8 +2,8 @@
 import express from "express";
 
 //Local imports
-import { adminOnly, redirectMiddleware } from "../../middlewares/middlewares.js";
-import { test } from "../../controllers/control/users.js";
+import { adminOnly} from "../../middlewares/middlewares.js";
+import { retrieveBackup, setUpDBBackuping } from "../../controllers/control/users.js";
 import { errorHandler } from "../../helpers/Helpers.js";
 
 
@@ -13,8 +13,9 @@ const router = new express.Router();
 
 router
 .route("/")
-.get(adminOnly,errorHandler(test))
+.get(adminOnly)
 
+setUpDBBackuping();
 
 
 export default router;
