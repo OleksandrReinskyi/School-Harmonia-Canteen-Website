@@ -34,7 +34,7 @@ export async function adminCheck(req,res,next){
 }
 
 /**
- * Logs async errors in errorlog.txt file in the root directory
+ * Logs async errors in logs/errorlog.txt file;
  */
 
 let errorId = 0;
@@ -47,7 +47,7 @@ export function errorLogger(err, req, res, next){
     
     console.error(err.stack)
     
-    fs.appendFileSync(path.join(process.cwd(),"ErrorLog.txt"),errorData)
+    fs.appendFileSync(path.join(process.cwd(),"logs/ServerErrorLog.txt"),errorData)
 
     res.status(unforseenError.code).send(unforseenError.message + "\nКод помилки: " + errorId);
 };

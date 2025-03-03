@@ -15,7 +15,7 @@ import controlIngridientsRouter from "./app/routers/control/ingridients.js"
 import controlUsersRouter from "./app/routers/control/users.js"
 import dashboardRouter from "./app/routers/dashboard.js"
 import profileRouter from "./app/routers/profile.js"
-
+import databaseRouter from "./app/routers/control/database.js"
 
 import { errorHandler } from "./app/helpers/Helpers.js";
 
@@ -51,7 +51,9 @@ app.use("/menu",menuRouter)
 
 app.use("/control/ingridients", controlIngridientsRouter)
 
-app.use("/control/pupils",controlUsersRouter)
+app.use("/control/users",controlUsersRouter)
+
+app.use("/control/database",databaseRouter);
 
 app.use("/dashboard", dashboardRouter)
  

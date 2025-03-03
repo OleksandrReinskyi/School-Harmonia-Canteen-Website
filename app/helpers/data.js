@@ -10,3 +10,5 @@ export const staticPath = "static.png"; //the name of an image that is assigned 
 
 
 export let backupsPath = "db";  //folder where backups of database are stored
+
+export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`

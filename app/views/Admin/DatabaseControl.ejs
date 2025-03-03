@@ -1,0 +1,15 @@
+<%- include("../partials/Header.ejs")%>
+<main>
+    <form id="backup__form">
+        <p>Виберіть версію бази даних, яку ви хочете відновити:</p>
+        <select name="backup" id="restore__select">
+            <% JSON.parse(data).forEach((item,i)=>{%>
+                <option value="<%-i%>"><%-formatDate(item)%></option>
+            <%})%>
+        </select>
+        <button type="submit">Відновити</button>
+    </form>
+</main>
+<%- include("../partials/ServerData.ejs")%>
+
+<script src="../JS/Admin/databaseControl.js" type="module"></script>
