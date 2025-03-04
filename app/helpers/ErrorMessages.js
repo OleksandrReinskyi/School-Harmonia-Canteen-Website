@@ -32,12 +32,22 @@ class ServerError extends Error{
     }
 }
 
+class ScriptWarning extends Error{
+    constructor(message){
+        super(message);
+        this.ScriptWarning = true;
+    }
+}
 /**
  * Formats server errors so they contain an addtional field, indication that they occured on server
  */
 
 export async function formatErrors(response){
     return new ServerError(await response.text())
+}
+
+export function formatSciptWarning(message){
+    return new ScriptWarning(message);
 }
 
 /**
@@ -48,7 +58,7 @@ export async function formatErrors(response){
 
 export function handleErrors(err,document){
     let error = "";
-    if(err.serverError){
+    if(err.serverError || err.ScriptWarning){
         error = err.message;
     }else{
         console.error(err);

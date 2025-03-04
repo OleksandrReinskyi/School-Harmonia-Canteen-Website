@@ -19,7 +19,9 @@ export function retrieveBackup(req,res,next){
     
     let retrieveDatabase = `gzip -d -c -k ${fileName} | mysql ${myIniFileUse} ${process.env.DB_DATABASE}`;
 
-    exec(retrieveDatabase,logBackup);
+    exec(retrieveDatabase,(err,stdout,stderr)=>{
+        logBackup(err,stdout,stderr,`RESTORE ${fileName}`)
+    });
 
     res.status(successMessage.code).send(successMessage.message)
     
@@ -30,6 +32,6 @@ export function retrieveBackup(req,res,next){
 
 
 export function getView(req,res,next){
-    let databaseDir = fs.readdirSync(backupsPath);
+    let databaseDir = fs.readdirSync(backupsPath).reverse();
     res.render("Admin/DatabaseControl.ejs",{data:JSON.stringify(databaseDir),formatDate:formatBackupDate})
 }

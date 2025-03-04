@@ -117,4 +117,3 @@ buttonPrev.addEventListener("click",(event)=>{
 
     loadTable(currentMonth,currentYear)
 })
-

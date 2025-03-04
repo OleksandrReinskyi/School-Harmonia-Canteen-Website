@@ -49,9 +49,13 @@ export async function login(req,res) {
             jwtObject._class = user._class;
         }
 
-        jwt.sign(jwtObject,process.env.JWT_SECRET,{expiresIn:"1h"},(err,token)=>{
+        jwt.sign(jwtObject,process.env.JWT_SECRET,{expiresIn:"15m"},(err,token)=>{
                 if(err) throw err;
-                res.cookie("token",token);
+                res.cookie("token",token,{
+                    httpOnly:true,
+                    sameSite:"Strict",
+                    secure:true
+                });
                 res.status(200).send(successMessage)
         });
     }else{

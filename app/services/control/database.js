@@ -9,9 +9,9 @@ import { myIniFileUse } from "../../helpers/data.js";
  * Logs info about backup and retrieval operations into logs/backupLog
  */
 
-export function logBackup(err,stdout,stderr){
-    let date = new Date().toISOString();
-    let log = `\n\n\n[${date}] \nResult: ${stdout} \nError: `;
+export function logBackup(err,stdout,stderr,type){
+    let date = new Date().toLocaleString("uk",{timeZone:"EET"});
+    let log = `\n\n\n[${date}] - ${type} \nResult: ${stdout} \nError: `;
     if(stderr){
         console.error(stderr)
         log += stderr;         
@@ -52,12 +52,26 @@ export function backupDBOnce(){
 
     let dumpDatabase = `mysqldump ${myIniFileUse} --single-transaction --quick ${process.env.DB_DATABASE} | gzip > ${filePath}`;
 
-    exec(dumpDatabase,logBackup)
-
+    exec(dumpDatabase,(err,stdout,stderr)=>{
+        logBackup(err,stdout,stderr,`BACKUP ${filePath}`)
+    })
+    deleteOldBackups();
 } 
 
-
+/**
+ * Deletes backups that are older than 7 days.
+ */
 export function deleteOldBackups(){
     let databaseDir = fs.readdirSync(backupsPath);
-    
+    for (const i of databaseDir) {
+        let stringDate = Number(i.replace(/(backup_)|(\.sql\.gz)/g,""))
+        let now = Date.now();
+        let differenceInDays = Math.floor((now - stringDate)/(1000*60*60*24))
+
+        if(differenceInDays>=7){
+            fs.unlink(path.join(backupsPath,i),(err)=>{
+                logBackup(err,null,null,`DELETE ${i}`)
+            })
+        }
+    }
 }

@@ -1,4 +1,35 @@
 <%- include("../partials/Header.ejs")%>
 <main>
-
+<section id="teacher__forms">
+    <h1 id="teacher__title">Керування вчителями</h1>
+    <form id="teacher__change">
+        <label for="">Змінити інформацію вчителя: <input id="teacher__change" type="file"></label>
+        <button type="submit">Змінити</button>
+    </form>
+    <form id="teacher__add">
+        <label for="">Додати вчителя: <input id="teacher__add" type="file"></label>
+        <button type="submit">Додати</button>
+    </form>
+    <form id="teacher__delete">
+        <label for="">Видалити вчителя: <input id="teacher__delete" type="file"></label>
+        <button type="submit">Видалити</button>
+    </form>
+</section>
+<section id="student__forms">
+    <h1 id="student__title">Керування учнями</h1>
+    <form id="student__change">
+        <label for="">Змінити інформацію учня: <input id="student__change" type="file"></label>
+        <button type="submit">Змінити</button>
+    </form>
+    <form id="student__add">
+        <label for="">Додати учня: <input id="student__add" type="file"></label>
+        <button type="submit">Додати</button>
+    </form>
+    <form id="student__delete">
+        <label for="">Видалити учня: <input id="student__delete" type="file"></label>
+        <button type="submit">Видалити</button>
+    </form>
+</section>
 </main>
+<script src="../../utils/xlsx.bundle.js" defer></script>
+<script defer type="module" src="../JS/Admin/UsersControl.js"></script>  

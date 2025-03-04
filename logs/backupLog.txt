@@ -1,89 +1,54 @@
-2025-03-03T07:46:00.214Z:  
-Error: -- Warning: column statistics not supported by the server.
 
 
 
-[2025-03-03T07:47:30.879Z] 
+[04.03.2025, 19:42:17] - DELETE backup_1741109685566.sql.gz 
+Result: null 
+Error: 
+
+
+[04.03.2025, 19:42:17] - DELETE backup_1741109688315.sql.gz 
+Result: null 
+Error: 
+
+
+[04.03.2025, 19:42:17] - DELETE backup_1741109701073.sql.gz 
+Result: null 
+Error: 
+
+
+[04.03.2025, 19:42:17] - DELETE backup_1741109706776.sql.gz 
+Result: null 
+Error: 
+
+
+[04.03.2025, 19:42:17] - DELETE backup_1741109983203.sql.gz 
+Result: null 
+Error: 
+
+
+[04.03.2025, 19:42:29] - BACKUP db\backup_1741110148856.sql.gz 
 Result:  
 Error: -- Warning: column statistics not supported by the server.
 
 
 
-[2025-03-03T08:04:55.737Z] 
+[04.03.2025, 19:42:31] - BACKUP db\backup_1741110151654.sql.gz 
 Result:  
 Error: -- Warning: column statistics not supported by the server.
 
 
 
-[2025-03-03T08:07:05.570Z] 
+[04.03.2025, 19:42:34] - BACKUP db\backup_1741110154115.sql.gz 
 Result:  
 Error: -- Warning: column statistics not supported by the server.
 
 
 
-[2025-03-03T08:09:23.644Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T08:55:51.196Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T08:56:02.215Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T08:57:03.572Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T09:19:50.566Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T09:33:46.183Z] 
-Result:  
-Error: backup_1740993590382.sql.gz: No such file or directory
-gzip: 
-
-
-[2025-03-03T09:35:18.292Z] 
+[04.03.2025, 19:42:48] - RESTORE db\backup_1741110148856.sql.gz 
 Result:  
 Error: 
 
 
-[2025-03-03T10:30:49.533Z] 
+[04.03.2025, 19:53:50] - RESTORE db\backup_1741110148856.sql.gz 
 Result:  
 Error: 
-
-
-[2025-03-03T10:32:37.795Z] 
-Result:  
-Error: 
-
-
-[2025-03-03T10:44:36.672Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T10:44:47.679Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
-
-
-
-[2025-03-03T10:44:50.620Z] 
-Result:  
-Error: -- Warning: column statistics not supported by the server.
