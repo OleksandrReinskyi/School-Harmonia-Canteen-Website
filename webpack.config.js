@@ -16,7 +16,8 @@ export default {
     mode: "production", 
     resolve: {
         fallback: {
-            fs: false, // Prevents errors from requiring "fs" in browser
+            fs: false,
+            path:false // Prevents errors from requiring "fs" in browser
         },
     },
 };

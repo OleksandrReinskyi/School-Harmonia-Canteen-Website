@@ -32,3 +32,44 @@ export async function findUser(login,password){
     }
 
 }
+
+/**
+ * Checks if the teacher is present in DB
+ * @param {String} name - full name of the teacher
+ * @returns 
+ */
+
+export async function checkTeacherByName(name) {
+    let rows = await pool.query(`SELECT * FROM teacher WHERE _name=?;`,[name]);
+
+    if(rows[0][0]){
+        return true;
+    }
+    
+    return false;
+}
+
+/**
+ * Checks if this pupil is present in DB
+ * @param {String} id - the string of personal record 
+ * @returns 
+ */
+
+export async function checkPupilById(id){
+    let rows = await pool.query(`SELECT * FROM pupil WHERE id=?;`,[name]);
+    if(rows[0]){
+        return true;
+    }
+    return false;
+}
+
+/**
+ * Generates hashed password.
+ * @param {String} password 
+ * @returns 
+ */
+
+export async function generateHashedPassword(password){
+    let salt = await bcrypt.genSalt(10);
+    return await bcrypt.hash(password,salt);
+} 

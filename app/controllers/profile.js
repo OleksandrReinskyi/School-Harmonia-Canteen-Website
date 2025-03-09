@@ -1,6 +1,6 @@
 import { invalidPasswordError, successMessage } from "../helpers/ErrorMessages.js";
 import { findUser } from "../models/sqlmodels.js";
-import { generateHashedPassword } from "../services/profile.js";
+import { generateHashedPassword } from "../models/sqlmodels.js";
 import pool from "../api/connectDB.js"
 /**
  * Pretty self-explanatory, ain't it, fella?

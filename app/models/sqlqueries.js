@@ -82,3 +82,6 @@ export let dashboardQuery = `SELECT COUNT(ord.id) as "orders", cls._name as "cla
                 AND ord._month = ?
                 AND ord._year = ?
                 GROUP BY ppl.class;`
+
+                
+export let addTeachers = `INSERT INTO teacher (_name,_login,_password,class_tutor) VALUES(?,?,?,?);`

@@ -1,4 +1,4 @@
-import { formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 
 const teacherChange = document.querySelector("#teacher__change");
 const teacherAdd = document.querySelector("#teacher__add");
@@ -11,27 +11,81 @@ async function getFile(form){
 
 function checkFile(file){
     let supportedFile = "application/vnd.ms-excel";
-    console.log(file.type)
     if(file.type != supportedFile){
         throw formatSciptWarning("Вибачте, такий формат не підтримується. Завантажте файл у форматі excel!")
     }
     return true;
 }
 
-function formatData(file){
+let teacherRows = {
+    name:0,
+    class: 1
+}
+
+let studentRows = {}
+
+async function formatTeachers(rows){
+    let data = [];
+    for(let i = 2; i<rows.length; i++){
+        let item = rows[i];
+        if(!item[teacherRows.class]){
+            continue;
+        }
+        let teacherClass = Number((item[teacherRows.class].trim()).replace(/\-.+$/,""));
+        if(teacherClass<5){
+            continue;
+        }
+        let teacher  = {
+            name: item[teacherRows.name],
+            class: item[teacherRows.class].trim()
+        }
+        data.push(teacher)
+    }
+    let report = await sendRequest(data,"POST","/teachers");
+
+}
+
+function readData(file,func){
     checkFile(file)
     let XLSX = window.xlsx;
+    let fileReader = new FileReader();
+
+    fileReader.readAsArrayBuffer(file);
+    fileReader.onload = function(){
+        let workbook = XLSX.read(fileReader.result,{type:"array"});
+        let sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+        let rows = XLSX.utils.sheet_to_json(sheet,{header:1});
+
+        func(rows)
+
+    }
 
 }
-function sendRequest(data,type){}
+async function sendRequest(data,type,url){
+    let response = await fetch("/control/users"+url,{
+        credentials:"include",
+        method:type,
+        body: JSON.stringify(data),
+        headers:{
+            "Content-Type":"application/json"
+        }
+    })
+    if(!response.ok){
+        throw await formatErrors(response);
+    }else{
+        return response.json();
+    }
+
+}
 
 
-async function executeTeacherChange(event){
+async function executeTeacherAdd(event){
     event.preventDefault()
     let file = await getFile(teacherChange);
-    formatData(file);
+    readData(file,formatTeachers);
 }
 
-teacherChange.addEventListener("submit",executeTeacherChange)
+teacherAdd.addEventListener("submit",executeTeacherAdd)
 
 setUpErrorHandling(window)

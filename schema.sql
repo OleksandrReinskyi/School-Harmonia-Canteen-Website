@@ -3,8 +3,8 @@ CREATE DATABASE project;
 USE project;
 
 CREATE TABLE class(
-    id integer PRIMARY KEY,
-    _name VARCHAR(10) NOT NULL
+    id integer PRIMARY KEY AUTO_INCREMENT,
+    _name VARCHAR(10) NOT NULL UNIQUE
 );
 
 CREATE TABLE user_type(
@@ -18,7 +18,7 @@ CREATE TABLE privilege(
 );
 
 CREATE TABLE teacher(
-    id integer PRIMARY KEY,
+    id integer PRIMARY KEY AUTO_INCREMENT,
     _name varchar(255) NOT NULL UNIQUE,
     class_tutor integer DEFAULT NULL,
     _login varchar(255) NOT NULL UNIQUE,
@@ -89,9 +89,43 @@ CREATE TABLE menu_ingridients(
     FOREIGN KEY(ingridient_id) REFERENCES ingridient(id) ON DELETE CASCADE
 );
 
-INSERT INTO class VALUES(1,"11-A");
-INSERT INTO class VALUES(2,"11-B");
-INSERT INTO class VALUES(3,"11-C");
+
+INSERT INTO class VALUES(1,"5-А");
+INSERT INTO class VALUES(2,"5-Б");
+INSERT INTO class VALUES(3,"5-В");
+INSERT INTO class VALUES(4,"5-Г");
+
+INSERT INTO class VALUES(5,"6-А");
+INSERT INTO class VALUES(6,"6-Б");
+INSERT INTO class VALUES(7,"6-В");
+INSERT INTO class VALUES(8,"6-Г");
+
+INSERT INTO class VALUES(9,"7-А");
+INSERT INTO class VALUES(10,"7-Б");
+INSERT INTO class VALUES(11,"7-В");
+INSERT INTO class VALUES(12,"7-Г");
+
+INSERT INTO class VALUES(13,"8-А");
+INSERT INTO class VALUES(14,"8-Б");
+INSERT INTO class VALUES(15,"8-В");
+INSERT INTO class VALUES(16,"8-Г");
+
+INSERT INTO class VALUES(17,"9-А");
+INSERT INTO class VALUES(18,"9-Б");
+INSERT INTO class VALUES(19,"9-В");
+INSERT INTO class VALUES(20,"9-Г");
+
+INSERT INTO class VALUES(21,"10-А");
+INSERT INTO class VALUES(22,"10-Б");
+INSERT INTO class VALUES(23,"10-В");
+INSERT INTO class VALUES(24,"10-Г");
+
+
+INSERT INTO class VALUES(25,"11-А");
+INSERT INTO class VALUES(26,"11-Б");
+INSERT INTO class VALUES(27,"11-В");
+INSERT INTO class VALUES(28,"11-Г");
+
 
 INSERT INTO ingridient(id,_name) VALUES (1,"Kotlet");
 INSERT INTO ingridient(id,_name) VALUES (2,"Chaiok");

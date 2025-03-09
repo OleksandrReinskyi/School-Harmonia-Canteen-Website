@@ -46,6 +46,10 @@ export async function formatErrors(response){
     return new ServerError(await response.text())
 }
 
+/**
+ * Indicates that a message is not an error, but a warning that should not be displayed with an andvice to report it to admin
+ */
+
 export function formatSciptWarning(message){
     return new ScriptWarning(message);
 }
