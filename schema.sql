@@ -9,7 +9,16 @@ CREATE TABLE class(
 
 CREATE TABLE user_type(
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
-    _name VARCHAR(15) NOT NULL
+    _name VARCHAR(15) NOT NULL,
+    canOrderForSelf BOOLEAN NOT NULL DEFAULT FALSE,
+    canOrderForClass BOOLEAN NOT NULL DEFAULT FALSE,
+    canOrderForAll BOOLEAN NOT NULL DEFAULT FALSE,
+    canViewDashboard BOOLEAN NOT NULL DEFAULT FALSE,
+    canControlIngrs BOOLEAN NOT NULL DEFAULT FALSE,
+    canControlUsers BOOLEAN NOT NULL DEFAULT FALSE,
+    canControlDB BOOLEAN NOT NULL DEFAULT FALSE,
+    canControlMenu BOOLEAN NOT NULL DEFAULT FALSE,
+    canExportMonth BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE privilege(
@@ -23,19 +32,22 @@ CREATE TABLE teacher(
     class_tutor integer DEFAULT NULL,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
+    user_type INTEGER DEFAULT 2,
 
+    CHECK (user_type = 2),
     FOREIGN KEY (class_tutor) REFERENCES class(id)
 );
 
 CREATE TABLE pupil(
-    id integer PRIMARY KEY ,
+    id varchar(20) PRIMARY KEY NOT NULL,
     _name varchar(255) NOT NULL UNIQUE,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
     class integer NOT NULL,
     privileged INTEGER DEFAULT NULL,
+    user_type INTEGER DEFAULT 1,
 
-
+    CHECK (user_type = 1),
     FOREIGN KEY (privileged) REFERENCES privilege(id),
     FOREIGN KEY (class) REFERENCES class(id)
 );
@@ -46,7 +58,10 @@ CREATE TABLE admin(
     id integer PRIMARY KEY,
     _name varchar(255) NOT NULL UNIQUE,
     _login varchar(255) NOT NULL UNIQUE,
-    _password text NOT NULL
+    _password text NOT NULL,
+    user_type INTEGER NOT NULL,
+
+    FOREIGN KEY (user_type) REFERENCES user_type(id)
 );
 
 
@@ -141,28 +156,21 @@ INSERT INTO menu_ingridients VALUES(1,3,35,200);
 INSERT INTO menu_ingridients VALUES(2,2,10,200);
 INSERT INTO menu_ingridients VALUES(3,3,50,10);
 
-INSERT INTO user_type VALUES(1,"pupil");
-INSERT INTO user_type VALUES(2,"teacher");
-INSERT INTO user_type VALUES(3,"admin");
+INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
+INSERT INTO user_type(id,_name,canOrderForSelf,canOrderForClass) VALUES(2,"teacher",false,true);
+INSERT INTO user_type VALUES(3,"superAdmin",false,false,true,true,true,true,true,true,true);
 
 INSERT INTO privilege VALUES(1,"ЧАЕС");
 INSERT INTO privilege VALUES(2,"ЗСУ");
 
 
-INSERT INTO pupil VALUES(1,"oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,NULL);
-INSERT INTO pupil VALUES(2,"orest","orest","orest",2,2);
-INSERT INTO pupil VALUES(3,"slavik","slavik","123",2,1);
-
-INSERT INTO pupil VALUES(100,"vasyl","vasyl sergiovych","$2b$10$GZ1o3J.oJ6Qr0sE1MQWduuHbnBwguiopvpRps6HpmDTRCOnZsXAvS",1,NULL);
-INSERT INTO pupil VALUES(4,"yaroslav","yaroslav","$2b$10$EqnxAu6601DcXQeM6vMHRuE7Z7IgekZoZyCK2Io/EUCnS347D2PG.",1,2);
+INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,NULL,1);
 
 
-INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO"); 
 
-INSERT INTO teacher VALUES(31,"olga",1,"olga","$2b$10$JDitbgYwodzzNNfylNm.y.jJHOXi1uW497gFCr2Y/9aA5beafYbDu"); 
+INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO",2); 
 
-
-INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi");
+INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi",3);
 
 INSERT INTO `order` VAlUES(1,1,11,2024,1,1);
 INSERT INTO `order` VAlUES(3,1,11,2024,2,1);

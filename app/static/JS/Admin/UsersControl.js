@@ -1,67 +1,103 @@
 import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 
-const teacherChange = document.querySelector("#teacher__change");
-const teacherAdd = document.querySelector("#teacher__add");
-const teacherDelete = document.querySelector("#teacher__delete");
 
-async function getFile(form){
+/**
+ * Gets the first file in form
+ * @param {Element} form 
+ * @returns {File}
+ */
+function getFile(form){
     let input = form.querySelector("input");
-    return await input.files[0];
+    return input.files[0];
 }
+
+/**
+ * Checks if the file has a valid extension and if it exists 
+ * @param {File} file 
+ * @returns 
+ */
 
 function checkFile(file){
     let supportedFile = "application/vnd.ms-excel";
-    if(file.type != supportedFile){
+    if (!file){
+        throw formatSciptWarning("Для початку роботи завантажте файл!")
+    }else if(file.type != supportedFile){
         throw formatSciptWarning("Вибачте, такий формат не підтримується. Завантажте файл у форматі excel!")
     }
     return true;
 }
 
-let teacherRows = {
-    name:0,
-    class: 1
-}
+/**
+ * Extracts data from object into string
+ * @param {Object} data 
+ * @returns 
+ */
 
-let studentRows = {}
-
-async function formatTeachers(rows){
-    let data = [];
-    for(let i = 2; i<rows.length; i++){
-        let item = rows[i];
-        if(!item[teacherRows.class]){
-            continue;
+function extractText(data){
+    let str = ""
+    for(let teacher in data){
+        str += `\n\n ${teacher}\n`;
+        for(let info in data[teacher]){
+            str+=`${info}: ${data[teacher][info]}\n`
         }
-        let teacherClass = Number((item[teacherRows.class].trim()).replace(/\-.+$/,""));
-        if(teacherClass<5){
-            continue;
-        }
-        let teacher  = {
-            name: item[teacherRows.name],
-            class: item[teacherRows.class].trim()
-        }
-        data.push(teacher)
     }
-    let report = await sendRequest(data,"POST","/teachers");
-
+    return str
 }
 
-function readData(file,func){
-    checkFile(file)
+/**
+ * Downloads report containing logins and passwords of users that were just added  
+ * @param {Object} report 
+ */
+
+async function downloadReport(report) {
+    let fileName = `Логіни та паролі користувачів`;
+    const file = new File([extractText(report)], { type: 'text/plain' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = `${fileName}.txt`;
+    link.click();
+}
+
+/**
+ * Reads .xlsx file and makes a JS object out of it
+ * @param {*} file 
+ * @param {*} formatFunc - function that extracts data from file into object
+ * @param {*} requestType 
+ * @param {*} requestURL 
+ */
+
+function readAndRequest(file,formatFunc,requestType,requestURL){
     let XLSX = window.xlsx;
     let fileReader = new FileReader();
 
     fileReader.readAsArrayBuffer(file);
-    fileReader.onload = function(){
+    fileReader.onload = async function(){
         let workbook = XLSX.read(fileReader.result,{type:"array"});
         let sheet = workbook.Sheets[workbook.SheetNames[0]];
 
         let rows = XLSX.utils.sheet_to_json(sheet,{header:1});
 
-        func(rows)
-
+        let data = formatFunc(rows)
+        console.log(data)
+        let response = await sendRequest(data,requestType,requestURL)
+        if(requestType == "PUT"){
+            downloadReport(await response.json())
+        }else{
+            alert(await response.text());
+        }
     }
 
 }
+
+
+/**
+ * Sends a plain request
+ * @param {*} data 
+ * @param {*} type 
+ * @param {*} url 
+ * @returns 
+ */
+
 async function sendRequest(data,type,url){
     let response = await fetch("/control/users"+url,{
         credentials:"include",
@@ -74,18 +110,91 @@ async function sendRequest(data,type,url){
     if(!response.ok){
         throw await formatErrors(response);
     }else{
-        return response.json();
+        return response;
     }
 
 }
 
 
-async function executeTeacherAdd(event){
-    event.preventDefault()
-    let file = await getFile(teacherChange);
-    readData(file,formatTeachers);
+
+/**
+ * Teacher manipulation handling
+ */
+
+const teacherUpdate = document.querySelector("#teacher__change");
+const teacherAdd = document.querySelector("#teacher__add");
+const teacherDelete = document.querySelector("#teacher__delete");
+
+/**
+ * Object with columns indexes that indicates what data needs to be extracted 
+ * rows: [["Name","Class"],["Teacher","HisClass"]]
+ */
+
+let teacherColumns = {
+    name:0,
+    class: 1
 }
 
-teacherAdd.addEventListener("submit",executeTeacherAdd)
+/**
+ * Extracts data from rows with teachers this way  [{name,class:"[Number]-[Letter]"}]
+ * @param {Array} rows 
+ * @returns 
+ */
+
+function formatTeachers(rows){
+    let data = [];
+    for(let i = 2; i<rows.length; i++){
+        let item = rows[i];
+        if(!item[teacherColumns.class]){ //skip if teacher is not a class tutor
+            continue;
+        }
+        let teacherClass = Number((item[teacherColumns.class].trim()).replace(/\-.+$/,""));
+        if(teacherClass<5){ // skip if teacher's class belongs to primary school
+            continue;
+        }
+        let teacher  = {
+            name: item[teacherColumns.name],
+            class: item[teacherColumns.class].trim()
+        }
+        data.push(teacher)
+    }
+    return data;
+}
+
+async function executeTeacherActions(event,requestType,requestURL) {
+    event.preventDefault()
+    let file = getFile(event.target);
+    checkFile(file)
+    readAndRequest(file,formatTeachers,requestType,requestURL);
+}
+
+teacherAdd.addEventListener("submit",(event)=>{
+    executeTeacherActions(event,"PUT","/teachers")
+})
+teacherDelete.addEventListener("submit",(event)=>{
+    executeTeacherActions(event,"DELETE","/teachers")
+})
+teacherUpdate.addEventListener("submit",(event)=>{
+    executeTeacherActions(event,"POST","/teachers")
+})
+
+
+/**
+ * Pupil manipulation handling
+ */
+
+const pupilUpdate = document.querySelector("#pupil__change");
+const pupilAdd = document.querySelector("#pupil__add");
+const pupilDelete = document.querySelector("#pupil__delete");
+
+let pupilColumns = {
+    name:0,
+    class:1,
+}
+
+
+
+
 
 setUpErrorHandling(window)
+

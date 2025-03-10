@@ -85,3 +85,7 @@ export let dashboardQuery = `SELECT COUNT(ord.id) as "orders", cls._name as "cla
 
                 
 export let addTeachers = `INSERT INTO teacher (_name,_login,_password,class_tutor) VALUES(?,?,?,?);`
+
+export let deleteTeachers = `DELETE FROM teacher WHERE _name=?;`
+
+export let updateTeachers = `UPDATE teacher SET class_tutor=? WHERE _name = ?;` 

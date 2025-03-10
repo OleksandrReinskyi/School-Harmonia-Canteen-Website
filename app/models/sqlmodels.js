@@ -21,7 +21,6 @@ export async function findUser(login,password){
             ,[login]);
 
         if(rows.length != 0){
-            rows[0].user_type = SQLUserType[i];
             break
         } 
     }

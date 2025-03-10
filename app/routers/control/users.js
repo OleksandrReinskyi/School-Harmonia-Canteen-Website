@@ -3,7 +3,7 @@ import express from "express";
 
 //Local imports
 import { adminOnly} from "../../middlewares/middlewares.js";
-import { getView, studentsAdd, teachersAdd} from "../../controllers/control/users.js";
+import { getView, studentsAdd, teachersAdd,teachersUpdate,teachersDelete} from "../../controllers/control/users.js";
 import { errorHandler } from "../../helpers/Helpers.js";
 
 
@@ -20,8 +20,9 @@ router.route("/students")
 .delete()
 
 router.route("/teachers")
-.post(errorHandler(teachersAdd))
-.delete()
+.post(errorHandler(teachersUpdate))
+.delete(errorHandler(teachersDelete))
+.put(errorHandler(teachersAdd))
 
 
 export default router;

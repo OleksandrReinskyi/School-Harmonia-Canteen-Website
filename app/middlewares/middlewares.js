@@ -1,9 +1,9 @@
 import fs from "fs"
 import { verifyJWT, redirectJWT } from "../services/jwtservice.js";
 import path from 'path'
-import { unforseenError } from "../helpers/ErrorMessages.js";
+import { accessError, unforseenError } from "../helpers/ErrorMessages.js";
 import { SQLUserType } from "../helpers/data.js";
-
+import pool from "../api/connectDB.js"
 
 /**
  * Checks if the user is admin. Is used in home.ejs to set the local variable admin and render the appropriate scripts
@@ -84,4 +84,23 @@ export async function redirectMiddleware(req,res,next){
         next();
     }
 
+}
+
+export async function requestAccessMiddleware(req,res,next) {
+    verifyJWT(req.cookies.token).then(async (data)=>{
+        let userType = data.user_type;
+        let query = "SELECT * FROM user_type WHERE id = ?";
+        res.locals.access = (await pool.query(query,[userType]))[0][0];
+        next()
+    }).catch(()=>{next()})
+}
+
+
+export async function checkAccess(req,res,next,accessName) {
+    console.log(accessName)
+    if(res.locals.access[accessName]){
+        next();
+    }else{
+        res.status(accessError.code).send(accessError.message)
+    }
 }

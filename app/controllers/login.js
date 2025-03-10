@@ -45,7 +45,6 @@ export async function login(req,res) {
         if(type==SQLUserType.teacher){
             jwtObject.class_tutor = user.class_tutor;
         }else if(type==SQLUserType.pupil){
-            jwtObject.isPrivileged = user.isPrivileged;
             jwtObject._class = user._class;
         }
 
