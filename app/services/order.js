@@ -1,13 +1,12 @@
 import pool from "../api/connectDB.js"
 import { pupilOrder,menuOrder,ingridientsOrder,classOrders } from "../models/sqlqueries.js";
-import { SQLUserType } from "../helpers/data.js";
 /**
  * Modifies cliend data object, so it contais menu and boolean if pupil ordered for today
  */
 
 export async function getViewPupil(req,res,clientData,day,month,year,userId){
 
-        let pupilsOrder = (await pool.query(pupilOrder,[day,month,year,userId,SQLUserType.pupil]))[0][0];
+        let pupilsOrder = (await pool.query(pupilOrder,[day,month,year,userId]))[0][0];
 
         clientData.menu = await getMenu(day,month,year);
         if(pupilsOrder){
@@ -55,12 +54,12 @@ async function getMenu(day,month,year){
 
 /**
  * Gets orders for certain class (for users's class in case of teacher and for whatever class requested for admin )
- */
+ */ 
 
 export async function getViewTeacherAdmin(req,res,day,month,year,className,clientData) {
     clientData.menu = await getMenu(day,month,year);
 
-    let pupils = (await pool.query(classOrders,[day,month,year,SQLUserType.pupil,className]))[0]
+    let pupils = (await pool.query(classOrders,[day,month,year,className]))[0]
 
     clientData.pupils = pupils
 
@@ -77,10 +76,10 @@ export async function getViewTeacherAdmin(req,res,day,month,year,className,clien
 
 export async function handleTeacherAdminRequest(body,query) { 
     for await(let item of body.pupils){
-        await pool.query(query,[item,SQLUserType.pupil,body.day,body.month,body.year]);
+        await pool.query(query,[item,body.day,body.month,body.year]);
     } 
 }
-
+ 
 
 /**
  * Executes either a delete or post query for order for one user
@@ -89,5 +88,5 @@ export async function handleTeacherAdminRequest(body,query) {
  * @param {String} query // the query
  */
 export async function handleStudentRequest(id,body,query) {
-    await pool.query(query,[id,SQLUserType.pupil,body.day,body.month,body.year]);
+    await pool.query(query,[id,body.day,body.month,body.year]);
 }

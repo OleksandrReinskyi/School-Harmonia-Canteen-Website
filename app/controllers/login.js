@@ -1,4 +1,4 @@
-import { SQLUserType } from "../helpers/data.js";
+import { SQLTables } from "../helpers/data.js";
 import { loginError, successMessage } from "../helpers/ErrorMessages.js";
 import { findUser } from "../models/sqlmodels.js";
 import jwt from "jsonwebtoken"
@@ -42,9 +42,9 @@ export async function login(req,res) {
             user_type: type
         };
 
-        if(type==SQLUserType.teacher){
+        if(type==SQLTables.teacher){
             jwtObject.class_tutor = user.class_tutor;
-        }else if(type==SQLUserType.pupil){
+        }else if(type==SQLTables.pupil){
             jwtObject._class = user._class;
         }
 

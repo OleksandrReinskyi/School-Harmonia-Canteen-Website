@@ -2,18 +2,20 @@
 import express from "express";
 
 //Local imports
-import { adminOnly} from "../../middlewares/middlewares.js";
 import { getView, studentsAdd, teachersAdd,teachersUpdate,teachersDelete} from "../../controllers/control/users.js";
 import { errorHandler } from "../../helpers/Helpers.js";
+import { checkAccessWrapper } from "../../middlewares/middlewares.js";
+import { SQLaccessTypes } from "../../helpers/data.js";
 
 
 
 const router = new express.Router();
 
+router.use(checkAccessWrapper(SQLaccessTypes.users))
 
 router
 .route("/")
-.get(adminOnly,errorHandler(getView))
+.get(errorHandler(getView))
 
 router.route("/students")
 .post(errorHandler(studentsAdd))

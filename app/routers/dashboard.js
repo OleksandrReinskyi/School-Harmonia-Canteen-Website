@@ -3,8 +3,9 @@ import express from "express";
 
 //Local imports
 import { errorHandler } from "../helpers/Helpers.js";
-import { adminOnly } from "../middlewares/middlewares.js";
+import { checkAccessWrapper } from "../middlewares/middlewares.js";
 import { getView } from "../controllers/dashboard.js";
+import { SQLaccessTypes} from "../helpers/data.js";
 
 
 
@@ -15,7 +16,7 @@ const router = new express.Router();
 
 router
 .route("/")
-.get(adminOnly,errorHandler(getView))
+.get(checkAccessWrapper(SQLaccessTypes.dashboard),errorHandler(getView))
 
 
 

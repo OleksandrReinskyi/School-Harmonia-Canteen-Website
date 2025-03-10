@@ -1,6 +1,6 @@
 import pool from "../api/connectDB.js"; 
 import bcrypt from "bcrypt"
-import { SQLUserType } from "../helpers/data.js";
+import { SQLTables } from "../helpers/data.js";
 
 /**
  * Returns user data if it is present in database
@@ -15,12 +15,13 @@ import { SQLUserType } from "../helpers/data.js";
 export async function findUser(login,password){ 
 
     let rows;
-    for await(let i of Object.keys(SQLUserType)){
+    for await(let i of Object.keys(SQLTables)){
         [rows] = await pool.query(`
             SELECT * FROM ${i} WHERE _login = ?;`
             ,[login]);
 
         if(rows.length != 0){
+            rows.table = i;
             break
         } 
     }

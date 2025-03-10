@@ -3,25 +3,25 @@ import express from "express";
 
 //Local imports
 import { errorHandler } from "../helpers/Helpers.js";
-import { adminOnly } from "../middlewares/middlewares.js";
-import { getMenuUpdatePage, updateMenuInfo, updateMenuIngridients, insertIngridientsIntoMenu, deleteIngridientsFromMenu } from "../controllers/menu.js";
+import {checkAccessWrapper } from "../middlewares/middlewares.js";
+import { getMenuUpdatePage, insertIngridientsIntoMenu, updateMenuInfo } from "../controllers/menu.js";
+import { SQLaccessTypes } from "../helpers/data.js";
 
 
 const router = new express.Router();
 
+router.use(checkAccessWrapper(SQLaccessTypes.menu))
 
 router
 .route("/")
-.get(adminOnly,errorHandler(getMenuUpdatePage))
+.get(errorHandler(getMenuUpdatePage))
 
 router
 .route("/menuUpdate")
-.post(adminOnly,errorHandler(updateMenuInfo)) 
+.post(errorHandler(updateMenuInfo)) 
 
 router
 .route("/ingridientsUpdate")
-.post(adminOnly,errorHandler(updateMenuIngridients)) 
-.delete(adminOnly,errorHandler(deleteIngridientsFromMenu))
-.put(adminOnly,errorHandler(insertIngridientsIntoMenu))
+.post(errorHandler(insertIngridientsIntoMenu)) 
 
 export default router;

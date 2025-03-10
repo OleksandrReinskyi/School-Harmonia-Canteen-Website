@@ -5,6 +5,9 @@ export const SQLTables = { // must have the same values as SQL table "user_type"
 }
 
 
+export let hourOrderLimit = 9;
+export let minuteOrderLimit = 20;
+
 export let backupsPath = "db";  //folder where backups of database are stored
 
 export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`
@@ -23,3 +26,17 @@ export let transliterationObj = {
 };
 
 export let passwordStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+
+
+export const SQLaccessTypes = {
+    orderForSelf:"canOrderForSelf",
+    orderForClass:"canOrderForClass",
+    orderForAll:"canOrderForAll",
+    dashboard:"canViewDashboard",
+    users:"canControlUsers",
+    db:"canControlDB",
+    menu:"canControlMenu",
+    exportDay:"canExportDay",
+    exportMonth:"canExportMonth",
+    exportWeek:"canExportWeek"
+}

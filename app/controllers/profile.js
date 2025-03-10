@@ -12,10 +12,6 @@ export async function getView(req,res){
 
 
 
-// precisely 0 for pupil, 1 for teacher, 2 for admin
-
-const TextUserType = ["pupil","teacher","admin"] 
-
 /**
  * Checks if such a user is in database and changes its password if so, and doesn't change if not.
  */
@@ -23,16 +19,16 @@ const TextUserType = ["pupil","teacher","admin"]
 export async function changePasword(req,res){
     let info = res.locals.info
     let message;
-    let userType = TextUserType[info.user_type-1];
 
-    const chagePasswordQuery = `
-    UPDATE ${userType} SET _password = ? WHERE id = ?;`
+
 
     let {oldPassword,newPassword} = req.body;
 
-    let user = await findUser(info.login,oldPassword,info.user_type);
+    let user = await findUser(info.login,oldPassword);
 
     if(user){
+        const chagePasswordQuery = `
+        UPDATE ${user.table} SET _password = ? WHERE id = ?;`
         let hashedPassword = await generateHashedPassword(newPassword);
         await pool.query(chagePasswordQuery,[hashedPassword,info.id])
         res.statusCode = successMessage.code;

@@ -4,7 +4,8 @@ import express from "express";
 //Local imports
 import { errorHandler } from "../helpers/Helpers.js";
 import { exportHome, getView } from "../controllers/home.js";
-import { adminOnly, redirectMiddleware } from "../middlewares/middlewares.js";
+import { checkAccessWrapper } from "../middlewares/middlewares.js";
+import { SQLaccessTypes } from "../helpers/data.js";
 
 
 
@@ -16,7 +17,7 @@ router
 .get(errorHandler(getView))
 
 router
-.post("/export",adminOnly,errorHandler(exportHome))
+.post("/export",checkAccessWrapper(SQLaccessTypes.exportMonth),errorHandler(exportHome))
 
 
 export default router;

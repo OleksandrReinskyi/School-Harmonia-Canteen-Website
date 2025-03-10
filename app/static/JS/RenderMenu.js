@@ -52,11 +52,10 @@ function renderMenuBody(ingridients){
 function createMenuItem(item){
     return `
         <div class="menu_item">
-            <img src="${item.photo}" alt="" class="item_image">
             <div class="item_info">
-                <h1 class="item_name">${item._name}</h1>
-                <p class="item_price">Ціна: ${item.price}</p>
-                <p class="item_weight">Вага: ${item.weight}</p>
+                <p class="item_name">${item.ingridient_name}</p>
+                <p class="item_price">Ціна: ${item.ingridient_price}</p>
+                <p class="item_weight">Вага: ${item.ingridient_weight}</p>
             </div>
         </div>
     `
@@ -70,3 +69,4 @@ if(window.serverData == undefined){
         renderMenu(menu)
      }) 
 }
+ 

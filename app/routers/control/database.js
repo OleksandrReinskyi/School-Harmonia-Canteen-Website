@@ -2,20 +2,22 @@
 import express from "express";
 
 //Local imports
-import { adminOnly} from "../../middlewares/middlewares.js";
+import { checkAccessWrapper} from "../../middlewares/middlewares.js";
 import { getView, retrieveBackup } from "../../controllers/control/database.js";
 import { errorHandler } from "../../helpers/Helpers.js";
+import { SQLaccessTypes } from "../../helpers/data.js";
 
 
 
 
 const router = new express.Router();
 
+router.use(checkAccessWrapper(SQLaccessTypes.db))
 
 router
 .route("/")
-.get(adminOnly,errorHandler(getView))
-.post(adminOnly, errorHandler(retrieveBackup))
+.get(errorHandler(getView))
+.post(errorHandler(retrieveBackup))
 
 
 

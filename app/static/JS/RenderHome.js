@@ -83,7 +83,7 @@ function createCell(day,month,year){
         link.innerText = text;
         
         // e.g if we are in admin mode display a prompt for user to choose where to go
-        if(window.isAdmin){ 
+        if(window.displayPrompt){ 
             link.addEventListener("click",window.displayPrompt) // a function that is created in modeSwitch.js
         }
         cell.insertAdjacentElement("beforeend",link)

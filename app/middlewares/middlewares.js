@@ -52,8 +52,8 @@ export async function requestAccessMiddleware(req,res,next) {
         let query = "SELECT * FROM user_type WHERE id = ?";
         res.locals.access = (await pool.query(query,[userType]))[0][0];
         next()
-    }).catch(()=>{
-        if(err.name === "TokenExpiredError"){
+    }).catch((err)=>{
+        if(err.name === "TokenExpiredError" || err.name === "JsonWebTokenError"){
             next()
         }else{
             next(err)
@@ -63,10 +63,15 @@ export async function requestAccessMiddleware(req,res,next) {
 
 
 export async function checkAccess(req,res,next,accessName) {
-    console.log(accessName)
     if(res.locals.access[accessName]){
         next();
-    }else{
-        res.status(accessError.code).send(accessError.message)
+    }else{ 
+        res.redirect("/login");
+    }
+}
+  
+export function checkAccessWrapper(accessName){
+    return (req,res,next)=>{
+        checkAccess(req,res,next,accessName);
     }
 }

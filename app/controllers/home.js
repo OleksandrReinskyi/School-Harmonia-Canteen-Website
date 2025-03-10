@@ -1,5 +1,4 @@
 import pool from "../api/connectDB.js"
-import { SQLUserType } from "../helpers/data.js";
 import { classOrdersForDay, singleClassQuery } from "../models/sqlqueries.js";
 
 /**
@@ -46,7 +45,7 @@ export async function exportHome(req,res,next) {
         }
 
         for (let day = 1;day<=maxDay;day++){ // make order requests
-            let orders = (await pool.query(classOrdersForDay,[day,month,year,SQLUserType.pupil,classId]))[0];
+            let orders = (await pool.query(classOrdersForDay,[day,month,year,classId]))[0];
             for(let order of orders){
                 classObj[order._name].orders.push(order.ordered)
             }

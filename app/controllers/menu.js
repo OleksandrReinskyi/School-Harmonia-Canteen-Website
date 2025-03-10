@@ -1,4 +1,4 @@
-import { allIngridientsQuery, updateMenu, deleteIngridients, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, updateIngridientPrice, updateIngridientWeight } from "../models/sqlqueries.js";
+import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
 import { successMessage } from "../helpers/ErrorMessages.js";
 
@@ -9,22 +9,20 @@ import { successMessage } from "../helpers/ErrorMessages.js";
 export async function getMenuUpdatePage(req,res){
     let date = req.query;
 
-    let ingridients = (await pool.query(ingridientsInMenu,[date.day,date.month,date.year]))[0];
-    let menu = (await pool.query(menuQuery,[date.day,date.month,date.year]))[0][0] ;
-    
-    let allIngridients = (await pool.query(allIngridientsQuery,[date.day,date.month,date.year]))[0]; 
-    if(!menu){ // if menu wasn't created yet, we send an empty object to just be able to crate a class without an error
-        menu = {
-            id:null,
-            price: 0,
-            _name:""
-        }
-    }
+
+    let menu = (await pool.query(menuQuery,[date.day,date.month,date.year]))[0][0]  ||  {
+        id:null,
+        price: 0,
+        _name:""
+    };
+    let ingridients = [];
+    if(menu){
+        ingridients = (await pool.query(ingridientsInMenu,[menu.id]))[0]
+    } 
     menu.date = date;
     res.render("Admin/ChangeMenu.ejs",{
         data:{
             ingridients:ingridients,
-            allIngridients: allIngridients,
             menu:menu ? menu : {},
             toString(){
                 return JSON.stringify(this)
@@ -34,54 +32,24 @@ export async function getMenuUpdatePage(req,res){
 }
 
 /**
- * Handles insertion (firstly it inserts with price=0 and weight=0, because then the request regarding update of ingridients is made from client side) of ingridients into a certain menu
+ * Deletes old ingridients and then inserts new ones into menu. This simplifies the need to check specifically what admin has changed in every ingridient.  
  */
 
 export async function insertIngridientsIntoMenu(req,res){
     const menuId = req.body.menuId;
     let ingridients = req.body.data;
 
+    await pool.query(deleteAllIngridients,[menuId])
+
     for await(let i of ingridients){
-        await pool.query(insertIngridients,[menuId,i,0,0])
+        await pool.query(insertIngridients,[menuId,i._name,i.price,i.weight])
     }
     res.status(successMessage.code).send(successMessage.message)
 
 }
 
 
-/**
- * Handles deletion of ingridients
- */
-export async function deleteIngridientsFromMenu(req,res) {
-    const menuId = req.body.menuId;
-    let ingridients = req.body.data;
-    for await(let i of ingridients){
-        await pool.query(deleteIngridients,[menuId,i])
-    }
-    res.status(successMessage.code).send(successMessage.message)
-}
 
-
-/**
- * Updates ingridients info in menu_ingridients table. The code structure is ass because the client side logic does not allow to set new price and weight simultaneously.
- */
-
-export async function updateMenuIngridients(req,res){
-    const menuId = req.body.menuId;
-    let ingridients = req.body.data;
-    for await(let i of Object.keys(ingridients)){
-        let item = ingridients[i];
-        if(!(typeof item.price == "undefined")){
-            await pool.query(updateIngridientPrice,[item.price,menuId,i])
-        }
-        if(!(typeof item.weight == "undefined")){
-            await pool.query(updateIngridientWeight,[item.weight,menuId,i])
-        }
-    }
-
-    res.status(successMessage.code).send(successMessage.message)
-
-}
 
 /**
  * Creates a menu if there's no initial id (no menu was rendered in the first place) and updates it if there was a menu

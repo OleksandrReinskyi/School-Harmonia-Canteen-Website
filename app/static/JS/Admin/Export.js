@@ -22,7 +22,8 @@ async function exportData(event){
             month: currentMonth,
             year: currentYear
         }),
-        headers:{"Content-Type":"application/json"}
+        headers:{"Content-Type":"application/json"},
+        credentials:"include"
     }) 
 
     if(!response.ok){

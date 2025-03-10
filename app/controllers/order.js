@@ -1,4 +1,4 @@
-import { SQLUserType } from "../helpers/data.js";
+import { SQLaccessTypes} from "../helpers/data.js";
 import { successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
 import { timeCheck, weekEndCheck } from "../helpers/Helpers.js";
 import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
@@ -28,15 +28,18 @@ export async function getView(req,res) {
         return JSON.stringify(this);
     }
 
-    if(userType == SQLUserType.pupil){
+    if(res.locals.access[SQLaccessTypes.orderForSelf]){
         await getViewPupil(req,res,clientData,day,month,year,userId)
  
-    }else if(userType == SQLUserType.teacher){
+    }
+    
+    if(res.locals.access[SQLaccessTypes.orderForAll]){
+        await getViewTeacherAdmin(req,res,day,month,year,req.query.class,clientData)
+    }else if(res.locals.access[SQLaccessTypes.orderForClass]){
         await getViewTeacherAdmin(req,res,day,month,year,info.class_tutor,clientData)
 
-    }else if(userType==SQLUserType.admin){
-        await getViewTeacherAdmin(req,res,day,month,year,req.query.class,clientData)
     }
+
 }
 
 
@@ -64,18 +67,15 @@ export async function requestFromUser(req,res){
     }
 
 
-    if(!timeCheck(body.day,body.month,body.year) && (info.user_type !=  SQLUserType.admin)){
+    if(!timeCheck(body.day,body.month,body.year) && (!res.locals.access[SQLaccessTypes.orderForAll])){
         res.status(timeError.code).send(timeError.message);
         return;
     }
-    if(info.user_type == SQLUserType.teacher || info.user_type==SQLUserType.admin){
+    if(res.locals.access[SQLaccessTypes.orderForClass] || res.locals.access[SQLaccessTypes.orderForAll]){
         handleTeacherAdminRequest(body,query);
-    }else if(info.user_type == SQLUserType.pupil){
+    }else if(res.locals.access[SQLaccessTypes.orderForSelf]){
         handleStudentRequest(info.id,body,query)
     }
 
     res.status(successMessage.code).send(successMessage.message)
-    
-    
-
 }

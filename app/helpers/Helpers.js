@@ -1,10 +1,11 @@
-
-
+import { hourOrderLimit, minuteOrderLimit } from "./data.js";
 
 /**
  * Adds zeros to the date for it to be shown in this format: xx.xx.xxxx
  * @returns {String}
  */
+
+
 
 export function formatData(day,month,year){
     let formattedMoth = Number(month) + 1;
@@ -51,11 +52,9 @@ export function errorHandler(func){
  * @returns {Boolean}
  */
 
-let hourOrderLimit = 9;
-
 export function timeCheck(dayAccessed,monthAccessed,yearAccessed){ 
     const dateNow = (new Date(new Date().toLocaleString('en-US', { timeZone: 'EET' }))).getTime();
-    let dateAccessed = (new Date(yearAccessed, monthAccessed, dayAccessed, hourOrderLimit)).getTime();
+    let dateAccessed = (new Date(yearAccessed, monthAccessed, dayAccessed, hourOrderLimit,minuteOrderLimit)).getTime();
 
     if(dateNow>dateAccessed){
         return false;

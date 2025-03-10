@@ -13,15 +13,7 @@
         </div>
         <section id="menu__form">
             <div id="form__container">
-                <label for="">
-                    Виберіть інгрідієнт:
-                    <select name="ingridients" id="form__ingridients">
-                        <% data.allIngridients.forEach(element => {%>
-                            <option value="<%= element.id%>"><%= element._name%></option>
-                        <%}); %>
-                    </select>
-                </label>
-                <button id="form__add-ingridient"> Додати елемент</button>
+                <button id="add-ingridient__button"> Додати елемент</button>
             </div>
         </section>
         <button type="submit" id="form__submit">Оновити меню</button>
