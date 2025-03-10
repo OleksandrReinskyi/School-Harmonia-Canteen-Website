@@ -2,36 +2,8 @@ import fs from "fs"
 import { verifyJWT, redirectJWT } from "../services/jwtservice.js";
 import path from 'path'
 import { accessError, unforseenError } from "../helpers/ErrorMessages.js";
-import { SQLUserType } from "../helpers/data.js";
 import pool from "../api/connectDB.js"
 
-/**
- * Checks if the user is admin. Is used in home.ejs to set the local variable admin and render the appropriate scripts
- */
-
-export async function adminCheck(req,res,next){ 
-
-    if(req.cookies.token){
-        await verifyJWT(req.cookies.token).then((data)=>{
-            if(data.user_type == SQLUserType.admin){
-                res.locals.admin = true; 
-            }else{
-                res.locals.admin = false;
-            }
-            next()
-        }).catch((err)=>{
-            if(err.name === "TokenExpiredError"){
-                next()
-            }else{
-                next(err)
-            }
-        })
-    }else{
-        res.locals.admin = false;
-        next()
-    }
-    
-}
 
 /**
  * Logs async errors in logs/errorlog.txt file;
@@ -53,18 +25,6 @@ export function errorLogger(err, req, res, next){
 };
 
 
-/**
- * Middleware to use when only admins are allowed to certain route. It doesn't send an error - it redirects to homepage;
- */
-
-export async function adminOnly(req,res,next) {
-    verifyJWT(req.cookies.token).then((data) => {
-        if (data.user_type !== SQLUserType.admin) {
-            return res.redirect("/home"); 
-        }
-        next(); 
-    }).catch(() => res.redirect("/login")); 
-}
 
 /**
  * Redirects user to login page if the isn't logged in. (req.cookies)
@@ -92,7 +52,13 @@ export async function requestAccessMiddleware(req,res,next) {
         let query = "SELECT * FROM user_type WHERE id = ?";
         res.locals.access = (await pool.query(query,[userType]))[0][0];
         next()
-    }).catch(()=>{next()})
+    }).catch(()=>{
+        if(err.name === "TokenExpiredError"){
+            next()
+        }else{
+            next(err)
+        }
+    })
 }
 
 
