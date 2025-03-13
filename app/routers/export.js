@@ -5,18 +5,19 @@ import express from "express";
 import { errorHandler } from "../helpers/Helpers.js";
 import {checkAccessWrapper } from "../middlewares/middlewares.js";
 import { SQLaccessTypes } from "../helpers/data.js";
-import { getView } from "../controllers/export.js";
+import { getView,exportMonth } from "../controllers/export.js";
 
 
 
 const router = new express.Router();
-
+router.use(checkAccessWrapper(SQLaccessTypes.export));
 router
 .route("/")
-.get(checkAccessWrapper(SQLaccessTypes.export),errorHandler(getView))
+.get(errorHandler(getView))
 
 router
 .route("/month")
+.post(errorHandler(exportMonth))
 
 router
 .route("/week")

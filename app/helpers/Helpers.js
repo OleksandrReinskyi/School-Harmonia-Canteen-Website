@@ -11,13 +11,26 @@ export function formatData(day,month,year){
     let formattedMoth = Number(month) + 1;
 
     let dayFin; 
-    let monthFin = formattedMoth < 10 ? "0"+formattedMoth : formattedMoth;
+    let yearFin;
+    let monthFin;
+
     if(day == null){
         dayFin = "";
     }else{
-        dayFin = (day<10 ? "0" + day : day)+"."
+        dayFin = (day<10 ? "0" + day : day) + "."
     }
-    return `${dayFin}${monthFin}.${year}`
+    if(year == null){
+        yearFin = ""
+    }else{
+        yearFin = `.${year}`
+    }
+
+    if(month == null){
+        monthFin = ""
+    }else{
+        monthFin = (formattedMoth < 10 ? "0"+formattedMoth : formattedMoth) 
+    }
+    return `${dayFin}${monthFin}${yearFin}`
 }
 
 

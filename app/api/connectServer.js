@@ -28,7 +28,7 @@ function sendFiles(req,res,pathToFolder){
     let base = path.join(__dirname,pathToFolder);
     let filePath = path.resolve(base,req.params.file);
 
-    if (!filePath.startsWith(base) || req.params.file == "data.js") {
+    if (!filePath.startsWith(base)) {
         return res.status(403).send(accessError.message);
     }
 

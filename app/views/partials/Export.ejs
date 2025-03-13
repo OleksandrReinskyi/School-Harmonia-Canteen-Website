@@ -1,12 +1,40 @@
 
     <form action="" id="month-form">
+        <p>*Експорт пільговиків</p>
         <select name="" id="month-select"></select>
+        <div id="mont-form__file-type">
+            <p>В якому форматі хочете експортувати?</p>
+            <label for="">        
+                Word: <input type="radio" required  name="month-fileType"  value="Word">
+            </label>
+            <label for="">
+                Excel: <input type="radio" required  name="month-fileType" value="Excel">
+            </label>
+        </div>
         <button id="month__export">Експортувати на місяць</button>
     </form>
-    <form id="week-form">
-        <select name="" id="week-select">
-
-        </select>
-        <button id="month__export">Експортувати на тиждень</button>
+    <form id="date-form">
+        <p>*Експорт усіх учнів</p>
+        <label for="">
+            З дати:
+            <input type="date" name="dateStart" id="date__start-input">
+        </label>
+        <label for="">
+            По дату:
+            <input type="date" name="dateEnd" id="date__end-input">
+        </label>
+        <div id="date-form__file-type">
+            <p>В якому форматі хочете експортувати?</p>
+            <label for="">        
+                Word: <input type="radio" name="date-fileType" id="" value="Word">
+            </label>
+            <label for="">
+                Excel: <input type="radio" name="date-fileType" value="Excel">
+            </label>
+        </div>
+        <button id="month__export">Експортувати проміжок</button>
     </form>
+<script defer src="../../utils/xlsx.bundle.js"></script>
+<script defer src="../../utils/docx.bundle.js"></script>
 <script defer type="module" src="../JS/RenderExport.js"></script>
+

@@ -12,7 +12,7 @@ export let classOrdersForDay = `SELECT ppl._name,
                 AND ord._day = ? 
                 AND ord._month = ? 
                 AND ord._year = ?
-            WHERE ppl.class = ?;
+            WHERE ppl.class = ?
             `;
 
 export let pupilOrder = `SELECT * FROM \`order\` WHERE _day=? AND _month=? AND _year=? AND user_id = ?;
@@ -72,3 +72,5 @@ export let addTeachers = `INSERT INTO teacher (_name,_login,_password,class_tuto
 export let deleteTeachers = `DELETE FROM teacher WHERE _name=?;`
 
 export let updateTeachers = `UPDATE teacher SET class_tutor=? WHERE _name = ?;` 
+
+export let getPrivilegedInfo = `SELECT * FROM privilege;` 
