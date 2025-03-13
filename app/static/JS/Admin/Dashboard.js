@@ -12,6 +12,8 @@ let svgHeight = windowHeight/3;
 let maxOrders = 35 // assumed maxAmount of orders.
 let scaleKoef = svgHeight/maxOrders; // the height of "one order"
 
+let privilegedColor = "rgb(255, 227, 71)";
+let normalColor = "rgb(94, 226, 243)";
 
 let barPadding = 5;
 
@@ -21,34 +23,41 @@ let barPadding = 5;
  * @return {Number} Sum of all orders
  */
 function renderRects(data){
-    let allSum = 0;
+    let allSum = {
+        normal: 0,
+        privileged: 0
+    };
     for(let i in data){
         let elem = Object.values(data[i]);
         let classes = Object.keys(data[i]);
+
         let barWidth = ((svgWidth)/elem.length);
 
         let yOffset = 20;
         let xOffset = 20;
 
         let itemSum = elem.reduce((prev,cur)=>{
-            return prev+cur;
-        },0)
+            return {
+                normal:prev.normal+cur.normal,
+                privileged: prev.privileged + cur.privileged
+            };
+        },{normal:0,privileged:0});
 
         let svg = d3.select(`[data-name="${i}"]`)
         .attr("width",svgWidth)
         .attr("height",svgHeight);
 
-
-        let barChart = svg.selectAll("rect")
+        //for normal orders
+        let barChartNormal = svg.selectAll("rectNormal")
         .data(elem)
         .enter()
         .append("rect")
-        .attr("fill","rgb(94, 211, 243)")
+        .attr("fill",normalColor)
         .attr("y",function(d){
-            return svgHeight - d*scaleKoef - yOffset
+            return svgHeight - d.normal*scaleKoef - yOffset
         })
         .attr("height",function(d){
-            return d*scaleKoef; 
+            return d.normal*scaleKoef; 
         })
         .attr("width", function(d){
             return barWidth-barPadding
@@ -57,20 +66,60 @@ function renderRects(data){
             return `translate(${barWidth*i + xOffset},0)`
         })
 
-        let text = svg.selectAll("text")
+
+        //for privileged
+        let barChartPrivileged = svg.selectAll("rectPriv")
+        .data(elem)
+        .enter()
+        .append("rect")
+        .attr("fill",privilegedColor)
+        .attr("y",function(d){
+
+            return svgHeight - d.privileged*scaleKoef - yOffset - d.normal * scaleKoef
+        })
+        .attr("height",function(d){
+            return d.privileged*scaleKoef; 
+        })
+        .attr("width", function(d){
+            return barWidth-barPadding
+        })
+        .attr("transform",function(d,i){
+            return `translate(${barWidth*i + xOffset},0)`
+        })
+
+        let textNormal = svg.selectAll("textNormal")
         .data(elem)
         .enter()
         .append("text")
         .text(function(d){
-            return d;
+            if(d.normal==0){return ""}
+            return d.normal;
         })
         .attr("y",function(d){
-            return svgHeight - d*scaleKoef - yOffset - 5
+            return svgHeight - d.normal*scaleKoef/2 - yOffset +5 
         })
         .attr("x",function(d,i){
             return barWidth * i + barWidth/2 + xOffset -5;
         })
         .attr("fill","#000")
+
+        
+        let textPriv = svg.selectAll("textPriv")
+        .data(elem)
+        .enter()
+        .append("text")
+        .text(function(d){
+            if(d.privileged==0){return ""}
+            return d.privileged;
+        })
+        .attr("y",function(d){
+            return svgHeight - d.privileged*scaleKoef - d.normal*scaleKoef  - yOffset 
+        })
+        .attr("x",function(d,i){
+            return barWidth * i + barWidth/2 + xOffset -5;
+        })
+        .attr("fill","#000")
+
 
         let yScale = d3.scaleLinear()
         .domain([0,maxOrders])
@@ -87,18 +136,24 @@ function renderRects(data){
         svg.append("g")
         .attr("transform",`translate(${xOffset},${svgHeight-yOffset})`).call(xAxis);
 
-        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього: ${itemSum}</p>`) // Adds  the number of orders for these classes after a diagram 
+        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на паралелі: ${extractDetailedInfo(itemSum)} <br>  </p>`) // Adds  the number of orders for these classes after a diagram 
 
-        allSum+=itemSum
-        data[i]["Всього"] = itemSum; // modifies passed object for further export
+        allSum.normal+=itemSum.normal
+        allSum.privileged += itemSum.privileged
+
+        data[i]["Всього на паралелі"] = itemSum; // modifies passed object for further export
     }
     return allSum; 
 }
 
 
+function extractDetailedInfo(cls){
+    return `${cls.normal}+${cls.privileged}П (${cls.normal + cls.privileged})`
+}
+
 function renderSVG(){
     let allSum = renderRects(data);
-    document.querySelector("#info__allsum").innerHTML = "Замовлень на сьогодні: "+allSum;
+    document.querySelector("#info__allsum").innerHTML = `Всього замовень на день: ${extractDetailedInfo(allSum)}`;
     data.allSum = allSum;
 
 }
@@ -114,12 +169,12 @@ function extractText(data){
     let string = "";
     for(let par in data){
         if(par == "allSum"){
-            string+= `Всього замовень на день: ${data[par]}\n`
+            string+= `Всього замовень на день: ${extractDetailedInfo(data[par])}\n`
             continue;
         }
         string+= `---------- ${par} паралель ----------\n`
         for(let cls in data[par]){
-            string += `${cls}: ${data[par][cls]}\n`
+            string += `${cls}: ${extractDetailedInfo(data[par][cls])}\n`
         }
         string+="\n"
     }

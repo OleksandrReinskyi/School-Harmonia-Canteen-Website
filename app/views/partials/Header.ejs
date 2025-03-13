@@ -3,6 +3,9 @@
         <li><a href="/profile" class="header__link">Profile</a></li>
         <li><a href="/home" class="header__link">Home</a></li>
         <li><a href="/logout" id="logout">Logout</a></li>
+        <% if (access["canExport"]) {%>
+            <li><a href="/export" id="export">Export</a></li>
+        <% }%>
         <% if (access["canControlUsers"]) {%>
             <li><a href="/control/users" id="usersControl">usersControl</a></li>
         <% }%>

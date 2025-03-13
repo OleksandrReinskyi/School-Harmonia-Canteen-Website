@@ -17,17 +17,15 @@ CREATE TABLE user_type(
     canControlUsers BOOLEAN NOT NULL DEFAULT FALSE,
     canControlDB BOOLEAN NOT NULL DEFAULT FALSE,
     canControlMenu BOOLEAN NOT NULL DEFAULT FALSE,
-    canExportDay BOOLEAN NOT NULL DEFAULT FALSE,
-    canExportWeek BOOLEAN NOT NULL DEFAULT FALSE,
-    canExportMonth BOOLEAN NOT NULL DEFAULT FALSE
-
+    canExport BOOLEAN NOT NULL DEFAULT FALSE,
+    canExportForAll BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE privilege(
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
     _name TEXT NOT NULL,
     color TEXT NOT NULL,
-    reduced_price INTEGER NOT NULL
+    price INTEGER NOT NULL
 );
 
 CREATE TABLE teacher(
@@ -48,7 +46,7 @@ CREATE TABLE pupil(
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
     class integer NOT NULL,
-    privileged INTEGER DEFAULT NULL,
+    privileged INTEGER NOT NULL,
     user_type INTEGER DEFAULT 1,
 
     CHECK (user_type = 1),
@@ -149,21 +147,21 @@ INSERT INTO menu_ingridients VALUES(2,"Gowno",10,200);
 INSERT INTO menu_ingridients VALUES(3,"123",50,10);
 
 INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
-INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,false,true,true);
-INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,true);
+INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false);
+INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true);
 
 INSERT INTO privilege VALUES(1,"ст.10","#F3E447",5);
 INSERT INTO privilege VALUES(2,"ВПО ","#F78688",0);
 INSERT INTO privilege VALUES(3,"УБД","#4DC0E6",0);
 INSERT INTO privilege VALUES(4,"Малозабезпечені діти","#EA9A42",0);
+INSERT INTO privilege VALUES(5,"Без пільги","#f3e447",60);
 
 
-
-INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,NULL,1);
+INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,5,1);
 
 INSERT INTO pupil VALUES("O#125","vasyl","vasyl","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",1,1,1);
 INSERT INTO pupil VALUES("O#124","jaroslav","jaryk","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",3,2,1);
-INSERT INTO pupil VALUES("O#126","noname","noname","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",3,NULL,1);
+INSERT INTO pupil VALUES("O#126","noname","noname","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",3,5,1);
 
 INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO",2); 
 

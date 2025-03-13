@@ -1,4 +1,4 @@
-export const SQLTables = { // must have the same values as SQL table "user_type"
+export const SQLTables = { // must have the same values as SQL tables
     pupil:1,
     teacher:2,
     admin:3
@@ -36,7 +36,8 @@ export const SQLaccessTypes = {
     users:"canControlUsers",
     db:"canControlDB",
     menu:"canControlMenu",
-    exportDay:"canExportDay",
-    exportMonth:"canExportMonth",
-    exportWeek:"canExportWeek"
+    export: "canExport",
+    exportAll: "canExportForAll"
 }
+
+export let idOfNotPrivileged = 5;

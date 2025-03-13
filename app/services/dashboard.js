@@ -5,7 +5,10 @@ export function dataSort(data){
         if(!sortedObj[name]){
             sortedObj[name] = {}
         }
-        sortedObj[name][i.class] = i.orders;
+        sortedObj[name][i.class] = {
+            privileged: Number(i.privilegedOrders),
+            normal: Number(i.allOrders - i.privilegedOrders)
+        };
     }
     return sortedObj;
 }

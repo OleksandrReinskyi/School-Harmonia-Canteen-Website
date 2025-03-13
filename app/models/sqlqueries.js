@@ -1,3 +1,5 @@
+import { idOfNotPrivileged } from "../helpers/data.js";
+
 export let singleClassQuery = "SELECT id,_name,class,privileged FROM pupil WHERE class=?;"
 export let classOrdersForDay = `SELECT ppl._name,
             CASE 
@@ -55,7 +57,7 @@ export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year,price) VALUES
 
 export let updateMenu = `UPDATE menu SET _name = ?, price = ? WHERE id = ?;`;
 
-export let dashboardQuery = `SELECT COUNT(ppl.privileged) as "privilegedOrders", COUNT(ord.id) as "allOrders", cls._name as "class" FROM \`order\` as ord 
+export let dashboardQuery = `SELECT SUM(CASE WHEN ppl.privileged = ${idOfNotPrivileged} THEN 1 ELSE 0 END) as "privilegedOrders", COUNT(ord.id) as "allOrders", cls._name as "class" FROM \`order\` as ord 
                 RIGHT JOIN pupil as ppl 
                 ON ppl.id = ord.user_id 
                 LEFT JOIN class as cls ON ppl.class = cls.id

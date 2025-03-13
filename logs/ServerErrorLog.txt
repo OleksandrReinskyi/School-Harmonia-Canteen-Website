@@ -428,3 +428,120 @@ Cannot read properties of undefined (reading 'forEach')
     at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
     at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
     at Route.dispatch (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:119:3)
+
+
+ 0: Thu Mar 13 2025 8:56 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=5&month=2&year=2025  
+ ReferenceError: a is not defined
+    at dataSort (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/services/dashboard.js:10:13)
+    at getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/dashboard.js:9:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Thu Mar 13 2025 9:52 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=5&month=2&year=2025  
+ Error: Unknown column 'ppl.privilege' in 'field list'
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/dashboard.js:8:28)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/helpers/Helpers.js:40:26
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at checkAccess (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:67:9)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:75:9
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:119:3)
+
+
+ 0: Thu Mar 13 2025 9:52 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=5&month=2&year=2025  
+ Error: Unknown column 'ppl.privilege' in 'field list'
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/dashboard.js:8:28)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/helpers/Helpers.js:40:26
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at checkAccess (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:67:9)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:75:9
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:119:3)
+
+
+ 0: Thu Mar 13 2025 10:28 
+ METHOD: GET, URL: http://localhost:3000/export  
+ Error: Failed to lookup view "Export.ejs" in views directory "E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\app\views"
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:597:17)
+    at ServerResponse.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\response.js:1049:7)
+    at res.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express-ejs-layouts\lib\express-layouts.js:77:18)
+    at getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/controllers/export.js:2:9)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/helpers/Helpers.js:40:26
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\route.js:149:13)
+    at checkAccess (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:67:9)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/app/middlewares/middlewares.js:75:9
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\router\layer.js:95:5)
+
+
+ 0: Thu Mar 13 2025 10:36 
+ METHOD: GET, URL: http://localhost:3000/export  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\app\views\Teacher\Export.ejs:1
+ >> 1| <%- include("partials/Header.ejs")%>
+    2| <main>
+    3|     <%- include("partials/Export.ejs")%>
+    4| </main>
+
+Could not find the include file "partials/Header.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at Export (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:609:3)
+
+
+ 1: Thu Mar 13 2025 10:36 
+ METHOD: GET, URL: http://localhost:3000/export  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\app\views\Teacher\Export.ejs:3
+    1| <%- include("../partials/Header.ejs")%>
+    2| <main>
+ >> 3|     <%- include("partials/Export.ejs")%>
+    4| </main>
+    5| 
+
+Could not find the include file "partials/Export.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:13:17)
+    at Export (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:609:3)
+
+
+ 2: Thu Mar 13 2025 10:37 
+ METHOD: GET, URL: http://localhost:3000/export  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\app\views\Admin\Export.ejs:1
+ >> 1| <%- include("partials/Header.ejs")%>
+    2| <main>
+    3|     
+    4| </main>
+
+Could not find the include file "partials/Header.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at Export (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\node_modules\express\lib\application.js:609:3)
