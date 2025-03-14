@@ -28,7 +28,7 @@ export async function exportMonth(req,res,next){
     if(res.locals.access["canExportForAll"]){
         
     }
-    else if(res.locals.access["canExport"]){
+    else if(res.locals.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
         let classObj = await exportForSingleClass(month,year,maxDay,classTutor);
         res.status(200).send(JSON.stringify({

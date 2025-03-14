@@ -1,4 +1,4 @@
-import { formatErrors } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
 /**
@@ -12,99 +12,9 @@ const monthExportButton = document.querySelector("#month__export");
 const XLSX = window.xlsx;
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType} = window.docx;
 
-async function request(data,type,url){
-    let response = await fetch(url,{
-        credentials:"include",
-        method:type,
-        body:JSON.stringify(data),
-        headers:{
-            "Content-Type":"application/json"
-        }
-    })
-    if(!response.ok){
-        throw formatErrors(response)
-    }else{
-        return await response.json()
-    }
-}
-
-async function handleMonthExport(){
-    event.preventDefault()
-    let data = await request({date:monthInput.value},"POST","export/month")
-
-    
-
-    let radios =  document.getElementsByName("month-fileType");
-    let fileType;
-
-    for(let item of radios){
-        if(item.checked){
-            fileType = item.value;
-            break;
-        }
-    }
-    
-    switch(fileType){
-        case "Word":
-            createReportInWord(data) 
-            break;
-        case "Excel":
-            createReportInExcel(data)
-            break;
-    }
-}
-
-monthExportButton.addEventListener("click",handleMonthExport)
-
-
-
-
-function createReportInExcel(data){
-    let pupils = data.pupils;
-    let date = data.date; 
-    let privilegedInfo = data.privilegedInfo;
-
-    const wb = XLSX.utils.book_new();
-
-    const ws = XLSX.utils.aoa_to_sheet([[]]);
-    let days = []; // Create days arr for columns in excel sheet
-    for(let i of (((Object.values(pupils)[0])["orders"]).keys())){
-        let index = i+1;
-        days.push(formatData(index,date.month,null))
-        
-    }
-
-    XLSX.utils.sheet_add_aoa(ws,[
-        ["Учні",...days]
-    ],{origin:-1})
-    
-    let number = 3;
-
-    for(let pupil in pupils){
-        XLSX.utils.sheet_add_aoa(ws,[
-            [pupil,...pupils[pupil].orders]
-        ],{origin:-1})
-
-            let rbgForPrivileged = (privilegedInfo.find((elem)=>elem.id == pupils[pupil].info.privileged)).color.replace("#","")
-            ws[`A${number}`].s = {
-                fill : {fgColor:{rgb:rbgForPrivileged}},
-
-            }
-        
-        number++
-    }
-    XLSX.utils.book_append_sheet(wb,ws);
-    
-
-    XLSX.writeFile(wb,`Звіт ${formatData(null,date.month,date.year)}.xlsx`);
-}
-
-
-
 
 /**
- * 
- * WORD
+ * Creates report of orders for ONE class in WORD, divided into two tables to display the data conveniently
  */
 function createReportInWord(data){
     let rows = renderRows(data);
@@ -130,7 +40,7 @@ function createReportInWord(data){
                 tableFirst,
                 new Paragraph({children:[]}),
                 tableSecond
-            ]}
+            ]} // new section is a new group that can be placed on new page (properties:{type:SectionType.CONTINUOUS})
         ]
     });
 
@@ -140,22 +50,18 @@ function createReportInWord(data){
 }
 
 function renderRows(data){
-    let date = data.date;
+
     let rows = [[],[]]
-    let header = ["Учні"]; // Create days arr for columns in excel sheet
-    for(let i of (((Object.values(data.pupils)[0])["orders"]).keys())){
-        let index = i+1;
-        header.push(formatData(index,null,null))
-        
-    }
+
+    let header = createHeader(data.pupils);
     
     let headerRow = createRow(header);
     rows[0].push(headerRow[0])
     rows[1].push(headerRow[1])
     
     for(let i in data.pupils){
-        let color = (data.privilegedInfo.find((item)=> item.id == data.pupils[i].info.privileged)).color.replace("#","")
-        console.log(color)
+        let color = findPrivilegeById(data.privilegedInfo,data.pupils[i].info.privileged).color.replace("#","")
+
         let row = createRow([i,...data.pupils[i].orders],color);
         rows[0].push(row[0])
         rows[1].push(row[1])
@@ -176,32 +82,41 @@ function createRow(data,color){
 
 function renderCells(data,color){
     let cells = [];
-    for(let i of data){
-        cells.push(createCell(i,color))
+    for(let i in data){
+        cells.push(createCell(data[i],color,i==0))
     }
 
     return cells;
 }
 
-function createCell(text,color){
+function createCell(text,color,isFirstCell){
+    let widthForFirstCell = {
+        size:20,
+        type: WidthType.PERCENTAGE
+    }
+    let widthForOtherCells = {
+        size:20,
+        type: WidthType.AUTO
+    }
+
     let cell = new TableCell({
         children:[
             new Paragraph({
                 children:[
                     new TextRun({
-                        text:text,
+                        text:text.trim(),
                         bold: text == "+" ? true : false,
                         font: "Times New Roman", 
-                        size: 22
-                    })
-                ]
+                        size: 22,
+                        break:1
+                    },
+                )
+                ],
+                alignment:AlignmentType.CENTER
             })
         ], 
         shading: { fill: color ? color : "ffffff" , type: ShadingType.CLEAR },
-        width:{
-            size:50,
-            type: WidthType.AUTO
-        },
+        width: isFirstCell ? widthForFirstCell : widthForOtherCells,
         verticalAlign:VerticalAlign.CENTER,
         alignment: AlignmentType.CENTER,
     })
@@ -221,3 +136,123 @@ function downloadDocument(doc,data){
         link.click();
     });
 }
+
+
+//---------------------------------------------------------------------
+
+
+/**
+ * Create ONE sheet from ONE class in EXCEL
+ */
+function createReportInExcel(data){
+    let pupils = data.pupils;
+    let date = data.date; 
+
+    const wb = XLSX.utils.book_new();
+
+    const ws = XLSX.utils.aoa_to_sheet([[]]);
+
+    let header = createHeader(data.pupils);
+
+    XLSX.utils.sheet_add_aoa(ws,[
+        [...header]
+    ],{origin:-1}) // insert header (pupils, ...days)
+    
+    let number = 3;
+
+    for(let pupil in pupils){
+        XLSX.utils.sheet_add_aoa(ws,[
+            [pupil,...pupils[pupil].orders]
+        ],{origin:-1}) // insert row of orders
+
+        let color = findPrivilegeById(data.privilegedInfo,data.pupils[pupil].info.privileged).color.replace("#","");
+
+        ws[`A${number}`].s = {
+            fill : {fgColor:{rgb:color}},
+
+        } // color appropriately
+        
+        number++
+    }
+    XLSX.utils.book_append_sheet(wb,ws);
+    
+
+    XLSX.writeFile(wb,`Звіт ${formatData(null,date.month,date.year)}.xlsx`);
+}
+
+
+//--------------------------------------------------------------
+
+
+function createHeader(daysArr){
+    let header = ["Учні"]; // Create days arr for columns in excel sheet
+    for(let i of (((Object.values(daysArr)[0])["orders"]).keys())){
+        let index = i+1;
+        header.push(formatData(index,null,null).replace(".",""))
+        
+    }
+    return header;
+}
+
+function findPrivilegeById(privilegedArr,id){
+    return (privilegedArr.find((elem)=>elem.id == id))
+}
+
+
+/**
+ * A plain HTTP request to server 
+ */
+
+async function request(data,type,url){
+    let response = await fetch(url,{
+        credentials:"include",
+        method:type,
+        body:JSON.stringify(data),
+        headers:{
+            "Content-Type":"application/json"
+        }
+    })
+    if(!response.ok){
+        throw formatErrors(response)
+    }else{
+        return await response.json()
+    }
+}
+
+/**
+ * Structures everything to make export in format that user has chosen
+ */
+
+async function handleMonthExport(){
+    event.preventDefault()
+    let data = await request({date:monthInput.value},"POST","export/month")
+
+    let radios =  document.getElementsByName("fileType");
+    let fileType;
+
+    for(let item of radios){
+        if(item.checked){
+            fileType = item.value;
+            break;
+        }
+    }
+    
+    switch(fileType){
+        case "Word":
+            createReportInWord(data) 
+            break;
+        case "Excel":
+            createReportInExcel(data)
+            break;
+    }
+}
+
+
+
+
+
+monthExportButton.addEventListener("click",handleMonthExport)
+
+
+setUpErrorHandling(window)
+
