@@ -3,15 +3,15 @@ import { idOfNotPrivileged } from "../helpers/data.js";
 export let singleClassQuery = "SELECT id,_name,class,privileged FROM pupil WHERE class=?;"
 export let classOrdersForDay = `SELECT ppl._name,
             CASE 
-                WHEN ord.user_id IS NOT NULL THEN "+"
-                ELSE ""
+                WHEN ord.user_id IS NOT NULL THEN ""
+                ELSE "Н"
             END AS ordered
             FROM pupil AS ppl
             Left JOIN \`order\` AS ord
                 ON ppl.id = ord.user_id
-                AND ord._day = ? 
-                AND ord._month = ? 
-                AND ord._year = ?
+                AND ord._day = ?
+                AND ord._month = ?
+                AND ord._year = ? 
             WHERE ppl.class = ?
             `;
 
@@ -57,7 +57,7 @@ export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year,price) VALUES
 
 export let updateMenu = `UPDATE menu SET _name = ?, price = ? WHERE id = ?;`;
 
-export let dashboardQuery = `SELECT SUM(CASE WHEN ppl.privileged = ${idOfNotPrivileged} THEN 1 ELSE 0 END) as "privilegedOrders", COUNT(ord.id) as "allOrders", cls._name as "class" FROM \`order\` as ord 
+export let dashboardQuery = `SELECT SUM(CASE WHEN ppl.privileged = ${idOfNotPrivileged} THEN 1 ELSE 0 END) as "privilegedOrders", COUNT(ord.id) as "allOrders", cls._name as "class", cls.shift_id as shift FROM \`order\` as ord 
                 RIGHT JOIN pupil as ppl 
                 ON ppl.id = ord.user_id 
                 LEFT JOIN class as cls ON ppl.class = cls.id
@@ -66,6 +66,7 @@ export let dashboardQuery = `SELECT SUM(CASE WHEN ppl.privileged = ${idOfNotPriv
                 AND ord._year = ?
                 GROUP BY ppl.class;`
 
+export let shiftsQuery = `SELECT * FROM shift;`
                 
 export let addTeachers = `INSERT INTO teacher (_name,_login,_password,class_tutor) VALUES(?,?,?,?);`
 

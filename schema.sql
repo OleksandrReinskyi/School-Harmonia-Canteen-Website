@@ -2,9 +2,17 @@ DROP DATABASE IF EXISTS project;
 CREATE DATABASE project;
 USE project;
 
+CREATE TABLE shift(
+    id integer PRIMARY KEY AUTO_INCREMENT,
+    _name varchar(20) NOT NULL
+);
+
 CREATE TABLE class(
     id integer PRIMARY KEY AUTO_INCREMENT,
-    _name VARCHAR(10) NOT NULL UNIQUE
+    _name VARCHAR(10) NOT NULL UNIQUE,
+    shift_id integer NOT NULL,
+
+    FOREIGN KEY (shift_id) REFERENCES shift(id)
 );
 
 CREATE TABLE user_type(
@@ -98,42 +106,39 @@ CREATE TABLE menu_ingridients(
     FOREIGN KEY(menu_id) REFERENCES menu(id) ON DELETE CASCADE
 );
 
-
-INSERT INTO class VALUES(1,"5-А");
-INSERT INTO class VALUES(2,"5-Б");
-INSERT INTO class VALUES(3,"5-В");
-INSERT INTO class VALUES(4,"5-Г");
-
-INSERT INTO class VALUES(5,"6-А");
-INSERT INTO class VALUES(6,"6-Б");
-INSERT INTO class VALUES(7,"6-В");
-INSERT INTO class VALUES(8,"6-Г");
-
-INSERT INTO class VALUES(9,"7-А");
-INSERT INTO class VALUES(10,"7-Б");
-INSERT INTO class VALUES(11,"7-В");
-INSERT INTO class VALUES(12,"7-Г");
-
-INSERT INTO class VALUES(13,"8-А");
-INSERT INTO class VALUES(14,"8-Б");
-INSERT INTO class VALUES(15,"8-В");
-INSERT INTO class VALUES(16,"8-Г");
-
-INSERT INTO class VALUES(17,"9-А");
-INSERT INTO class VALUES(18,"9-Б");
-INSERT INTO class VALUES(19,"9-В");
-INSERT INTO class VALUES(20,"9-Г");
-
-INSERT INTO class VALUES(21,"10-А");
-INSERT INTO class VALUES(22,"10-Б");
-INSERT INTO class VALUES(23,"10-В");
-INSERT INTO class VALUES(24,"10-Г");
+INSERT INTO shift VALUES(1,"Перша зміна");
+INSERT INTO shift VALUES(2,"Друга зміна");
+INSERT INTO shift VALUES(3,"Третя зміна");
 
 
-INSERT INTO class VALUES(25,"11-А");
-INSERT INTO class VALUES(26,"11-Б");
-INSERT INTO class VALUES(27,"11-В");
-INSERT INTO class VALUES(28,"11-Г");
+INSERT INTO class VALUES(1,"5-А",1);
+INSERT INTO class VALUES(2,"5-Б",2);
+INSERT INTO class VALUES(3,"5-В",3);
+
+INSERT INTO class VALUES(5,"6-А",2);
+INSERT INTO class VALUES(6,"6-Б",1);
+INSERT INTO class VALUES(7,"6-В",3);
+
+INSERT INTO class VALUES(9,"7-А",3);
+INSERT INTO class VALUES(10,"7-Б",2);
+INSERT INTO class VALUES(11,"7-В",1);
+
+INSERT INTO class VALUES(13,"8-А",2);
+INSERT INTO class VALUES(14,"8-Б",1);
+INSERT INTO class VALUES(15,"8-В",3);
+
+INSERT INTO class VALUES(17,"9-А",3);
+INSERT INTO class VALUES(18,"9-Б",2);
+INSERT INTO class VALUES(19,"9-В",1);
+
+INSERT INTO class VALUES(21,"10-А",1);
+INSERT INTO class VALUES(22,"10-Б",2);
+INSERT INTO class VALUES(23,"10-В",1);
+
+
+INSERT INTO class VALUES(25,"11-А",1);
+INSERT INTO class VALUES(26,"11-Б",3);
+INSERT INTO class VALUES(27,"11-В",2);
 
 
 INSERT INTO menu VAlUES(1,"Full house",1,11,2024,60);

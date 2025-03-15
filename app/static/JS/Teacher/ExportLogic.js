@@ -1,4 +1,4 @@
-import { formatErrors, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
 /**
@@ -6,12 +6,14 @@ import { formatData } from "../../../helpers/Helpers.js";
  */
 
 
-const monthInput = document.querySelector("#month-select");
+const monthInput = document.querySelector("#month__select");
 const monthExportButton = document.querySelector("#month__export");
 
 const XLSX = window.xlsx;
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType} = window.docx;
 
+
+let privilegedColorForTeachers = "40f793";
 
 /**
  * Creates report of orders for ONE class in WORD, divided into two tables to display the data conveniently
@@ -60,7 +62,11 @@ function renderRows(data){
     rows[1].push(headerRow[1])
     
     for(let i in data.pupils){
-        let color = findPrivilegeById(data.privilegedInfo,data.pupils[i].info.privileged).color.replace("#","")
+        let color = privilegedColorForTeachers;
+        if(data.managerExport){
+            color = findPrivilegeById(data.privilegedInfo,data.pupils[i].info.privileged).color.replace("#","") 
+        }
+
 
         let row = createRow([i,...data.pupils[i].orders],color);
         rows[0].push(row[0])
@@ -72,11 +78,22 @@ function renderRows(data){
 function createRow(data,color){
     let cells = renderCells(data,color);
     let row1 = new TableRow({
-        children: [...(cells.slice(0,16))]
-    })
+        children:[...cells]
+    }) 
+
     let row2 = new TableRow({
-        children: [...([cells[0],...cells.slice(16,cells.length)])]
+        children:[]
     })
+    if(cells.length>=16){
+        row1 = new TableRow({
+            children: [...(cells.slice(0,16))]
+        })
+
+        row2 = new TableRow({
+            children: [...([cells[0],...cells.slice(16,cells.length)])]
+        })
+    } 
+
     return [row1,row2];
 }
 
@@ -223,9 +240,15 @@ async function request(data,type,url){
  * Structures everything to make export in format that user has chosen
  */
 
-async function handleMonthExport(){
+async function handleMonthExport(event,managerExport){
     event.preventDefault()
     let data = await request({date:monthInput.value},"POST","export/month")
+
+    let selectedDate = new Date(monthInput.value);
+    data.date = {
+        month: selectedDate.getMonth(),
+        year: selectedDate.getFullYear()
+    }
 
     let radios =  document.getElementsByName("fileType");
     let fileType;
@@ -251,8 +274,30 @@ async function handleMonthExport(){
 
 
 
-monthExportButton.addEventListener("click",handleMonthExport)
 
+/**
+ * Week export
+ */
+const weekSelect = document.querySelector("#week__select");
+const week__export = document.querySelector("#week__export");
+
+
+
+
+async function handleWeekExport(event){
+    event.preventDefault()
+    let selectedElem = weekSelect.value.split("__");
+    let data = {
+        start:selectedElem[0],
+        end:selectedElem[1]
+    }
+
+    let response = await request(data,"POST","/export/week")
+    console.log(response)
+}
+
+
+monthExportButton.addEventListener("click",handleMonthExport)
+week__export.addEventListener("click",handleWeekExport)
 
 setUpErrorHandling(window)
-

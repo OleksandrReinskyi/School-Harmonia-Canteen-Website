@@ -1,4 +1,4 @@
-import { handleErrors } from "../../../helpers/ErrorMessages.js";
+import { handleErrors, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import {formatData} from "../../../helpers/Helpers.js"
 
 let data = window.serverData;
@@ -136,12 +136,12 @@ function renderRects(data){
         svg.append("g")
         .attr("transform",`translate(${xOffset},${svgHeight-yOffset})`).call(xAxis);
 
-        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на паралелі: ${extractDetailedInfo(itemSum)} <br>  </p>`) // Adds  the number of orders for these classes after a diagram 
+        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на зміні: ${extractDetailedInfo(itemSum)} <br>  </p>`) // Adds  the number of orders for these classes after a diagram 
 
         allSum.normal+=itemSum.normal
         allSum.privileged += itemSum.privileged
 
-        data[i]["Всього на паралелі"] = itemSum; // modifies passed object for further export
+        data[i]["Всього на зміні"] = itemSum; // modifies passed object for further export
     }
     return allSum; 
 }
@@ -153,7 +153,7 @@ function extractDetailedInfo(cls){
 
 function renderSVG(){
     let allSum = renderRects(data);
-    document.querySelector("#info__allsum").innerHTML = `Всього замовень на день: ${extractDetailedInfo(allSum)}`;
+    document.querySelector("#info__allsum").innerHTML = `Всього замовлень на день: ${extractDetailedInfo(allSum)}`;
     data.allSum = allSum;
 
 }
@@ -167,14 +167,14 @@ function getDate(){
 
 function extractText(data){
     let string = "";
-    for(let par in data){
-        if(par == "allSum"){
-            string+= `Всього замовень на день: ${extractDetailedInfo(data[par])}\n`
+    for(let shift in data){
+        if(shift == "allSum"){
+            string+= `Всього замовень на день: ${extractDetailedInfo(data[shift])}\n`
             continue;
         }
-        string+= `---------- ${par} паралель ----------\n`
-        for(let cls in data[par]){
-            string += `${cls}: ${extractDetailedInfo(data[par][cls])}\n`
+        string+= `---------- ${shift} ----------\n`
+        for(let cls in data[shift]){
+            string += `${cls}: ${extractDetailedInfo(data[shift][cls])}\n`
         }
         string+="\n"
     }
@@ -195,12 +195,7 @@ function exportData(data){
 }
 
 
-window.addEventListener("error",function(e){
-    handleErrors(e.error,document)
-})
-window.addEventListener("unhandledrejection",function(e){
-    handleErrors(e.reason,document)
-})
+setUpErrorHandling(window)
 
 document.addEventListener("DOMContentLoaded",(event)=>{
     document.querySelector("#info__export").addEventListener("click",(event)=>{exportData(data)})

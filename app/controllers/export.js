@@ -15,26 +15,45 @@ export function getView(req,res){
 
 
 export async function exportMonth(req,res,next){
-    let date = new Date(req.body.date);
-    let year = date.getFullYear();
-    let month = date.getMonth()-1;
+    let startMonth = new Date(req.body.date);
 
-    let maxDate = new Date(year,month+1)
-    maxDate.setDate(maxDate.getDate()-1)
-    let maxDay = maxDate.getDate();
+    let nextMonth = new Date(startMonth.getFullYear(),startMonth.getMonth()+ 1)
+
 
     let privilegedInfo = (await pool.query(getPrivilegedInfo))[0];
 
     if(res.locals.access["canExportForAll"]){
-        
+        //manager Export
     }
     else if(res.locals.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
-        let classObj = await exportForSingleClass(month,year,maxDay,classTutor);
+        let classObj = await exportForSingleClass(startMonth,nextMonth,classTutor,false);
         res.status(200).send(JSON.stringify({
             privilegedInfo:privilegedInfo,
-            pupils:classObj,
-            date: {month:month,year:year}
+            pupils:classObj
         }))
+    }  
+}
+
+export async function exportWeek(req,res,next){
+    let dates = req.body;
+    let privilegedInfo = (await pool.query(getPrivilegedInfo))[0];
+    let startDate = new Date(Number(dates.start));
+    let endDate = new Date(Number(dates.end));
+
+    if(res.locals.access["canExportForAll"]){
+        //manager Export
     }
+    else if(res.locals.access["canExport"]){ 
+        let classTutor = res.locals.info.class_tutor;
+
+        let classObj = await exportForSingleClass(startDate,endDate,classTutor,true);
+        res.status(200).send(JSON.stringify({
+            privilegedInfo:privilegedInfo,
+            pupils:classObj
+        }))
+    }  
+
+
+
 }

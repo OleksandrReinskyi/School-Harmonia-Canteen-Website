@@ -1,13 +1,13 @@
-export function dataSort(data){
+export function dataSort(data,shifts){
     let sortedObj = {}
     for(let i of data){
-        let name = i.class.replace(/-.*/g,"");
-        if(!sortedObj[name]){
-            sortedObj[name] = {}
+        let shift = (shifts.find((shift) => shift.id == i.shift))._name;
+        if(!sortedObj[shift]){
+            sortedObj[shift] = {}
         }
-        sortedObj[name][i.class] = {
+        sortedObj[shift][i.class] = {
             privileged: Number(i.privilegedOrders),
-            normal: Number(i.allOrders - i.privilegedOrders)
+            normal: Number(i.allOrders - i.privilegedOrders),
         };
     }
     return sortedObj;

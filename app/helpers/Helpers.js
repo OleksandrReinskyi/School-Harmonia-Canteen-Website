@@ -2,10 +2,9 @@ import { hourOrderLimit, minuteOrderLimit } from "./data.js";
 
 /**
  * Adds zeros to the date for it to be shown in this format: xx.xx.xxxx
+ * **The name must be "formatDate", but at the time of noticing it, this function is being used in various different places, so renaming it there would be a pain in the ass
  * @returns {String}
  */
-
-
 
 export function formatData(day,month,year){
     let formattedMoth = Number(month) + 1;
@@ -84,5 +83,11 @@ export function weekEndCheck(day,month,year){
     return false;
 }
 
+/**
+ * Formats day of the week got by using date.getDay() into ukrainian format (sunday is the last day of the week and = 6; monday = 0);
+ */
 
-
+export function formaDayOfTheWeek(day){
+    let formatted = (day == 0 ? 7: day );
+    return (formatted-1);
+}

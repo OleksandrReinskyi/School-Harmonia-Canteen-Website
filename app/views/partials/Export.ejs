@@ -9,21 +9,14 @@
     </div>
     <form action="" id="month-form">
 
-        <select name="" id="month-select"></select>
+        <select name="" id="month__select"></select>
         <button id="month__export">Експортувати на місяць</button>
         <p>*Експорт пільговиків</p>
     </form>
-    <form id="date-form">
+    <form id="week-form">
+        <select name="" id="week__select"></select>
 
-        <label for="">
-            З дати:
-            <input type="date" name="dateStart" id="date__start-input">
-        </label>
-        <label for="">
-            По дату:
-            <input type="date" name="dateEnd" id="date__end-input">
-        </label>
-        <button id="month__export">Експортувати проміжок</button>
+        <button id="week__export">Експортувати проміжок</button>
         <p>*Експорт усіх учнів</p>
     </form>
 <script defer src="../../utils/xlsx.bundle.js"></script>
