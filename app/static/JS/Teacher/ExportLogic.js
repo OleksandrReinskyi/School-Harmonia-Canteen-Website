@@ -1,6 +1,12 @@
 import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData } from "../../../helpers/Helpers.js";
 
+
+/**
+ * Abandon hope, all ye who enter here
+ */
+
+
 /**
  * Month export
  */
@@ -10,16 +16,36 @@ const monthInput = document.querySelector("#month__select");
 const monthExportButton = document.querySelector("#month__export");
 
 const XLSX = window.xlsx;
-let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType} = window.docx;
+let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType, PageBreak} = window.docx;
 
 
 let privilegedColorForTeachers = "40f793";
 
 /**
- * Creates report of orders for ONE class in WORD, divided into two tables to display the data conveniently
+ * Creates report of orders for ONE class in WORD, divided into two tables, if there are more than 17 cells, to display the data conveniently
+ * ExportType - month or week.
  */
-function createReportInWord(data){
-    let rows = renderRows(data);
+
+function createReportInWord(classes, documentName){
+    let sections = [
+        {children:[]}
+    ]
+
+    for(let cls in classes){
+        sections[0].children.push(...createDocumentInWord(classes[cls],cls))
+    }
+    const doc = new Document({
+        sections:sections
+    });
+
+    downloadDocument(doc,documentName);
+}
+
+
+function  createDocumentInWord(pupilRows,clsName){
+
+
+    let rows = renderRows(pupilRows);
     const tableFirst = new Table({
         rows:[...rows[0]],
         width:{
@@ -27,81 +53,104 @@ function createReportInWord(data){
             type:WidthType.PERCENTAGE
         }
     })
+    let tableSecond;
 
-    const tableSecond = new Table({
-        rows:[...rows[1]],
-        width:{
-            size:100,
-            type:WidthType.PERCENTAGE
-        }
+    if(rows[1][0]){ // if the rows are not null
+        tableSecond = new Table({
+            rows:[...rows[1]],
+            width:{
+                size:100,
+                type:WidthType.PERCENTAGE
+            }
+        })
+    }
+
+    let title = new Paragraph({
+        children:[
+            new TextRun({
+                text:clsName.trim(),
+                bold: true,
+                font: "Times New Roman", 
+                size: 48,
+            },
+        )
+        ],
+        alignment:AlignmentType.CENTER
     })
-    
-    const doc = new Document({
-        sections:[
-            {children:[
-                tableFirst,
-                new Paragraph({children:[]}),
-                tableSecond
-            ]} // new section is a new group that can be placed on new page (properties:{type:SectionType.CONTINUOUS})
-        ]
-    });
 
-    downloadDocument(doc,data);
-
+    let children = [  
+        title,
+        new Paragraph({children:[]}),        
+        tableFirst,
+        new Paragraph({children:[]}),
+        tableSecond ? tableSecond : new Paragraph({children:[]}),
+        new Paragraph({
+            children:[
+                new PageBreak()
+            ]
+        })
+    ]
+    return children;
 
 }
 
-function renderRows(data){
+
+/**
+ * Renders rows and always divides them into two arrays, no matter the length 
+ */
+function renderRows(pupilRows){
 
     let rows = [[],[]]
 
-    let header = createHeader(data.pupils);
-    
-    let headerRow = createRow(header);
-    rows[0].push(headerRow[0])
-    rows[1].push(headerRow[1])
-    
-    for(let i in data.pupils){
-        let color = privilegedColorForTeachers;
-        if(data.managerExport){
-            color = findPrivilegeById(data.privilegedInfo,data.pupils[i].info.privileged).color.replace("#","") 
-        }
-
-
-        let row = createRow([i,...data.pupils[i].orders],color);
+        
+    for(let pupilRow of pupilRows){
+        let row = createRow(pupilRow);
         rows[0].push(row[0])
         rows[1].push(row[1])
     }
     return rows;
 }
 
-function createRow(data,color){
-    let cells = renderCells(data,color);
+/**
+ * Creates one row, divided into 2 if the length of the cells is more than 17.
+ */
+
+function createRow(row){
+
+    let cells = renderCells(row);
     let row1 = new TableRow({
         children:[...cells]
     }) 
 
-    let row2 = new TableRow({
-        children:[]
-    })
-    if(cells.length>=16){
+    let row2 = null;
+    if(cells.length>=17){
         row1 = new TableRow({
-            children: [...(cells.slice(0,16))]
+            children: [...(cells.slice(0,17))]
         })
 
         row2 = new TableRow({
-            children: [...([cells[0],...cells.slice(16,cells.length)])]
+            children: [...([cells[0],...cells.slice(17,cells.length)])]
         })
     } 
 
     return [row1,row2];
 }
 
-function renderCells(data,color){
+/**
+ * Renders cells based on the orders arr [pupilName,...orders]
+ * @param {Array} data 
+ * @param {Object} privilege - type of pupil's privilege
+ * @param {*} color 
+ * @param {*} exportType 
+ * @returns 
+ */
+
+function renderCells(row){
     let cells = [];
-    for(let i in data){
-        cells.push(createCell(data[i],color,i==0))
+    for(let i in row[0]){
+        cells.push(createCell(String(row[0][i]),row[1].color,i==0))
     }
+    
 
     return cells;
 }
@@ -141,10 +190,8 @@ function createCell(text,color,isFirstCell){
     return cell;
 }
 
-function downloadDocument(doc,data){
+function downloadDocument(doc,documentName){
     Packer.toBlob(doc).then((buffer)=>{
-        let documentName = `Звіт за ${formatData(null,data.date.month,data.date.year)}`
-
         let file = new File([buffer],documentName,{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})
         const link = document.createElement("a");
 
@@ -158,61 +205,141 @@ function downloadDocument(doc,data){
 //---------------------------------------------------------------------
 
 
+
+function createReportInExcel(classes,documentName){
+    const wb = XLSX.utils.book_new();
+    for(let cls in classes){
+        createSheetInExcel(wb,classes[cls],cls)
+    }
+
+    XLSX.writeFile(wb,`${documentName}.xlsx`);
+}
+
 /**
  * Create ONE sheet from ONE class in EXCEL
  */
-function createReportInExcel(data){
-    let pupils = data.pupils;
-    let date = data.date; 
 
-    const wb = XLSX.utils.book_new();
+function createSheetInExcel(wb,rows,cls){
 
     const ws = XLSX.utils.aoa_to_sheet([[]]);
-
-    let header = createHeader(data.pupils);
-
-    XLSX.utils.sheet_add_aoa(ws,[
-        [...header]
-    ],{origin:-1}) // insert header (pupils, ...days)
     
     let number = 3;
 
-    for(let pupil in pupils){
+    for(let row of rows){
         XLSX.utils.sheet_add_aoa(ws,[
-            [pupil,...pupils[pupil].orders]
+            row[0]
         ],{origin:-1}) // insert row of orders
-
-        let color = findPrivilegeById(data.privilegedInfo,data.pupils[pupil].info.privileged).color.replace("#","");
-
-        ws[`A${number}`].s = {
-            fill : {fgColor:{rgb:color}},
-
-        } // color appropriately
         
         number++
     }
-    XLSX.utils.book_append_sheet(wb,ws);
-    
+    XLSX.utils.book_append_sheet(wb,ws,cls);
 
-    XLSX.writeFile(wb,`Звіт ${formatData(null,date.month,date.year)}.xlsx`);
 }
 
 
 //--------------------------------------------------------------
 
+/**
+ * Creates header for the table this way [Students, ...dates, infoSum]
+ */
 
-function createHeader(daysArr){
-    let header = ["Учні"]; // Create days arr for columns in excel sheet
-    for(let i of (((Object.values(daysArr)[0])["orders"]).keys())){
-        let index = i+1;
-        header.push(formatData(index,null,null).replace(".",""))
-        
+function createHeader(date,length,exportType){
+    let header = ["Учні"];
+    let count = 0;
+    let tempDate = new Date(date.getTime())
+
+    while(count<length){
+        if(exportType=="month"){
+            header.push(formatData(tempDate.getUTCDate(),null,null))
+        }else{
+            header.push(formatData(tempDate.getUTCDate(),tempDate.getUTCMonth(),null))
+        }
+
+        tempDate.setUTCDate(tempDate.getUTCDate()+1);
+        count++;
+    }
+    if(exportType=="month"){
+        header.push("Пільговик не їв: ")
+    }else if (exportType=="week"){
+        header.push("Сума: ")
     }
     return header;
 }
 
 function findPrivilegeById(privilegedArr,id){
     return (privilegedArr.find((elem)=>elem.id == id))
+}
+function sortData(data){
+    let sorted = Object.values(data).sort((a,b) =>{
+        return a.info.name.localeCompare(b.info.name,"uk"); 
+    })
+    return sorted;
+}
+
+
+function createRows(privilegedInfo,pupils,date,type,isManager){
+    let rows = [];
+
+    rows.push([createHeader(date,pupils[0]["orders"].length,type),{color:"ffffff"}])
+
+    for(let pupil of pupils){
+
+        let row = [[],{}]
+        row[0].push(pupil.info.name)
+
+        let privilege = findPrivilegeById(privilegedInfo,pupil.info.privileged)
+
+        let sum = 0;
+        for(let order of pupil.orders){
+
+            if(order != "" && type == "week"){
+                sum+= privilege.price
+            }else if(order == "Н" && type == "month"){
+                sum++;
+            }
+        }
+        let privilegeColor = privilege.color.replace("#","");
+        row[1].color = isManager ? privilegeColor: (privilegeColor=="ffffff" ? "ffffff" : privilegedColorForTeachers) ;
+        row[0].push(...pupil.orders,sum)
+
+
+        rows.push(row);
+    }
+    return rows;
+} 
+/**
+ * Checks the chosen file type
+ */
+
+function checkFiletype(){
+    let radios =  document.getElementsByName("fileType");
+    let fileType;
+
+    for(let item of radios){
+        if(item.checked){
+            fileType = item.value;
+            break;
+        }
+    }
+    return fileType;
+}
+
+function formDocument(data, date,documentName,type){
+    let classes = {}
+    for(let cls in data.pupils){
+        let sortedPupils = sortData(data.pupils[cls]);
+        let rows = createRows(data.privilegedInfo,sortedPupils,date,type)
+        classes[cls] = rows;
+    }
+
+    switch(checkFiletype()){
+        case "Word":
+            createReportInWord(classes,documentName) 
+            break;
+        case "Excel":
+            createReportInExcel(classes,documentName)
+            break;
+    }
 }
 
 
@@ -236,40 +363,17 @@ async function request(data,type,url){
     }
 }
 
-/**
- * Structures everything to make export in format that user has chosen
- */
 
-async function handleMonthExport(event,managerExport){
+async function handleMonthExport(event){
     event.preventDefault()
     let data = await request({date:monthInput.value},"POST","export/month")
 
     let selectedDate = new Date(monthInput.value);
-    data.date = {
-        month: selectedDate.getMonth(),
-        year: selectedDate.getFullYear()
-    }
 
-    let radios =  document.getElementsByName("fileType");
-    let fileType;
+    let documentName = `Звіт за ${formatData(null,selectedDate.getMonth(),selectedDate.getFullYear())}`
 
-    for(let item of radios){
-        if(item.checked){
-            fileType = item.value;
-            break;
-        }
-    }
-    
-    switch(fileType){
-        case "Word":
-            createReportInWord(data) 
-            break;
-        case "Excel":
-            createReportInExcel(data)
-            break;
-    }
+    formDocument(data,selectedDate,documentName,"month")
 }
-
 
 
 
@@ -287,15 +391,22 @@ const week__export = document.querySelector("#week__export");
 async function handleWeekExport(event){
     event.preventDefault()
     let selectedElem = weekSelect.value.split("__");
-    let data = {
-        start:selectedElem[0],
-        end:selectedElem[1]
+
+    let endDate = new Date(Number(selectedElem[1]))
+
+    let startDate = new Date(Number(selectedElem[0]));
+
+
+    let dates = {
+        start:startDate.getTime(),
+        end:endDate.getTime()
     }
 
-    let response = await request(data,"POST","/export/week")
-    console.log(response)
-}
+    let data = await request(dates,"POST","/export/week");
+    let documentName = `Звіт від ${formatData(startDate.getDate(),startDate.getMonth(),null)}-${formatData(endDate.getDate(),endDate.getMonth(),null)}`
 
+    formDocument(data, new Date(dates.start),documentName,"week")
+}
 
 monthExportButton.addEventListener("click",handleMonthExport)
 week__export.addEventListener("click",handleWeekExport)

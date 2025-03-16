@@ -20,7 +20,9 @@ const months = [
 ];
 
 
-
+/**
+ * Renders months in range [curren-4,current+1] as options in select menu.
+ */
 function renderMonths(){
     MonthSelect.innerHTML = "";
 
@@ -43,27 +45,36 @@ function createMonth(text,value){
     return `<option value="${value}" class="">${text}</option>`
 }
 
+
+/**
+ * Renders weeks that belong to the selected month 
+ */
+
 function renderWeeks(event){
     WeekSelect.innerHTML = "";
     
     let date = new Date(event.target.value);
-    date.setDate(1);
-    let dayOfWeek = formaDayOfTheWeek(date.getDay()) 
+    date.setUTCDate(1);
+
+    let dayOfWeek = formaDayOfTheWeek(date.getUTCDay()) 
     
-    while(dayOfWeek!=0){
-        date.setDate(date.getDate()-1)
-        dayOfWeek = formaDayOfTheWeek(date.getDay());
+    while(dayOfWeek!=0){ // go back untill its monday according to ukrainian format
+        date.setUTCDate(date.getUTCDate()-1)
+        dayOfWeek = formaDayOfTheWeek(date.getUTCDay());
     }
 
-    for(let i = 0;i<5;i++){
+    for(let i = 0;i<5;i++){ // render data 5 for weeks that belong to the selected month 
+        date.setUTCHours(0,0,0)
         let temp = new Date(date);
+
         let start = temp;
-        date.setDate(date.getDate()+7);//narrow down to 5 days and solve problem of not knowing from which date to start
+        date.setUTCDate(date.getUTCDate()+4); // the friday is considered the end of the school week 
+
         let end = date;
         let text = `${start.toLocaleDateString("uk").replace(/\.\d+$/,"")} - ${end.toLocaleDateString("uk").replace(/\.\d+$/,"")}`
 
         WeekSelect.insertAdjacentHTML("afterbegin",createWeek(start,end,text)); 
-
+        date.setUTCDate(date.getUTCDate()+2) // add two more days to go to the next monday
     }   
 }
 

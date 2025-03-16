@@ -1,5 +1,5 @@
 import { getPrivilegedInfo } from "../models/sqlqueries.js";
-import { exportForSingleClass } from "../services/export.js";
+import { exportForMultipleCLasses, exportForSingleClass } from "../services/export.js";
 import pool from "../api/connectDB.js"
 
 export function getView(req,res){
@@ -27,7 +27,8 @@ export async function exportMonth(req,res,next){
     }
     else if(res.locals.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
-        let classObj = await exportForSingleClass(startMonth,nextMonth,classTutor,false);
+        
+        let classObj = await exportForMultipleCLasses(startMonth,nextMonth,[classTutor],false);
         res.status(200).send(JSON.stringify({
             privilegedInfo:privilegedInfo,
             pupils:classObj
@@ -47,7 +48,7 @@ export async function exportWeek(req,res,next){
     else if(res.locals.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
 
-        let classObj = await exportForSingleClass(startDate,endDate,classTutor,true);
+        let classObj = await exportForMultipleCLasses(startDate,endDate,[classTutor],true);
         res.status(200).send(JSON.stringify({
             privilegedInfo:privilegedInfo,
             pupils:classObj

@@ -1,7 +1,7 @@
 import { idOfNotPrivileged } from "../helpers/data.js";
 
 export let singleClassQuery = "SELECT id,_name,class,privileged FROM pupil WHERE class=?;"
-export let classOrdersForDay = `SELECT ppl._name,
+export let classOrdersForDayMonthExport = `SELECT ppl.id,
             CASE 
                 WHEN ord.user_id IS NOT NULL THEN ""
                 ELSE "Н"
@@ -15,6 +15,20 @@ export let classOrdersForDay = `SELECT ppl._name,
             WHERE ppl.class = ?
             `;
 
+export let classOrdersForDayWeekExport = `SELECT ppl.id,
+            CASE 
+                WHEN ord.user_id IS NOT NULL THEN "+"
+                ELSE ""
+            END AS ordered
+            FROM pupil AS ppl
+            Left JOIN \`order\` AS ord
+                ON ppl.id = ord.user_id
+                AND ord._day = ?
+                AND ord._month = ?
+                AND ord._year = ? 
+            WHERE ppl.class = ?
+            `;
+            
 export let pupilOrder = `SELECT * FROM \`order\` WHERE _day=? AND _month=? AND _year=? AND user_id = ?;
         `
 export let menuOrder = `SELECT id,_name,price FROM menu WHERE _day = ? AND _month = ? AND _year = ?;`; 
