@@ -1,5 +1,5 @@
-import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
-import { formatData } from "../../../helpers/Helpers.js";
+import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
+import { formatData } from "../../helpers/Helpers.js";
 
 
 /**
@@ -12,14 +12,15 @@ import { formatData } from "../../../helpers/Helpers.js";
  */
 
 
-const monthInput = document.querySelector("#month__select");
-const monthExportButton = document.querySelector("#month__export");
-
 const XLSX = window.xlsx;
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType, PageBreak} = window.docx;
 
 
 let privilegedColorForTeachers = "40f793";
+
+
+const weekSelect = document.querySelector("#week__select");
+const monthInput = document.querySelector("#month__select");
 
 /**
  * Creates report of orders for ONE class in WORD, divided into two tables, if there are more than 17 cells, to display the data conveniently
@@ -339,6 +340,9 @@ function formDocument(data, date,documentName,type){
         case "Excel":
             createReportInExcel(classes,documentName)
             break;
+        default:
+            throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
+            break;
     }
 }
 
@@ -364,9 +368,13 @@ async function request(data,type,url){
 }
 
 
-async function handleMonthExport(event){
+export async function handleMonthExport(event,classes){
     event.preventDefault()
-    let data = await request({date:monthInput.value},"POST","export/month")
+    let requestObj = {
+        date:monthInput.value,
+        classes: classes
+    }
+    let data = await request(requestObj,"POST","export/month")
 
     let selectedDate = new Date(monthInput.value);
 
@@ -376,19 +384,13 @@ async function handleMonthExport(event){
 }
 
 
-
-
-
 /**
  * Week export
  */
-const weekSelect = document.querySelector("#week__select");
-const week__export = document.querySelector("#week__export");
 
 
 
-
-async function handleWeekExport(event){
+export async function handleWeekExport(event,classes){
     event.preventDefault()
     let selectedElem = weekSelect.value.split("__");
 
@@ -397,18 +399,15 @@ async function handleWeekExport(event){
     let startDate = new Date(Number(selectedElem[0]));
 
 
-    let dates = {
+    let requestObj = {
         start:startDate.getTime(),
-        end:endDate.getTime()
+        end:endDate.getTime(),
+        classes:classes
     }
 
-    let data = await request(dates,"POST","/export/week");
-    let documentName = `Звіт від ${formatData(startDate.getDate(),startDate.getMonth(),null)}-${formatData(endDate.getDate(),endDate.getMonth(),null)}`
+    let data = await request(requestObj,"POST","/export/week");
+    let documentName = `Звіт від ${formatData(startDate.getUTCDate(),startDate.getUTCMonth(),null)}-${formatData(endDate.getUTCDate(),endDate.getUTCMonth(),null)}`
 
-    formDocument(data, new Date(dates.start),documentName,"week")
+    formDocument(data, new Date(requestObj.start),documentName,"week")
 }
 
-monthExportButton.addEventListener("click",handleMonthExport)
-week__export.addEventListener("click",handleWeekExport)
-
-setUpErrorHandling(window)

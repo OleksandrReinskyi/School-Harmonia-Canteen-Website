@@ -34,6 +34,7 @@ function renderMonths(){
             i = 11;
         }
         let currDate = new Date(j,i,2); // number 2 must be present, otherwise the factual month = month in text - 1
+        currDate.setUTCHours(0,0,0) 
         let text = `${months[i]} ${j}`
         let value = currDate.toISOString();
         MonthSelect.insertAdjacentHTML("afterbegin",createMonth(text,value))
@@ -54,7 +55,6 @@ function renderWeeks(event){
     WeekSelect.innerHTML = "";
     
     let date = new Date(event.target.value);
-    date.setUTCDate(1);
 
     let dayOfWeek = formaDayOfTheWeek(date.getUTCDay()) 
     
@@ -63,14 +63,16 @@ function renderWeeks(event){
         dayOfWeek = formaDayOfTheWeek(date.getUTCDay());
     }
 
-    for(let i = 0;i<5;i++){ // render data 5 for weeks that belong to the selected month 
+    for(let i = 0;i<5;i++){ // render data for 5 weeks that belong to the selected month 
         date.setUTCHours(0,0,0)
         let temp = new Date(date);
 
         let start = temp;
-        date.setUTCDate(date.getUTCDate()+4); // the friday is considered the end of the school week 
+        date.setUTCDate(date.getUTCDate()+5); // the friday is considered the end of the school week 
 
-        let end = date;
+        let end = new Date(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate());
+        end.setUTCHours(0,0,0) 
+
         let text = `${start.toLocaleDateString("uk").replace(/\.\d+$/,"")} - ${end.toLocaleDateString("uk").replace(/\.\d+$/,"")}`
 
         WeekSelect.insertAdjacentHTML("afterbegin",createWeek(start,end,text)); 
