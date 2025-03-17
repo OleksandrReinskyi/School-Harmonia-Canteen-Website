@@ -43,7 +43,7 @@ export async function checkTeacherByName(name) {
     let rows = await pool.query(`SELECT * FROM teacher WHERE _name=?;`,[name]);
 
     if(rows[0][0]){
-        return true;
+        return rows[0][0];
     }
     
     return false;
@@ -56,9 +56,10 @@ export async function checkTeacherByName(name) {
  */
 
 export async function checkPupilById(id){
-    let rows = await pool.query(`SELECT * FROM pupil WHERE id=?;`,[name]);
-    if(rows[0]){
-        return true;
+    let rows = await pool.query(`SELECT * FROM pupil WHERE id=?;`,[id]);
+
+    if(rows[0][0]){
+        return rows[0][0];
     }
     return false;
 }

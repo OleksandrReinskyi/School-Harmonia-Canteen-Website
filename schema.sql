@@ -84,7 +84,7 @@ CREATE TABLE `order`(
     user_id varchar(20) NOT NULL,
 
     UNIQUE (user_id, _day,_month,_year),
-    FOREIGN KEY (user_id) REFERENCES pupil(id)
+    FOREIGN KEY (user_id) REFERENCES pupil(id) ON DELETE CASCADE
 );
 
 

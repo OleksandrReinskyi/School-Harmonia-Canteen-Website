@@ -1,59 +1,167 @@
 import pool from "./../../api/connectDB.js"
-import { checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
-import { addTeachers, deleteTeachers, updateTeachers } from "../../models/sqlqueries.js"
-import { successMessage } from "../../helpers/ErrorMessages.js"
+import { checkPupilById, checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
+import { addStudents, addTeachers, deleteStudents, deleteTeachers, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
+import { successMessage, userNotFoundError } from "../../helpers/ErrorMessages.js"
 import { createLogin, createPassword } from "../../services/control/users.js"
 
 export function getView(req,res,next){
     res.render("Admin/usersControl.ejs")
 }
 
-export function studentsAdd(req,res,next){
-    console.log(req.body)
+
+/**
+ * Creates logins and passwords for every student, based on object from client [id,name,class] and inserts them into DB. Sends back the report containing created logins and passwords
+ */
+export async function pupilsAdd(req,res,next){
+    let data = req.body;
+    let report = {};
+
+    for await (let pupil of data) {
+        if(await checkPupilById(pupil.id)){
+            continue
+        }
+
+        let login = createLogin(pupil.name,pupil.id);
+        let notHashed = createPassword();
+        let password = await generateHashedPassword(notHashed);
+
+        let classId = (await pool.query("SELECT id FROM class WHERE _name=?",[pupil.class]))[0][0].id;
+
+        await pool.query(addStudents,[pupil.id,pupil.name,login,password,classId]);
+
+        let pupilData = {
+            "Логін":login,
+            "Пароль":notHashed
+        }
+        if(report[pupil.class]){
+            report[pupil.class][pupil.name] = pupilData
+        }else{
+            report[pupil.class] = {[pupil.name]:pupilData} 
+        }
+
+    }
+    res.status(successMessage.code).send(JSON.stringify(report));
 }
+
+/**
+ * Deletes students. Expects data in format [id]
+ */
+
+export async function pupilsDelete(req,res,next) {
+    let data = req.body;
+    let message = "Видалені наступні учні: "
+    for await(let pupil of data){
+        let pupilFromDB = await checkPupilById(pupil.id)
+        if(!pupilFromDB){
+            continue;
+        }
+        
+        await pool.query(deleteStudents,[pupil.id]);
+        message += `\n${pupilFromDB._name}`
+    }
+    res.status(successMessage.code).send(message)
+}
+
+/**
+ * Updates students. Expects data in format [id,className]
+ */
+
+export async function pupilsUpdate(req,res,next) {
+    let data = req.body;
+    let message = "Внесені наступні зміни: "
+    for await(let pupil of data){
+        if(!(await checkPupilById(pupil.id))){
+            continue;
+        }
+        let classId = (await pool.query("SELECT id FROM class WHERE _name=?",[pupil.class]))[0][0].id;
+        
+        await pool.query(updateStudents,[classId,pupil.id]);
+        message += `\n ${pupil.name}: ${pupil.class}`
+    }
+    res.status(successMessage.code).send(message)
+}
+
+export async function pupilChangePrivilege(req,res,next) {
+    let data = req.body;
+    let pupilFromDB = await checkPupilById(data.id);
+    if(!pupilFromDB){
+        res.status(userNotFoundError.code).send(userNotFoundError.message);
+        return;
+    }
+
+    await pool.query(updateStudentPrivilege,[data.privilege,data.id])
+    res.status(successMessage.code).send(successMessage.message);
+}
+
+/**
+ * Creates logins and passwords for every teacher, based on object from client [name,class] and inserts them into DB. Sends back the report containing created logins and passwords
+ */
 
 export async function teachersAdd(req,res,next){
     let data = req.body;
     let report = {};
-    for await(let i of data){
-        if(await checkTeacherByName(i.name)){
+    for await(let teacher of data){
+        if(await checkTeacherByName(teacher.name)){
             continue;
         }
 
-        let login = createLogin(i.name,null);
+        let login = createLogin(teacher.name,null);
         let notHashed = createPassword();
         let password = await generateHashedPassword(notHashed);
 
-        let classId = (await pool.query("SELECT id FROM class WHERE _name=?",[i.class]))[0][0].id;
+        let classId = (await pool.query("SELECT id FROM class WHERE _name=?",[teacher.class]))[0][0].id;
         
-        await pool.query(addTeachers,[i.name,login,password,classId]);
+        await pool.query(addTeachers,[teacher.name,login,password,classId]);
 
-        report[i.name] = {"пароль":notHashed, "логін":login};
+        let teacherData = {
+            "Логін":login,
+            "Пароль":notHashed
+        }
+        if(report[teacher.class]){
+            report[teacher.class][teacher.name] = teacherData
+        }else{
+            report[teacher.class] = {[teacher.name]:teacherData} 
+        }
     }
     res.status(successMessage.code).send(JSON.stringify(report));
     
 }
 
+
+/**
+ * Deletes teachers. Expects data in format [name]
+ */
+
 export async function teachersDelete(req,res,next) {
     let data = req.body;
+    let message = `Видалені наступні вчителі: `;
+
     for await(let i of data){
         if(!(await checkTeacherByName(i.name))){
             continue;
         }
-        pool.query(deleteTeachers,[i.name]);
+        await pool.query(deleteTeachers,[i.name]);
+        message += `\n${i.name}`
     }
-    res.status(successMessage.code).send(successMessage.message)
+    res.status(successMessage.code).send(message)
 }
+
+/**
+ * Updates teacher's class. Expects data in format [name,newClass]
+ */
 
 export async function teachersUpdate(req,res,next) {
     let data = req.body;
+    let message = "Внесені наступні зміни: "
     for await(let i of data){
-        if(!(await checkTeacherByName(i.name))){
+        let teacherFromDB = await checkTeacherByName(i.name);
+        if(!(teacherFromDB)){
             continue;
         }
         let classId = (await pool.query("SELECT id FROM class WHERE _name=?",[i.class]))[0][0].id;
         
         await pool.query(updateTeachers,[classId,i.name]);
+        message += `\n${i.name}: ${i.class}`
     }
     res.status(successMessage.code).send(successMessage.message)
 }

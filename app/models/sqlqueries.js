@@ -88,4 +88,12 @@ export let deleteTeachers = `DELETE FROM teacher WHERE _name=?;`
 
 export let updateTeachers = `UPDATE teacher SET class_tutor=? WHERE _name = ?;` 
 
+export let addStudents = `INSERT INTO pupil (id,_name,_login,_password,class,privileged) VALUES(?,?,?,?,?,${idOfNotPrivileged});`
+
+export let deleteStudents =  `DELETE FROM pupil WHERE id=?;`
+
+export let updateStudents = `UPDATE pupil SET class=? WHERE id = ?;` 
+
+export let updateStudentPrivilege = `UPDATE pupil SET privileged = ? WHERE id = ?;`
+
 export let getPrivilegedInfo = `SELECT * FROM privilege;` 

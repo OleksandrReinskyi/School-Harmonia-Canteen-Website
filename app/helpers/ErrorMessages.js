@@ -24,6 +24,7 @@ export let successMessage = new DetailedError("Ваш запит успішно 
 export let invalidPasswordError = new DetailedError("Неправильний пароль!",404)
 
 export let weekendForbiddenError = new DetailedError("Нажаль замовляти на вихідні не можна!", 409)
+export let userNotFoundError = new DetailedError("Такого користувача не знайдено!",404);
 
 class ServerError extends Error{
     constructor(message){

@@ -29,7 +29,40 @@
         <label for="">Видалити учня: <input required  type="file"></label>
         <button type="submit">Видалити</button>
     </form>
+    <form id="pupil__privilege">
+        <label for="">
+            Введіть номер особової справи учня:
+            <input type="text" required name="pupil_id" id="privilege__input">
+        </label>
+        <label for="">
+            Введіть ID виду пільговика:
+            <input type="number" required name="pupil_privilege" id="privilege__input">
+        </label>
+        <button type="submit">Змінити вид пільговика</button>
+    </form>
+</section>
+<section id="privilege__forms">
+    <h1>Керування пільгами</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва пільги</th>
+                <th>Колір пільги</th>
+                <th>Ціна замовлення за пільгою</th>
+            </tr>
+        </thead>
+        <tbody id="privilege__body">
+
+        </tbody>
+    </table>
+</section>
+<section id="classes__forms"></section>
+<section id="shifts__forms">
+
 </section>
 </main>
 <script src="../../utils/xlsx.bundle.js" defer></script>
-<script defer type="module" src="../JS/Admin/UsersControl.js"></script>  
+<script defer type="module" src="../JS/Admin/Control/UsersControl.js"></script>  
+
+<script defer type="module" src="../JS/Admin/Control/PrivilegeControl.js"></script>

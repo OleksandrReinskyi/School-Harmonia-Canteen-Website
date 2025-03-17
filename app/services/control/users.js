@@ -21,7 +21,7 @@ export function createPassword(){
  * @returns 
  */
 export function createLogin(name,id){
-    let nameStr = name.split(" ");
+    let nameStr = name.replace(/\s+/g," ").split(" ");
 
     let surname = nameStr[0];
     let firstName = nameStr[1]
@@ -30,7 +30,7 @@ export function createLogin(name,id){
     let login = transliterate(surname)+transliterate(firstName[0])+transliterate(fatherName[0]);
 
     if(id){
-        login += id;
+        login += id.replace(/^.?\#/g,"");
     }
     return login
     

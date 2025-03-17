@@ -1,4 +1,4 @@
-import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../../helpers/ErrorMessages.js";
 
 
 /**
@@ -27,19 +27,56 @@ function checkFile(file){
     return true;
 }
 
+
 /**
- * Extracts data from object into string
+ * Sorts classes firstly by their number, then by their letter and returns an array with only class names
+ */
+function sortClasses(data){
+    return Object.keys(data).sort((a,b)=>{
+        let numberDifference = Number(a.replace(/\-.+/,"")) - Number(b.replace(/\-.+/,""))
+        let classDifference = a.replace(/\d+\-/g,"").localeCompare(b.replace(/\d+\-/g,""))
+        
+        if(numberDifference){
+            return numberDifference;
+        }else{
+            return classDifference;
+        }
+    });
+}
+
+/**
+ * Sorts users by name and returns an array containing only names
+ */
+
+function sortUsers(data){
+    return Object.keys(data).sort((a,b)=>{
+        return a.localeCompare(b)
+    })
+}
+
+/**
+ * Extracts text from report of logins and passwords and sorts it appropriately
  * @param {Object} data 
  * @returns 
  */
 
 function extractText(data){
     let str = ""
-    for(let teacher in data){
-        str += `\n\n ${teacher}\n`;
-        for(let info in data[teacher]){
-            str+=`${info}: ${data[teacher][info]}\n`
+    let sortedClasses = sortClasses(data);
+
+    for(let clsName of sortedClasses){ 
+        str +=`\n\n\n=============${clsName}=============`
+
+        let clsObj = data[clsName]
+        let sortedUsers = sortUsers(clsObj)
+
+        for(let userName of sortedUsers){
+            str += `\n\n ${userName}\n`;
+            for(let info in clsObj[userName]){
+                str+=`${info}: ${clsObj[userName][info]}\n`
+            }
         }
+
     }
     return str
 }
@@ -49,9 +86,8 @@ function extractText(data){
  * @param {Object} report 
  */
 
-async function downloadReport(report) {
-    let fileName = `Логіни та паролі користувачів`;
-    const file = new File([extractText(report)], { type: 'text/plain' });
+async function downloadFile(text,fileName) {
+    const file = new File([text], { type: 'text/plain' });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);
     link.download = `${fileName}.txt`;
@@ -78,12 +114,12 @@ function readAndRequest(file,formatFunc,requestType,requestURL){
         let rows = XLSX.utils.sheet_to_json(sheet,{header:1});
 
         let data = formatFunc(rows)
-        console.log(data)
+
         let response = await sendRequest(data,requestType,requestURL)
         if(requestType == "PUT"){
-            downloadReport(await response.json())
+            downloadFile(extractText(await response.json()), "Логіни та паролі")
         }else{
-            alert(await response.text());
+            downloadFile(await response.text(), "Зміни");
         }
     }
 
@@ -186,6 +222,7 @@ teacherUpdate.addEventListener("submit",(event)=>{
 const pupilUpdate = document.querySelector("#pupil__change");
 const pupilAdd = document.querySelector("#pupil__add");
 const pupilDelete = document.querySelector("#pupil__delete");
+const pupilPrivilege = document.querySelector("#pupil__privilege");
 
 let pupilColumns = {
     id:0,
@@ -222,14 +259,27 @@ async function executePupilActions(event,requestType,requestURL){
     readAndRequest(file,formatStudents,requestType,requestURL);
 }
 
+async function changePupilPrivilege(){
+    let data = new FormData(pupilPrivilege);
+    let formattedData = {id:data.get("pupil_id"),privilege:data.get("pupil_privilege")}
+
+    let response = await sendRequest(formattedData,"POST","/studentsPrivilege")
+    alert( await response.text())
+}
+
 pupilAdd.addEventListener("submit",(event)=>{
-    executePupilActions(event,"PUT","/teachers")
+    executePupilActions(event,"PUT","/students")
 })
 pupilDelete.addEventListener("submit",(event)=>{
-    executePupilActions(event,"DELETE","/teachers")
+    executePupilActions(event,"DELETE","/students")
 })
 pupilUpdate.addEventListener("submit",(event)=>{
-    executePupilActions(event,"POST","/teachers")
+    executePupilActions(event,"POST","/students")
+})
+
+pupilPrivilege.addEventListener("submit",(event)=>{
+    event.preventDefault()
+    changePupilPrivilege()
 })
 
 setUpErrorHandling(window)

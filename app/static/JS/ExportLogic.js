@@ -333,6 +333,7 @@ function checkFiletype(){
 function formDocument(data, date,documentName,type){
     let classes = {}
     for(let cls in data.pupils){
+
         if(Object.keys(data.pupils[cls]).length==0){ // if , for some reason the class is empty
             alert(`У класі ${cls} учні відсутні`)
             continue;

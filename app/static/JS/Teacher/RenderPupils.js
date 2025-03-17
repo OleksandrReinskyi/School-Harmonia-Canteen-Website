@@ -5,6 +5,10 @@ const {pupils} = window.serverData;
 const table = document.querySelector("#orders_table");
 
 function renderTable(pupils){
+    pupils.sort((a,b)=>{
+        return a._name.localeCompare(b._name);
+    })
+    
     let tbody = document.createElement("tbody");
 
     for(let i of pupils){

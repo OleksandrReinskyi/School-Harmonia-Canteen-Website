@@ -23,6 +23,7 @@ export async function exportForSingleClass(dateStart,dateEnd,classId,includeNorm
             }
         }
     }
+
     let tempDateStart = new Date(dateStart.getTime())
     let tempDateEnd = new Date(dateEnd.getTime())
 
