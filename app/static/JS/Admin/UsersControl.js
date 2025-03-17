@@ -188,13 +188,49 @@ const pupilAdd = document.querySelector("#pupil__add");
 const pupilDelete = document.querySelector("#pupil__delete");
 
 let pupilColumns = {
-    name:0,
-    class:1,
+    id:0,
+    name:0, // 1
+    class:1, //2
 }
 
+function formatStudents(rows){
+    let data = [];
+    for(let i = 2; i<rows.length; i++){
+        let item = rows[i];
+        if(item.length == 0) continue
 
 
+        let pupilClass = Number((item[pupilColumns.class].trim()).replace(/\-.+$/,""));
+        
+        if(pupilClass<5){ // skip if pupil belongs to primary school
+            continue;
+        }
+        let pupil  = {
+            id: `#${i}` , //item[pupilColumns.id]
+            name: item[teacherColumns.name],
+            class: item[teacherColumns.class].trim()
+        }
+        data.push(pupil)
+    }
+    return data;
+}
 
+async function executePupilActions(event,requestType,requestURL){
+    event.preventDefault()
+    let file = getFile(event.target);
+    checkFile(file)
+    readAndRequest(file,formatStudents,requestType,requestURL);
+}
+
+pupilAdd.addEventListener("submit",(event)=>{
+    executePupilActions(event,"PUT","/teachers")
+})
+pupilDelete.addEventListener("submit",(event)=>{
+    executePupilActions(event,"DELETE","/teachers")
+})
+pupilUpdate.addEventListener("submit",(event)=>{
+    executePupilActions(event,"POST","/teachers")
+})
 
 setUpErrorHandling(window)
 

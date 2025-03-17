@@ -1,3 +1,7 @@
+/**
+ * Abandon hope, all ye who enter here
+ */
+
 import express from "express";
 import dotenv from "dotenv"
 

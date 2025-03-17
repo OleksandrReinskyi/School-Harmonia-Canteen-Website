@@ -2,6 +2,10 @@ import pool from "../api/connectDB.js"
 import { idOfNotPrivileged } from "../helpers/data.js";
 import { classOrdersForDayMonthExport, classOrdersForDayWeekExport, getPrivilegedInfo, singleClassQuery } from "../models/sqlqueries.js";
 
+/**
+ * Makes a request to the database and creates an object with this structure {"pupil":{orders:[],info:[]}}
+ */
+
 export async function exportForSingleClass(dateStart,dateEnd,classId,includeNormal){
     let classObj={};
 
@@ -19,14 +23,16 @@ export async function exportForSingleClass(dateStart,dateEnd,classId,includeNorm
             }
         }
     }
+    let tempDateStart = new Date(dateStart.getTime())
+    let tempDateEnd = new Date(dateEnd.getTime())
 
-    dateStart.setUTCHours(0,0,0)
-    dateEnd.setUTCHours(0,0,0)
+    tempDateStart.setUTCHours(0,0,0)
+    tempDateEnd.setUTCHours(0,0,0)
 
-    while(dateStart.getTime() <= dateEnd.getTime()){ // make order requests
-        let day = dateStart.getUTCDate();
-        let month = dateStart.getUTCMonth(); // UTC, because otherwise the date is innapropriate
-        let year = dateStart.getFullYear();
+    while(tempDateStart.getTime() <= tempDateEnd.getTime()){ // make order requests
+        let day = tempDateStart.getUTCDate();
+        let month = tempDateStart.getUTCMonth(); // UTC, because otherwise the date changes because of a time zone
+        let year = tempDateStart.getFullYear();
         let orders;
 
         if(!includeNormal){
@@ -43,13 +49,21 @@ export async function exportForSingleClass(dateStart,dateEnd,classId,includeNorm
             classObj[order.id].orders.push(order.ordered)
         }
 
-        dateStart.setUTCDate(day+1); //using data autocorrection to loop beetween chosen dates (months and years are changed automatically) 
+        tempDateStart.setUTCDate(day+1); //using data autocorrection to loop beetween chosen dates (months and years are changed automatically) 
 
         
     }
     return classObj;
 }
 
+
+/**
+ * Creates an object with this structure {"className":objectFromSingleClassFunc}
+ * @param {Date} dateStart 
+ * @param {Date} dateEnd 
+ * @param {Array} classesId - an array with chosen classes ids
+ * @param {Boolean} includeNormal - whether to include not privileged pupils
+ */
 
 export async function exportForMultipleCLasses(dateStart,dateEnd,classesId,includeNormal){
     let classes = {};

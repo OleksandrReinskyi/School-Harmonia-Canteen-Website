@@ -1,20 +1,28 @@
 <%- include("../partials/Header.ejs")%>
+<link rel="stylesheet" href="../CSS/export.css">
 <main>
-    <form id="form__classes">
+    <section id="form__classes">
+        <p id="classes__title">
+            Оберіть класи, для яких хочете експортувати дані
+        </p>
+        <div id="classes__all">
+            Вибрати всі класи
+        </div>
         <div id="classes__body">
-            <div class="classes__par">
-                <p class="par__header">
-                    
-                </p>
-                <div class="par__body">
-                    <div class="classes__item" data-classId="">
-                        <p class="item__name"></p>
+            <% for(let par in data){ %>
+                <div class="classes__par">
+                    <p class="par__header">
+                        <%=par%> паралель
+                    </p>
+                    <div class="par__body">
+                        <% for(let cls of data[par]){%>
+                            <div class="classes__item" data-classId="<%=cls.id%>"><%=cls._name%></div>
+                        <%}%>
                     </div>
                 </div>
-            </div>
-
+            <%}%>
         </div>
-    </form>
+    </section>
     <%- include("../partials/Export.ejs")%>
 </main>
 

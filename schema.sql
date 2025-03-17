@@ -118,6 +118,7 @@ INSERT INTO class VALUES(3,"5-В",3);
 INSERT INTO class VALUES(5,"6-А",2);
 INSERT INTO class VALUES(6,"6-Б",1);
 INSERT INTO class VALUES(7,"6-В",3);
+INSERT INTO class VALUES(8,"6-Г",3);
 
 INSERT INTO class VALUES(9,"7-А",3);
 INSERT INTO class VALUES(10,"7-Б",2);

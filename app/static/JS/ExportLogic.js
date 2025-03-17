@@ -3,11 +3,6 @@ import { formatData } from "../../helpers/Helpers.js";
 
 
 /**
- * Abandon hope, all ye who enter here
- */
-
-
-/**
  * Month export
  */
 
@@ -23,8 +18,7 @@ const weekSelect = document.querySelector("#week__select");
 const monthInput = document.querySelector("#month__select");
 
 /**
- * Creates report of orders for ONE class in WORD, divided into two tables, if there are more than 17 cells, to display the data conveniently
- * ExportType - month or week.
+ * Creates document containing orders for all of the classes requested 
  */
 
 function createReportInWord(classes, documentName){
@@ -42,6 +36,10 @@ function createReportInWord(classes, documentName){
     downloadDocument(doc,documentName);
 }
 
+
+/**
+ * Creates a table of orders for ONE class in WORD, divided into two tables, if there are more than 17 cells, to display the data conveniently
+ */
 
 function  createDocumentInWord(pupilRows,clsName){
 
@@ -138,12 +136,7 @@ function createRow(row){
 }
 
 /**
- * Renders cells based on the orders arr [pupilName,...orders]
- * @param {Array} data 
- * @param {Object} privilege - type of pupil's privilege
- * @param {*} color 
- * @param {*} exportType 
- * @returns 
+ * Renders cells based on the row
  */
 
 function renderCells(row){
@@ -172,7 +165,7 @@ function createCell(text,color,isFirstCell){
                 children:[
                     new TextRun({
                         text:text.trim(),
-                        bold: text == "+" ? true : false,
+                        bold: text.trim() == "+" ? true : false,
                         font: "Times New Roman", 
                         size: 22,
                         break:1
@@ -191,6 +184,11 @@ function createCell(text,color,isFirstCell){
     return cell;
 }
 
+
+/**
+ * Downloads the document automatically using self-clicking link
+ */
+
 function downloadDocument(doc,documentName){
     Packer.toBlob(doc).then((buffer)=>{
         let file = new File([buffer],documentName,{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})
@@ -199,13 +197,17 @@ function downloadDocument(doc,documentName){
         link.href = URL.createObjectURL(file);
         link.download = `${documentName}.docx`;
         link.click();
+
+        URL.revokeObjectURL(link.href); // free memory from the blob
     });
 }
 
 
 //---------------------------------------------------------------------
 
-
+/**
+ * Creates an excel document for the classes selected
+ */
 
 function createReportInExcel(classes,documentName){
     const wb = XLSX.utils.book_new();
@@ -217,7 +219,7 @@ function createReportInExcel(classes,documentName){
 }
 
 /**
- * Create ONE sheet from ONE class in EXCEL
+ * Create ONE sheet for ONE class in EXCEL
  */
 
 function createSheetInExcel(wb,rows,cls){
@@ -241,7 +243,7 @@ function createSheetInExcel(wb,rows,cls){
 //--------------------------------------------------------------
 
 /**
- * Creates header for the table this way [Students, ...dates, infoSum]
+ * Creates header for the table this way [Students, ...dates, summary]
  */
 
 function createHeader(date,length,exportType){
@@ -270,6 +272,10 @@ function createHeader(date,length,exportType){
 function findPrivilegeById(privilegedArr,id){
     return (privilegedArr.find((elem)=>elem.id == id))
 }
+
+/**
+ * Makes a sorted array of pupils with their names out of object with their ids 
+ */
 function sortData(data){
     let sorted = Object.values(data).sort((a,b) =>{
         return a.info.name.localeCompare(b.info.name,"uk"); 
@@ -280,7 +286,6 @@ function sortData(data){
 
 function createRows(privilegedInfo,pupils,date,type,isManager){
     let rows = [];
-
     rows.push([createHeader(date,pupils[0]["orders"].length,type),{color:"ffffff"}])
 
     for(let pupil of pupils){
@@ -328,6 +333,10 @@ function checkFiletype(){
 function formDocument(data, date,documentName,type){
     let classes = {}
     for(let cls in data.pupils){
+        if(Object.keys(data.pupils[cls]).length==0){ // if , for some reason the class is empty
+            alert(`У класі ${cls} учні відсутні`)
+            continue;
+        }
         let sortedPupils = sortData(data.pupils[cls]);
         let rows = createRows(data.privilegedInfo,sortedPupils,date,type)
         classes[cls] = rows;
@@ -339,9 +348,6 @@ function formDocument(data, date,documentName,type){
             break;
         case "Excel":
             createReportInExcel(classes,documentName)
-            break;
-        default:
-            throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
             break;
     }
 }
@@ -368,8 +374,17 @@ async function request(data,type,url){
 }
 
 
+/**
+ * Month export
+ */
+
 export async function handleMonthExport(event,classes){
     event.preventDefault()
+
+    if(!checkFiletype()){
+        throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
+    }
+
     let requestObj = {
         date:monthInput.value,
         classes: classes
@@ -387,11 +402,13 @@ export async function handleMonthExport(event,classes){
 /**
  * Week export
  */
-
-
-
 export async function handleWeekExport(event,classes){
     event.preventDefault()
+
+    if(!checkFiletype()){
+        throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
+    }
+
     let selectedElem = weekSelect.value.split("__");
 
     let endDate = new Date(Number(selectedElem[1]))

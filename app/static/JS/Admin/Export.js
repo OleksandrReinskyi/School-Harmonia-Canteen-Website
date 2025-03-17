@@ -1,19 +1,52 @@
 import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { handleMonthExport, handleWeekExport } from "../ExportLogic.js";
 
-
-
-const weekSelect = document.querySelector("#week__select");
 const week__export = document.querySelector("#week__export");
 
-const monthInput = document.querySelector("#month__select");
 const monthExportButton = document.querySelector("#month__export");
 
+const classesItems = document.querySelectorAll(".classes__item");
+const allClassesButton = document.querySelector("#classes__all");
+
+
+function handleClassClick(event){
+    let target = event.target;
+    target.classList.toggle("chosen");
+}
+
+function handleAllClassesClick(event){
+    classesItems.forEach(item=>{
+        if(item.classList.contains("chosen")){
+        }else{
+            item.classList.add("chosen");
+        }
+    })
+}
+
+function collectChosenClasses(){
+    let chosenClasses = [];
+    classesItems.forEach((item)=>{
+        if(item.classList.contains("chosen")){
+            chosenClasses.push(item.getAttribute("data-classId"));
+        }
+    })
+    return chosenClasses;
+}
+
+
+classesItems.forEach((item)=>{
+    item.addEventListener("click",handleClassClick)
+})
+allClassesButton.addEventListener("click",handleAllClassesClick);
+
+
 monthExportButton.addEventListener("click",(event)=>{
-    handleMonthExport(event,)
+    handleMonthExport(event,collectChosenClasses())
 })
 week__export.addEventListener("click",(event)=>{
-    handleWeekExport(event,)
+    handleWeekExport(event,collectChosenClasses())
 })
+
+
 
 setUpErrorHandling(window)

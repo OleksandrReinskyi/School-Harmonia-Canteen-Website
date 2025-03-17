@@ -1,5 +1,4 @@
 import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
-import { handleErrors } from "../../helpers/ErrorMessages.js";
 import {formatData,weekEndCheck} from "../../helpers/Helpers.js"
 
 const table = document.querySelector("#table__body");
@@ -29,12 +28,17 @@ const months = [
 let numberOfRows = 6;
 
 const date = new Date();
+date.setUTCHours(0,0,0);
 
 export let currentMonth = date.getMonth();
 export let currentYear = date.getFullYear();
 
 
-
+/**
+ * Renders a calendar where weekends are omitted
+ * @param {Number} currMonth 
+ * @param {Number} currYear 
+ */
 function loadTable(currMonth,currYear){
     table.innerHTML = "";
 
@@ -86,6 +90,17 @@ function createCell(day,month,year){
         if(window.displayPrompt){ 
             link.addEventListener("click",window.displayPrompt) // a function that is created in modeSwitch.js
         }
+
+        let cellDate = new Date(year,month,day+1);
+        cellDate.setUTCHours(0,0,0,0,0,0);
+
+        let currentDate = new Date();
+        currentDate.setUTCHours(0,0,0,0,0,0);
+
+        if(cellDate.getTime() == currentDate.getTime()){ // mark current day for convenience
+            cell.classList.add("today");
+        }
+
         cell.insertAdjacentElement("beforeend",link)
     }
     return cell;
