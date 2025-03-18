@@ -1,11 +1,18 @@
 import pool from "./../../api/connectDB.js"
 import { checkPupilById, checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
-import { addStudents, addTeachers, deleteStudents, deleteTeachers, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
+import { addStudents, addTeachers, allClasses, deleteStudents, deleteTeachers, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
 import { successMessage, userNotFoundError } from "../../helpers/ErrorMessages.js"
 import { createLogin, createPassword } from "../../services/control/users.js"
 
-export function getView(req,res,next){
-    res.render("Admin/usersControl.ejs")
+export async function getView(req,res,next){
+    let privileges = (await pool.query("SELECT * FROM privilege;"))[0];
+    let classes = (await pool.query(allClasses))[0];
+    let shifts = (await pool.query("SELECT * FROM shift"))[0];
+    res.render("Admin/usersControl.ejs",{data: JSON.stringify({
+        privileges:privileges,
+        classes:classes,
+        shifts:shifts
+    })})
 }
 
 
