@@ -91,3 +91,13 @@ export function formaDayOfTheWeek(day){
     let formatted = (day == 0 ? 7: day );
     return (formatted-1);
 }
+
+export function formatDecimalInput(value){
+    let val = value.replace(/[^0-9.]/g, ""); 
+    let parts = val.split(".");
+    if (parts.length >= 2) {
+        let afterDot = parts[1].slice(0,2);
+        val = parts[0] + "." + afterDot;
+    }
+    return val;
+}

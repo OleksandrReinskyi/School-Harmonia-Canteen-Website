@@ -1,5 +1,5 @@
 import { formatErrors, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
-import { formatData } from "../../../helpers/Helpers.js";
+import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 
 /**
  * ----- WARNING -----
@@ -400,14 +400,7 @@ class IngridientView {
      */
     formatInput(event){
         let value = event.target.value;
-
-        value = value.replace(/[^0-9.]/g, ""); 
-        let parts = value.split(".");
-        if (parts.length >= 2) {
-            let afterDot = parts[1].slice(0,2);
-            value = parts[0] + "." + afterDot;
-        }
-        event.target.value = value;
+        event.target.value = formatDecimalInput(value);
         return value;
     }
 

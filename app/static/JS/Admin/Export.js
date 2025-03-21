@@ -41,10 +41,10 @@ allClassesButton.addEventListener("click",handleAllClassesClick);
 
 
 monthExportButton.addEventListener("click",(event)=>{
-    handleMonthExport(event,collectChosenClasses())
+    handleMonthExport(event,collectChosenClasses(),true)
 })
 week__export.addEventListener("click",(event)=>{
-    handleWeekExport(event,collectChosenClasses())
+    handleWeekExport(event,collectChosenClasses(),true)
 })
 
 

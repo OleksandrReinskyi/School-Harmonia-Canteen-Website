@@ -97,3 +97,9 @@ export let updateStudents = `UPDATE pupil SET class=? WHERE id = ?;`
 export let updateStudentPrivilege = `UPDATE pupil SET privileged = ? WHERE id = ?;`
 
 export let getPrivilegedInfo = `SELECT * FROM privilege;` 
+
+export let privilegeInsertQuery = "INSERT INTO privilege (id,_name,price,color) VALUES(?,?,?,?)";
+
+export let privilegeUpdateQuery = "UPDATE privilege SET _name = ?, price = ?, color=? WHERE id=?;"
+
+export let privilegeDeleteQuery = "DELETE FROM privilege WHERE id = ?;"

@@ -1,8 +1,9 @@
 import pool from "./../../api/connectDB.js"
 import { checkPupilById, checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
-import { addStudents, addTeachers, allClasses, deleteStudents, deleteTeachers, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
+import { addStudents, addTeachers, allClasses, deleteStudents, deleteTeachers, privilegeDeleteQuery, privilegeInsertQuery, privilegeUpdateQuery, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
 import { successMessage, userNotFoundError } from "../../helpers/ErrorMessages.js"
 import { createLogin, createPassword } from "../../services/control/users.js"
+import { idOfNotPrivileged } from "../../helpers/data.js"
 
 export async function getView(req,res,next){
     let privileges = (await pool.query("SELECT * FROM privilege;"))[0];
@@ -96,8 +97,15 @@ export async function pupilChangePrivilege(req,res,next) {
         return;
     }
 
+    let className = (await pool.query("SELECT _name FROM class WHERE id = ?",[pupilFromDB.class]))[0][0]._name;
+
+    let message = `Учень: ${pupilFromDB._name}
+    Клас: ${className}
+    Стара пільга: ${pupilFromDB.privileged}
+    Нова пільга: ${data.privilege}`
+
     await pool.query(updateStudentPrivilege,[data.privilege,data.id])
-    res.status(successMessage.code).send(successMessage.message);
+    res.status(successMessage.code).send(message);
 }
 
 /**
@@ -174,3 +182,32 @@ export async function teachersUpdate(req,res,next) {
 }
 
 
+
+
+export async function privilegeUpdate(req,res,next) {
+    let data = req.body;
+    for await (let i of data) {
+        await pool.query(privilegeUpdateQuery,[i._name,i.price,i.color,i.id])
+    }
+    res.status(successMessage.code).send(successMessage)
+}
+
+export async function privilegeDelete(req,res,next) {
+    let deleteArr = req.body;
+    for await(let i of deleteArr){
+        if(i == idOfNotPrivileged){ // don't delete not privileged type
+            continue
+        }
+        await pool.query(privilegeDeleteQuery,[i])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+
+}
+
+export async function privilegeInsert(req,res,next) {
+    let data = req.body;
+    for await (let i of data) {
+        await pool.query(privilegeInsertQuery,[i.id,i._name,i.price,i.color])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}

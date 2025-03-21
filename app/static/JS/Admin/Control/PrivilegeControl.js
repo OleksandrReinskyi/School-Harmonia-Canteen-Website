@@ -1,39 +1,16 @@
-const privilegeBody = document.querySelector("#privilege__body");
+import { formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
+import { formatDecimalInput } from "../../../../helpers/Helpers.js";
 
-/**
- * class PrivilegeData
- * - Id 
- * - Name
- * - Color 
- * - price 
- * - privilegeView
- * - 
- * 
- * class PrivilegeView
- * - privilegeData 
- * - privilegeRow
- * 
- * - renderRow 
- * -- privilegeRow = ""
- * -- privilegeRow.insert....
- * -- addEventListener
- * 
- * - deleteRow
- * - updateData
- * 
- * class PrivilegedTable
- * - privilegedDataArr
- * - privilegedBody
- * - insertArr 
- * - deleteArr 
- * - updateArr 
- * 
- * - addRow
- * - deleteRow
- * 
- */
-const privileges = window.serverData.privileges;
-console.log(privileges);
+class Helpers{
+    constructor(){}
+    static deleteElementById(arr,id){
+        let pos = arr.findIndex((elem)=> elem.id == id);
+        if(pos!=-1){
+            return (arr.splice(pos,1))[0];
+        }
+
+    }
+}
 
 class PrivilegeView{
     constructor(privilegeData){
@@ -43,25 +20,24 @@ class PrivilegeView{
 
     render(){
         this.row.innerHTML = "";
-        let elem = `           
-        <tr data-id="${this.data.id}">
+        let elem = `
             <th>${this.data.id}</th>
-            <th><input name="_name" class="row__name" value="${this.data._name}"></th>
-            <th><input name="color" class="row__color" value="${this.data.color}"></th>
+            <th><input name="_name" class="row__name" type="text" value="${this.data._name}"></th>
+            <th><input name="color" class="row__color" type="color" value="${this.data.color}"></th>
             <th><input name="price" class="row__price" value="${this.data.price}"></th>
-            <th><button data-type="deleteElem">Видалити</button></th>
-        </tr>`
-
+            <th><button data-type="deleteElem">Видалити</button></th>`
         this.row.insertAdjacentHTML("beforeend",elem)
-
+        this.row.setAttribute("data-id",this.data.id)
     }
 }
 class PrivilegeTable{
-    constructor(body){
+    constructor(table){
         this.currentPrivilege = [],
-        this.privilegedBody = body,
-        body.addEventListener("change",this.handleChange.bind(this))
-        body.addEventListener("click",this.handleClick.bind(this))
+        this.table = table,
+        this.privilegedBody = this.table.querySelector("tbody"),
+
+        this.table.addEventListener("input",this.handleChange.bind(this))
+        this.table.addEventListener("click",this.handleClick.bind(this))
 
         this.insertArr = [],
         this.updateArr = [],
@@ -69,9 +45,25 @@ class PrivilegeTable{
     }
 
     handleChange(event){
-        let id = event.target.closest("tr").getAttribute("data-id");
-        
-        
+        let input = event.target;
+        let nameOfInput = input.getAttribute("name")
+
+        if(nameOfInput=="price"){
+            input.value = formatDecimalInput(input.value)
+        }
+
+        let id = input.closest("tr").getAttribute("data-id");
+        let updatedElem = this.currentPrivilege.find((elem)=>elem.id == id);
+        updatedElem[nameOfInput] = input.value;
+
+        if(this.insertArr.findIndex((elem)=>elem.id==id)==-1){
+            Helpers.deleteElementById(this.updateArr,id)
+            this.updateArr.push(updatedElem);
+        }
+
+
+        logger(this)
+
     }
 
     handleClick(event){
@@ -82,53 +74,102 @@ class PrivilegeTable{
         }else if (attribute == "addElem"){
             event.preventDefault()
             this.addPrivilege({})
+            this.renderAll()
+        }else if(attribute == "submitRequest"){
+            event.preventDefault();
+            this.sendAllRequests();
         }
     }
 
     deletePrivilege(elem){
-        if(!alert("Ви точно бажаєте видалити цей елемент?")){
+        if(!confirm("Ви точно бажаєте видалити цей елемент?")){
             return;
         }
-        let id = elem.closest("tr").getAttribute("data-id");
 
-        let elemInsertPos = this.insertArr.find((elem)=> elem.id == id);
+        let id = Number(elem.closest("tr").getAttribute("data-id"));
 
-        if(elemInsertPos){
-            this.insertArr.splice(elemInsertPos,1);
+        let deletedFromInsertArr = Helpers.deleteElementById(this.insertArr,id)
+
+        Helpers.deleteElementById(this.updateArr,id)
+
+        let deleted = Helpers.deleteElementById(this.currentPrivilege,id)
+        if(!deleted){
+            throw formatSciptWarning("Такого об'єкту немає в даних!")
         }
 
-        let elemUpdatePos = this.updateArr.find((elem)=> elem.id == id);
+        deleted.view.row.remove();
 
-        if(elemUpdatePos){
-            this.elemUpdatePos.splice(elemUpdatePos,1);
+        if(!deletedFromInsertArr){
+            this.deleteArr.push(id);
         }
-
-        let elemCurrentPos = this.currentPrivilege.find((elem)=> elem.id == id);
-        if(elemCurrentPos){
-            this.currentPrivilege[elemCurrentPos].view.remove()
-            this.currentPrivilege.splice(elemCurrentPos,1);
-        }
-
-
-        this.deleteArr.push(id);
+        
+        logger(this)
     }
 
     addPrivilege(privilege){
+
+        let element;
         if(!privilege.id){
-            privilege.id = Math.max(this.currentPrivilege.forEach(elem=>elem.id));
+            privilege.id = Math.max(...this.currentPrivilege.map(elem=>elem.id)) + 1;
+            element = new PrivilegeData(privilege)
+            this.insertArr.push(element);
+        }else{
+            element = new PrivilegeData(privilege)
         }
-        let element = new PrivilegeData(privilege)
+
         element.createView()
         this.currentPrivilege.push(element)
-        this.insertArr.push(element);
-
         this.privilegedBody.insertAdjacentElement("beforeend",element.view.row)
-    }
+
+        logger(this)
+    }   
 
     addPrivileges(array){
         for(let item of array){
             this.addPrivilege(item);
         }
+    }
+
+    renderAll(){
+        for(let i of this.currentPrivilege){
+            i.view.render();
+        }
+    }
+
+    async request(data,url,type){
+        console.log(data)
+        let response = await fetch(url,{
+            method:type,
+            credentials:"include",
+            body:JSON.stringify(data),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        })
+
+        if(!response.ok){
+            throw await formatErrors(response)
+        }else{
+            alert(await response.text())
+        }
+    }
+
+    async sendAllRequests(){
+        if(this.deleteArr.length !=0) await this.request(this.deleteArr,"users/privilege","DELETE")
+
+        if(this.updateArr.length !=0) await this.request(this.formatArrForRequest(this.updateArr),"users/privilege","POST")
+
+        if(this.insertArr.length !=0) await this.request(this.formatArrForRequest(this.insertArr),"users/privilege","PUT")
+    }
+
+    formatArrForRequest(arr){
+        let formatted = [];
+        console.log(arr)
+        for(let i of arr){
+            formatted.push({id:i.id,_name:i._name,price:i.price,color:i.color})
+        }
+
+        return formatted;
     }
 }
 
@@ -148,5 +189,15 @@ class PrivilegeData{
     }
 }
 
-let tableClass = new PrivilegeTable(privilegeBody)
+const privileges = window.serverData.privileges;
+
+const privilegeTable = document.querySelector("#privilege__table");
+let tableClass = new PrivilegeTable(privilegeTable)
 tableClass.addPrivileges(privileges)
+
+function logger(obj){
+    console.log("InsertArr: ", obj.insertArr)
+    console.log("CurrentArr: " , obj.currentPrivilege)
+    console.log("UpdateArr: ",obj.updateArr)
+    console.log("DeleteArr: ", obj.deleteArr)
+}

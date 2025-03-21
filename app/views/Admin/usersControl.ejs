@@ -44,7 +44,7 @@
 </section>
 <section id="privilege__forms">
     <h1>Керування пільгами</h1>
-    <table>
+    <table id="privilege__table">
         <thead>
             <tr>
                 <th>ID</th>
@@ -57,8 +57,17 @@
         <tbody id="privilege__body">
 
         </tbody>
-        <button data-type="addElem">Додати пільгу</button>
+        <tfoot id="privilege__footer">
+            <tr>
+                <th colspan="5"><button data-type="addElem" >Додати пільгу</button></th>
+            </tr>
+            <tr>
+                <th colspan="5"><button data-type="submitRequest" >Оновити дані</button></th>
+            </tr>
+        </tfoot>
+
     </table>
+
 </section>
 <section id="classes__forms"></section>
 <section id="shifts__forms">

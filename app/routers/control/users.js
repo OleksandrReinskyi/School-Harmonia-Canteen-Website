@@ -2,7 +2,7 @@
 import express from "express";
 
 //Local imports
-import { getView, pupilsAdd, teachersAdd,teachersUpdate,teachersDelete, pupilsDelete, pupilsUpdate, pupilChangePrivilege} from "../../controllers/control/users.js";
+import { getView, pupilsAdd, teachersAdd,teachersUpdate,teachersDelete, pupilsDelete, pupilsUpdate, pupilChangePrivilege, privilegeInsert, privilegeUpdate, privilegeDelete} from "../../controllers/control/users.js";
 import { errorHandler } from "../../helpers/Helpers.js";
 import { checkAccessWrapper } from "../../middlewares/middlewares.js";
 import { SQLaccessTypes } from "../../helpers/data.js";
@@ -30,5 +30,10 @@ router.route("/teachers")
 .delete(errorHandler(teachersDelete))
 .put(errorHandler(teachersAdd))
 
+
+router.route("/privilege")
+.post(errorHandler(privilegeUpdate))
+.put(errorHandler(privilegeInsert))
+.delete(errorHandler(privilegeDelete))
 
 export default router;

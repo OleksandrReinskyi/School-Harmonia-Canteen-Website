@@ -28,14 +28,14 @@ export async function getView(req,res) {
         return JSON.stringify(this);
     }
 
-    if(res.locals.access[SQLaccessTypes.orderForSelf]){
+    if(info.access[SQLaccessTypes.orderForSelf]){
         await getViewPupil(req,res,clientData,day,month,year,userId)
  
     }
     
-    if(res.locals.access[SQLaccessTypes.orderForAll]){
+    if(info.access[SQLaccessTypes.orderForAll]){
         await getViewTeacherAdmin(req,res,day,month,year,req.query.class,clientData)
-    }else if(res.locals.access[SQLaccessTypes.orderForClass]){
+    }else if(info.access[SQLaccessTypes.orderForClass]){
         await getViewTeacherAdmin(req,res,day,month,year,info.class_tutor,clientData)
 
     }
@@ -67,13 +67,13 @@ export async function requestFromUser(req,res){
     }
 
 
-    if(!timeCheck(body.day,body.month,body.year) && (!res.locals.access[SQLaccessTypes.orderForAll])){
+    if(!timeCheck(body.day,body.month,body.year) && (!info.access[SQLaccessTypes.orderForAll])){
         res.status(timeError.code).send(timeError.message);
         return;
     }
-    if(res.locals.access[SQLaccessTypes.orderForClass] || res.locals.access[SQLaccessTypes.orderForAll]){
+    if(info.access[SQLaccessTypes.orderForClass] || info.access[SQLaccessTypes.orderForAll]){
         handleTeacherAdminRequest(body,query);
-    }else if(res.locals.access[SQLaccessTypes.orderForSelf]){
+    }else if(info.access[SQLaccessTypes.orderForSelf]){
         handleStudentRequest(info.id,body,query)
     }
 

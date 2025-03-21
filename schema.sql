@@ -54,13 +54,20 @@ CREATE TABLE pupil(
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
     class integer NOT NULL,
-    privileged INTEGER NOT NULL,
+    privileged INTEGER NOT NULL DEFAULT 5,
     user_type INTEGER DEFAULT 1,
 
     CHECK (user_type = 1),
     FOREIGN KEY (privileged) REFERENCES privilege(id),
     FOREIGN KEY (class) REFERENCES class(id)
 );
+
+CREATE TRIGGER set_default_pupil_privilege_on_delete
+BEFORE DELETE ON privilege
+FOR EACH ROW
+UPDATE pupil 
+SET privileged = DEFAULT
+WHERE privileged = OLD.id;
 
 
 

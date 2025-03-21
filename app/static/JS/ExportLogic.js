@@ -330,7 +330,7 @@ function checkFiletype(){
     return fileType;
 }
 
-function formDocument(data, date,documentName,type){
+function formDocument(data, date,documentName,type,isManager){
     let classes = {}
     for(let cls in data.pupils){
 
@@ -339,7 +339,7 @@ function formDocument(data, date,documentName,type){
             continue;
         }
         let sortedPupils = sortData(data.pupils[cls]);
-        let rows = createRows(data.privilegedInfo,sortedPupils,date,type)
+        let rows = createRows(data.privilegedInfo,sortedPupils,date,type,isManager)
         classes[cls] = rows;
     }
 
@@ -379,7 +379,7 @@ async function request(data,type,url){
  * Month export
  */
 
-export async function handleMonthExport(event,classes){
+export async function handleMonthExport(event,classes,isManager){
     event.preventDefault()
 
     if(!checkFiletype()){
@@ -396,14 +396,14 @@ export async function handleMonthExport(event,classes){
 
     let documentName = `Звіт за ${formatData(null,selectedDate.getMonth(),selectedDate.getFullYear())}`
 
-    formDocument(data,selectedDate,documentName,"month")
+    formDocument(data,selectedDate,documentName,"month",isManager)
 }
 
 
 /**
  * Week export
  */
-export async function handleWeekExport(event,classes){
+export async function handleWeekExport(event,classes,isManager){
     event.preventDefault()
 
     if(!checkFiletype()){
@@ -426,6 +426,6 @@ export async function handleWeekExport(event,classes){
     let data = await request(requestObj,"POST","/export/week");
     let documentName = `Звіт від ${formatData(startDate.getUTCDate(),startDate.getUTCMonth(),null)}-${formatData(endDate.getUTCDate(),endDate.getUTCMonth(),null)}`
 
-    formDocument(data, new Date(requestObj.start),documentName,"week")
+    formDocument(data, new Date(requestObj.start),documentName,"week",isManager)
 }
 

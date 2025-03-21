@@ -34,7 +34,7 @@ export async function redirectMiddleware(req,res,next){
     if(req.originalUrl != "/login"){
         let info = await redirectJWT(req,res,"/login");
         if(info != null){
-            res.locals.info  = info;
+            res.locals.info = info;
             next()
         }else{
             return;
@@ -46,24 +46,11 @@ export async function redirectMiddleware(req,res,next){
 
 }
 
-export async function requestAccessMiddleware(req,res,next) {
-    verifyJWT(req.cookies.token).then(async (data)=>{
-        let userType = data.user_type;
-        let query = "SELECT * FROM user_type WHERE id = ?";
-        res.locals.access = (await pool.query(query,[userType]))[0][0];
-        next()
-    }).catch((err)=>{
-        if(err.name === "TokenExpiredError" || err.name === "JsonWebTokenError"){
-            next()
-        }else{
-            next(err)
-        }
-    })
-}
+
 
 
 export async function checkAccess(req,res,next,accessName) {
-    if(res.locals.access[accessName]){
+    if(res.locals.info.access[accessName]){
         next();
     }else{ 
         res.redirect("/login");

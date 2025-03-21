@@ -25,20 +25,20 @@
 
     </section> 
 
-    <% if(access["canControlMenu"] || access["canViewDashboard"] || access["canOrderForAll"] ) {%>
+    <% if(info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ) {%>
         <div id="prompt" class="hidden" > 
             <div id="prompt_wrapper">
                 <button id="prompt__close">Закрити</button>
                 <p id="prompt__text"></p>
                 <div id="prompt_buttons">
-                    <% if(access["canControlMenu"]) {%>
+                    <% if(info.access["canControlMenu"]) {%>
                         <a href="" id="prompt__menu">Змінити меню на цей день</a>
                     <% } %>
 
-                    <% if(access["canViewDashboard"]) {%>
+                    <% if(info.access["canViewDashboard"]) {%>
                         <a href="" id="prompt__dashboard">Переглянути інформацію за цей день</a>
                     <% } %>
-                    <% if(access["canOrderForAll"]) {%>
+                    <% if(info.access["canOrderForAll"]) {%>
                         <a href="" id="prompt__classes">Замовити порції на цей день</a>
                     <% } %>
                 </div>
@@ -51,13 +51,6 @@
         </style>
         <script defer type="module" src="JS/Admin/ModeSwitch.js"></script> <!--For unknown reason the 
         order is strict-->
-    <% } %>
-
-    <% if(access["canExportMonth"]) {%>
-        <script src="utils/xlsx.bundle.js"></script>
-        <button id="export_button">Експортувати дані</button>
-        <script defer type="module" src="JS/Admin/Export.js"></script>
-
     <% } %>
     <script defer type="module" src="JS/RenderHome.js"></script>
 </main>

@@ -3,7 +3,7 @@ import { loginError, successMessage } from "../helpers/ErrorMessages.js";
 import { findUser } from "../models/sqlmodels.js";
 import jwt from "jsonwebtoken"
 import { verifyJWT } from "../services/jwtservice.js";
-
+import pool from "../api/connectDB.js"
 /**
  * Cheks for JWT token. If it is present => redirects to /home route
  * If not (verifyJWT thorws an error) - renders Login page.
@@ -33,13 +33,15 @@ export async function login(req,res) {
     let {userName,userPassword} = req.body;
     let user = (await findUser(userName,userPassword));
     
+    let userTypeQuery = "SELECT * FROM user_type WHERE id = ?";
     if(user){
         let type = user.user_type
         let jwtObject = {
             id:user.id,
             name:user._name,
             login:user._login,
-            user_type: type
+            user_type: type,
+            access: (await pool.query(userTypeQuery,[user.user_type]))[0][0]
         };
 
         if(type==SQLTables.teacher){

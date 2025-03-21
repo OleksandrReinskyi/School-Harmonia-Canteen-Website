@@ -264,7 +264,7 @@ async function changePupilPrivilege(){
     let formattedData = {id:data.get("pupil_id"),privilege:data.get("pupil_privilege")}
 
     let response = await sendRequest(formattedData,"POST","/studentsPrivilege")
-    alert( await response.text())
+    downloadFile(await response.text(),"Зміна пільги")
 }
 
 pupilAdd.addEventListener("submit",(event)=>{

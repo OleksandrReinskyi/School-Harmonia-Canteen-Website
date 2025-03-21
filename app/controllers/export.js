@@ -3,7 +3,7 @@ import { exportForMultipleCLasses, exportForSingleClass } from "../services/expo
 import pool from "../api/connectDB.js"
 
 export async function getView(req,res){
-    if(res.locals.access["canExportForAll"]){ // renders view and passes data with this structure {"parallelName:[classes]"}
+    if(res.locals.info.access["canExportForAll"]){ // renders view and passes data with this structure {"parallelName:[classes]"}
         let allClasses = (await pool.query("SELECT id,_name FROM class;"))[0]; 
         let data = {};
         for(let item of allClasses){
@@ -12,7 +12,7 @@ export async function getView(req,res){
         }
         res.render("Admin/Export.ejs",{data:data})
         return;
-    }else if(res.locals.access["canExport"]){
+    }else if(res.locals.info.access["canExport"]){
         res.render("Teacher/Export.ejs")
         return;
     }
@@ -28,7 +28,7 @@ export async function exportMonth(req,res,next){
     let nextMonth = new Date(startMonth.getFullYear(),startMonth.getMonth()+ 1) // get nextMonth's first day
     let privilegedInfo = (await pool.query(getPrivilegedInfo))[0];
 
-    if(res.locals.access["canExportForAll"]){
+    if(res.locals.info.access["canExportForAll"]){
         let classObj = await exportForMultipleCLasses(startMonth,nextMonth,req.body.classes,false);
 
         res.status(200).send(JSON.stringify({
@@ -36,7 +36,7 @@ export async function exportMonth(req,res,next){
             pupils:classObj
         }))
     }
-    else if(res.locals.access["canExport"]){ 
+    else if(res.locals.info.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
         
         let classObj = await exportForMultipleCLasses(startMonth,nextMonth,[classTutor],false);
@@ -58,7 +58,7 @@ export async function exportWeek(req,res,next){
     let startDate = new Date(Number(dates.start));
     let endDate = new Date(Number(dates.end));
 
-    if(res.locals.access["canExportForAll"]){
+    if(res.locals.info.access["canExportForAll"]){
         let classObj = await exportForMultipleCLasses(startDate,endDate,req.body.classes,true);
 
         res.status(200).send(JSON.stringify({
@@ -66,7 +66,7 @@ export async function exportWeek(req,res,next){
             pupils:classObj
         }))
     }
-    else if(res.locals.access["canExport"]){ 
+    else if(res.locals.info.access["canExport"]){ 
         let classTutor = res.locals.info.class_tutor;
 
         let classObj = await exportForMultipleCLasses(startDate,endDate,[classTutor],true);
