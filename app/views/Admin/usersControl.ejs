@@ -36,7 +36,7 @@
             <input type="text" required name="pupil_id" id="privilege__input">
         </label>
         <label for="">
-            Введіть ID виду пільговика:
+            Введіть ID пільги:
             <input type="number" required name="pupil_privilege" id="privilege__input">
         </label>
         <button type="submit">Змінити вид пільговика</button>
@@ -69,9 +69,50 @@
     </table>
 
 </section>
-<section id="classes__forms"></section>
-<section id="shifts__forms">
+<section id="class__forms">
+    <h1>Керування класами</h1>
+    <table id="class__table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ім'я</th>
+                <th>ID зміни</th>
+            </tr>
+        </thead>
+        <tbody id="class__body">
 
+        </tbody>
+        <tfoot id="class__footer">
+            <tr>
+                <th colspan="3"><button data-type="addElem" >Додати клас</button></th>
+            </tr>
+            <tr>
+                <th colspan="3"><button data-type="submitRequest" >Оновити дані</button></th>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+<section id="shift__forms">
+    <h1>Керування змінами</h1>
+    <table id="shift__table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ім'я</th>
+            </tr>
+        </thead>
+        <tbody id="shift__body">
+
+        </tbody>
+        <tfoot id="shift__footer">
+            <tr>
+                <th colspan="2"><button data-type="addElem" >Додати зміну</button></th>
+            </tr>
+            <tr>
+                <th colspan="2"><button data-type="submitRequest" >Оновити дані</button></th>
+            </tr>
+        </tfoot>
+    </table>
 </section>
 </main>
 <script src="../../utils/xlsx.bundle.js" defer></script>

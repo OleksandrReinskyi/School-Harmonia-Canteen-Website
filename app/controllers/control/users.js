@@ -1,7 +1,7 @@
 import pool from "./../../api/connectDB.js"
 import { checkPupilById, checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
-import { addStudents, addTeachers, allClasses, deleteStudents, deleteTeachers, privilegeDeleteQuery, privilegeInsertQuery, privilegeUpdateQuery, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
-import { successMessage, userNotFoundError } from "../../helpers/ErrorMessages.js"
+import { addStudents, addTeachers, allClasses, classDeleteQuery, classInsertQuery, classUpdateQuery, deleteStudents, deleteTeachers, privilegeDeleteQuery, privilegeInsertQuery, privilegeUpdateQuery, shiftDeleteQuery, shiftInsertQuery, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
+import { shiftNotFoundError, successMessage, unforseenError, userNotFoundError } from "../../helpers/ErrorMessages.js"
 import { createLogin, createPassword } from "../../services/control/users.js"
 import { idOfNotPrivileged } from "../../helpers/data.js"
 
@@ -189,7 +189,7 @@ export async function privilegeUpdate(req,res,next) {
     for await (let i of data) {
         await pool.query(privilegeUpdateQuery,[i._name,i.price,i.color,i.id])
     }
-    res.status(successMessage.code).send(successMessage)
+    res.status(successMessage.code).send(successMessage.message)
 }
 
 export async function privilegeDelete(req,res,next) {
@@ -208,6 +208,69 @@ export async function privilegeInsert(req,res,next) {
     let data = req.body;
     for await (let i of data) {
         await pool.query(privilegeInsertQuery,[i.id,i._name,i.price,i.color])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}
+
+
+export async function classesUpdate(req,res,next) {
+    let data = req.body;
+    let message = "";
+
+    for await (let i of data) {    
+        checkIfElementExists() // notFoundHandling
+        await pool.query(classUpdateQuery,[i._name,i.shift_id,i.id])
+    }
+    res.status(successMessage.code).send(message)
+}
+
+
+export async function classesDelete(req,res,next) {
+    let deleteArr = req.body;
+    for await(let i of deleteArr){
+        await pool.query(classDeleteQuery,[i])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}
+
+async function checkIfElementExists(query, idOrName, nameOfEditedObject, typeOfEdited, nameOfNotFound, typeOfNotFound){
+    if(!((await pool.query(query,[idOrName]))[0][0])){
+        return `Не було додано/видалено/змінено наступний ${typeOfEdited} ${nameOfEditedObject}. Причина: ${typeOfNotFound} ${nameOfNotFound} не знайдено` ;
+    }
+    return false;
+}
+
+export async function classesInsert(req,res,next) {
+    let data = req.body;
+    for await (let i of data) {
+        await pool.query(classInsertQuery,[i.id,i._name,i.shift_id])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}
+
+
+
+export async function shiftsUpdate(req,res,next) {
+    let data = req.body;
+    for await (let i of data) {
+        await pool.query(shiftDeleteQuery,[i._name,i.id])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}
+
+
+export async function shiftsDelete(req,res,next) {
+    let deleteArr = req.body;
+    for await(let i of deleteArr){
+        await pool.query(shiftDeleteQuery,[i])
+    }
+    res.status(successMessage.code).send(successMessage.message)
+}
+
+export async function shiftsInsert(req,res,next) {
+    let data = req.body;
+    for await (let i of data) {
+        await pool.query(shiftInsertQuery,[i.id,i._name])
     }
     res.status(successMessage.code).send(successMessage.message)
 }

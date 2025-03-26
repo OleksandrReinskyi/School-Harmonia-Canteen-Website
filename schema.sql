@@ -10,9 +10,9 @@ CREATE TABLE shift(
 CREATE TABLE class(
     id integer PRIMARY KEY AUTO_INCREMENT,
     _name VARCHAR(10) NOT NULL UNIQUE,
-    shift_id integer NOT NULL,
+    shift_id integer,
 
-    FOREIGN KEY (shift_id) REFERENCES shift(id)
+    FOREIGN KEY (shift_id) REFERENCES shift(id) ON DELETE SET NULL
 );
 
 CREATE TABLE user_type(

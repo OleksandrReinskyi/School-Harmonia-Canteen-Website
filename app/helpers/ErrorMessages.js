@@ -25,6 +25,7 @@ export let invalidPasswordError = new DetailedError("Неправильний п
 
 export let weekendForbiddenError = new DetailedError("Нажаль замовляти на вихідні не можна!", 409)
 export let userNotFoundError = new DetailedError("Такого користувача не знайдено!",404);
+export let shiftNotFoundError = new DetailedError("Такої зміни не існує!",404)
 
 class ServerError extends Error{
     constructor(message){
