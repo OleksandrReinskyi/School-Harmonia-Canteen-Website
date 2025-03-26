@@ -248,6 +248,7 @@ function formatStudents(rows){
             class: item[teacherColumns.class].trim()
         }
         data.push(pupil)
+        
     }
     return data;
 }
@@ -275,7 +276,7 @@ pupilDelete.addEventListener("submit",(event)=>{
 })
 pupilUpdate.addEventListener("submit",(event)=>{
     executePupilActions(event,"POST","/students")
-})
+})  
 
 pupilPrivilege.addEventListener("submit",(event)=>{
     event.preventDefault()

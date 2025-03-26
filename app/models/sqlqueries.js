@@ -107,8 +107,8 @@ export let privilegeDeleteQuery = "DELETE FROM privilege WHERE id = ?;"
 
 export let classDeleteQuery = "DELETE FROM class WHERE id = ?;"
 export let classUpdateQuery = "UPDATE class SET _name = ?, shift_id=? WHERE id=?;"
-export let classInsertQuery = "INSERT INTO class (id,_name,shift_id) VALUES(?,?,?)";
+export let classInsertQuery = "INSERT INTO class (_name,shift_id,id) VALUES(?,?,?)";
 
 export let shiftDeleteQuery = "DELETE FROM shift WHERE id = ?;"
 export let shiftUpdateQuery = "UPDATE shift SET _name = ? WHERE id=?;"
-export let shiftInsertQuery = "INSERT INTO shift (id,_name) VALUES(?,?)";
+export let shiftInsertQuery = "INSERT INTO shift (_name,id) VALUES(?,?)";
