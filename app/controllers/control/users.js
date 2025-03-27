@@ -1,8 +1,8 @@
 import pool from "./../../api/connectDB.js"
 import { checkPupilById, checkTeacherByName, generateHashedPassword } from "../../models/sqlmodels.js"
 import { addStudents, addTeachers, allClasses, classDeleteQuery, classInsertQuery, classUpdateQuery, deleteStudents, deleteTeachers, privilegeDeleteQuery, privilegeInsertQuery, privilegeUpdateQuery, shiftDeleteQuery, shiftInsertQuery, shiftUpdateQuery, updateStudentPrivilege, updateStudents, updateTeachers } from "../../models/sqlqueries.js"
-import { shiftNotFoundError, successMessage, unforseenError, userNotFoundError } from "../../helpers/ErrorMessages.js"
-import { createLogin, createPassword } from "../../services/control/users.js"
+import {successMessage, userNotFoundError } from "../../helpers/ErrorMessages.js"
+import { checkIfElementDoesntExist, createLogin, createPassword, formatObjectNotFoundMessage } from "../../services/control/users.js"
 import { idOfNotPrivileged } from "../../helpers/data.js"
 
 export async function getView(req,res,next){
@@ -106,31 +106,40 @@ export async function pupilsUpdate(req,res,next) {
     res.status(successMessage.code).send(message)
 }
 
+/**
+ * Changes pupil's privilege by pupil's id and id of the privilege. Returns a not found error if pupil or privilege were not found
+ */
+
 export async function pupilChangePrivilege(req,res,next) {
     let data = req.body;
     let pupilFromDB = await checkPupilById(data.id);
-    let message;
+
+    let message = successMessage.message;
+    let code = successMessage.code;
     if(!pupilFromDB){
-        res.status(userNotFoundError.code).send(userNotFoundError.message);
-        return;
-    }
-
-    let className = (await pool.query("SELECT _name FROM class WHERE id = ?",[pupilFromDB.class]))[0][0]._name;
-    
-    let privilegeCheck = await checkIfElementDoesntExist("SELECT * FROM privilege WHERE id = ?",data.privilege,pupilFromDB._name,"учень",data.privilege,"пільга")
-    
-    if(privilegeCheck){
-        message = privilegeCheck
+        code = userNotFoundError.code;
+        message = userNotFoundError.message;        
     }else{
-        message = `Учень: ${pupilFromDB._name}
-        Клас: ${className}
-        Стара пільга: ${pupilFromDB.privileged}
-        Нова пільга: ${data.privilege}`
+        let className = (await pool.query("SELECT _name FROM class WHERE id = ?",[pupilFromDB.class]))[0][0]._name;
     
-        await pool.query(updateStudentPrivilege,[data.privilege,data.id])
-
+        let privilegeCheck = await checkIfElementDoesntExist("SELECT * FROM privilege WHERE id = ?",data.privilege,pupilFromDB._name,"учень",data.privilege,"пільга")
+        
+        if(privilegeCheck){
+            message = privilegeCheck
+            code = 404;
+        }else{
+            message = `Учень: ${pupilFromDB._name}
+            Клас: ${className}
+            Стара пільга: ${pupilFromDB.privileged}
+            Нова пільга: ${data.privilege}`
+        
+            await pool.query(updateStudentPrivilege,[data.privilege,data.id])
+    
+        }
     }
-    res.status(successMessage.code).send(message);
+
+    
+    res.status(code).send(message);
 
 
 }
@@ -256,7 +265,9 @@ export async function privilegeInsert(req,res,next) {
 
 
 
-
+/**
+ * Updates classes info. Returns an error if either a class or shift were not found
+ */
 
 export async function classesUpdateInsert(req,res,next,type) {
     let query;
@@ -284,17 +295,40 @@ export async function classesUpdateInsert(req,res,next,type) {
     res.status(successMessage.code).send(message.length != 0 ? message : successMessage.message)
 }
 
+/**
+ * Checks if there are no references from other tables to this class and then deletes classes by the arr of their ids, otherwise returns an error. 
+ */
 
 export async function classesDelete(req,res,next) {
     let deleteArr = req.body;
+    let message = "";
     for await(let i of deleteArr){
-        await pool.query(classDeleteQuery,[i])
+        let pupilsInClass = (await pool.query("SELECT * FROM pupil WHERE class = ?",[i]))[0]
+        let teacherInClass = (await pool.query("SELECT * FROM teacher WHERE class_tutor = ?",[i]))[0];
+
+        if(pupilsInClass.length == 0 && teacherInClass.length == 0){
+            await pool.query(classDeleteQuery,[i])
+            message += `\n\nКлас ${i} успішно видалено!`;
+        }else{
+            message+= `\n\n Клас ${i} не видалено, бо в ньому знаходяться наступні: `
+            if(pupilsInClass.length!=0){
+                message += "---Учні:"
+                for(let pupil of pupilsInClass){
+                    message += `\n ${pupil._name}(${pupil.id})`
+                }
+            }
+            if(teacherInClass.length!=0){
+                message += "---Вчителі:"
+                for(let teacher of teacherInClass){
+                    message += `\n ${teacher._name}`
+                }
+            }
+        }
+
+
     }
-    res.status(successMessage.code).send(successMessage.message)
+    res.status(successMessage.code).send(message)
 }
-
-
-
 
 
 
@@ -323,13 +357,3 @@ export async function shiftsUpdateInsert(req,res,next, type) {
 
 
 
-async function checkIfElementDoesntExist(query, idOrName, nameOfEditedObject, typeOfEdited, nameOfNotFound, typeOfNotFound){
-    if(!((await pool.query(query,[idOrName]))[0][0])){
-        return formatObjectNotFoundMessage(typeOfEdited,nameOfEditedObject,typeOfNotFound,nameOfNotFound)
-    }
-    return false;
-}
-
-function formatObjectNotFoundMessage(typeOfEdited,nameOfEditedObject,typeOfNotFound,nameOfNotFound){
-    return `Не було додано/видалено/змінено наступний ${typeOfEdited}: ${nameOfEditedObject}. Причина: ${typeOfNotFound} ${nameOfNotFound} не знайдено` 
-}

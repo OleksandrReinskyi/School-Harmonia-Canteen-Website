@@ -305,7 +305,7 @@ function createRows(privilegedInfo,pupils,date,type,isManager){
             }
         }
         let privilegeColor = privilege.color.replace("#","");
-        row[1].color = isManager ? privilegeColor: (privilegeColor=="ffffff" ? "ffffff" : privilegedColorForTeachers) ;
+        row[1].color = isManager ? privilegeColor: (pupil.info.isNormal ? "ffffff" : privilegedColorForTeachers) ;
         row[0].push(...pupil.orders,sum)
 
 

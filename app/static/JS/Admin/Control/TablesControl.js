@@ -1,14 +1,13 @@
 import { formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
 import { formatDecimalInput } from "../../../../helpers/Helpers.js";
 
-console.log(window.serverData)
-
 class Helpers{
     constructor(){}
+    //Deletes element if it exists and returns it
     static deleteElementById(arr,id){
         let pos = arr.findIndex((elem)=> elem.id == id);
         if(pos!=-1){
-            return (arr.splice(pos,1))[0];
+            return (arr.splice(pos,1))[0]; 
         }
 
     }
@@ -20,12 +19,14 @@ class View{
         this.row = document.createElement("tr")
     }
 
+    /**
+     * Renders table with inputs based on fields in data class
+     */
     render(){
         this.row.innerHTML = "";
         let elem = `<th>${this.data.id}</th>`;
 
         for(let i in this.data){
-
             if(i == "view" || i == "id") continue
             elem += `<th><input name="${i}" class="row_${i}" type="${i == "color" ? "color":"text"}" value="${this.data[i]}"></th>`
         }
@@ -37,10 +38,10 @@ class View{
 }
 class Table{
     constructor(table,reqUrl,elementKeys){
-        this.currentPrivilege = [],
+        this.currentElements = [],
         this.table = table,
-        this.url = reqUrl,
-        this.elementKeys = elementKeys,
+        this.url = reqUrl, // a url where requests should be submitted
+        this.elementKeys = elementKeys, // blueprint of expected keys
 
         this.privilegedBody = this.table.querySelector("tbody"),
 
@@ -52,6 +53,11 @@ class Table{
         this.deleteArr = []
     }
 
+
+    /**
+     * Updates element's data based on user input and adds it to the update array if it doesn't exist in insertArray (if element is inserted during this session and wasn't commited)
+     */
+
     handleChange(event){
         let input = event.target;
         let nameOfInput = input.getAttribute("name")
@@ -61,7 +67,7 @@ class Table{
         }
 
         let id = input.closest("tr").getAttribute("data-id");
-        let updatedElem = this.currentPrivilege.find((elem)=>elem.id == id);
+        let updatedElem = this.currentElements.find((elem)=>elem.id == id);
         updatedElem[nameOfInput] = input.value;
 
         if(this.insertArr.findIndex((elem)=>elem.id==id)==-1){
@@ -70,9 +76,13 @@ class Table{
         }
 
 
-        logger(this)
-
     }
+
+
+    /**
+     * Uses event bubbling to intercept clicks on child elements of the table.  
+     * @param {*} event 
+     */
 
     handleClick(event){
         let attribute = event.target.getAttribute("data-type");
@@ -83,7 +93,7 @@ class Table{
             event.preventDefault()
 
             let sample = {};
-            for(let i of this.elementKeys){
+            for(let i of this.elementKeys){ // adding new element requires all keys to be present (bc they are made and rendered based on input objects) and all of them be equal to undefined
                 sample[i] = undefined
             }
 
@@ -94,6 +104,11 @@ class Table{
             this.sendAllRequests();
         }
     }
+
+    /**
+     * Deletes element from view and from appropriate arrays.
+     * @param {Element} elem - event.target when the button is clicked
+     */
 
     deleteElement(elem){
         if(prompt("Ви точно бажаєте видалити цей елемент? Напишіть 'ВИДАЛИТИ' для цього.") != "ВИДАЛИТИ"){
@@ -106,25 +121,28 @@ class Table{
 
         Helpers.deleteElementById(this.updateArr,id)
 
-        let deleted = Helpers.deleteElementById(this.currentPrivilege,id)
+        let deleted = Helpers.deleteElementById(this.currentElements,id)
         if(!deleted){
             throw formatSciptWarning("Такого об'єкту немає в даних!")
         }
 
         deleted.view.row.remove();
 
-        if(!deletedFromInsertArr){
+        if(!deletedFromInsertArr){ // only add if element was present from the start
             this.deleteArr.push(id);
         }
         
-        logger(this)
     }
 
+    /**
+     * If element already exists in DB adds it to currentElementsArr and renders view. If not, creates id for it and adds it to insertArr.
+     * @param {Object} obj
+     */
     addElement(obj){
 
         let element;
         if(!obj.id){
-            obj.id = Math.max(...this.currentPrivilege.map(elem=>elem.id)) + 1;
+            obj.id = Math.max(...this.currentElements.map(elem=>elem.id)) + 1;
             element = new Data(obj)
             this.insertArr.push(element);
         }else{
@@ -132,10 +150,8 @@ class Table{
         }
         element.createView()
         element.view.render()
-        this.currentPrivilege.push(element)
+        this.currentElements.push(element)
         this.privilegedBody.insertAdjacentElement("beforeend",element.view.row)
-
-        logger(this)
     }   
 
     addElements(array){
@@ -145,13 +161,12 @@ class Table{
     }
 
     renderAll(){
-        for(let i of this.currentPrivilege){
+        for(let i of this.currentElements){
             i.view.render();
         }
     }
 
     async request(data,url,type){
-        console.log(data)
         let response = await fetch(url,{
             method:type,
             credentials:"include",
@@ -173,12 +188,17 @@ class Table{
 
         if(this.updateArr.length !=0) await this.request(this.formatArrForRequest(this.updateArr),this.url,"POST")
 
-        if(this.insertArr.length !=0) await this.request(this.formatArrForRequest(this.insertArr),this.url,"PUT")
+        if(this.insertArr.length !=0){
+            await this.request(this.formatArrForRequest(this.insertArr),this.url,"PUT")
+            this.insertArr.length = 0; // clear insertArr so that in case of further submissions there were not any dublicate id entries 
+        } 
     }
 
-    formatArrForRequest(arr){
+    /**
+     * Excludes recursive linking from objects by making surface level shallow copy
+     */
+    formatArrForRequest(arr){ 
         let formatted = [];
-        console.log(arr)
         for(let i of arr){
             let obj = {}
             for(let key in i){
@@ -195,7 +215,6 @@ class Table{
 class Data{
     constructor(obj){
         for(let i in obj){
-            console.log(i)
             this[i] = obj[i] ? obj[i] : ( i == "price" ? 0 : "");
         }
         this.view = null;
@@ -229,11 +248,3 @@ classObj.addElements(data.classes)
 
 let shiftObj = new Table(shiftTable,"users/shifts",sampleShiftKeys);
 shiftObj.addElements(data.shifts)
-
-
-function logger(obj){
-    console.log("InsertArr: ", obj.insertArr)
-    console.log("CurrentArr: " , obj.currentPrivilege)
-    console.log("UpdateArr: ",obj.updateArr)
-    console.log("DeleteArr: ", obj.deleteArr)
-}

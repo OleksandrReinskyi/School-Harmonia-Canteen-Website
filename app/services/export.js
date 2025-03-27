@@ -19,7 +19,8 @@ export async function exportForSingleClass(dateStart,dateEnd,classId,includeNorm
             orders:[],
             info: {
                 name:i._name,
-                privileged:i.privileged
+                privileged:i.privileged,
+                isNormal: i.privileged == idOfNotPrivileged ? true : false
             }
         }
     }

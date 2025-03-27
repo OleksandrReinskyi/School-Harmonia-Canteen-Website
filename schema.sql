@@ -167,7 +167,7 @@ INSERT INTO privilege VALUES(1,"ст.10","#F3E447",5);
 INSERT INTO privilege VALUES(2,"ВПО ","#F78688",0);
 INSERT INTO privilege VALUES(3,"УБД","#4DC0E6",0);
 INSERT INTO privilege VALUES(4,"Малозабезпечені діти","#EA9A42",0);
-INSERT INTO privilege VALUES(5,"Без пільги","#f3e447",60);
+INSERT INTO privilege VALUES(5,"Без пільги","#ffffff",60);
 
 
 INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,5,1);

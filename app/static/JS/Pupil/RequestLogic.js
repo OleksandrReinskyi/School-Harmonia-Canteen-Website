@@ -1,4 +1,4 @@
-import {formatErrors, scriptError, setUpErrorHandling, timeError} from "../../../helpers/ErrorMessages.js"
+import {formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js"
 let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");

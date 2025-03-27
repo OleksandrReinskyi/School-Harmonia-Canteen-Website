@@ -1,4 +1,5 @@
 import { passwordStr, transliterationObj } from "../../helpers/data.js"
+import pool from "../../api/connectDB.js"
 
 /**
  * Create a random password with 8 number of digits
@@ -44,4 +45,23 @@ export function createLogin(name,id){
 
 export function transliterate(str){
     return str.split("").map((item)=>{return transliterationObj[item]}).join("");
+}
+
+/**
+ * Returns an error message if some object in a role of foreign key in SQL table does not exist 
+ */
+
+export async function checkIfElementDoesntExist(query, idOrName, nameOfEditedObject, typeOfEdited, nameOfNotFound, typeOfNotFound){
+    if(!((await pool.query(query,[idOrName]))[0][0])){
+        return formatObjectNotFoundMessage(typeOfEdited,nameOfEditedObject,typeOfNotFound,nameOfNotFound)
+    }
+    return false;
+}
+
+/**
+ * Formats the error message when some object is not found.
+ */
+
+export function formatObjectNotFoundMessage(typeOfEdited,nameOfEditedObject,typeOfNotFound,nameOfNotFound){
+    return `Не було додано/видалено/змінено наступний ${typeOfEdited}: ${nameOfEditedObject}. Причина: ${typeOfNotFound} ${nameOfNotFound} не знайдено` 
 }

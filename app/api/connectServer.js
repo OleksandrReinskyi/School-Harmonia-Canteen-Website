@@ -27,8 +27,7 @@ function sendFiles(req,res,pathToFolder){
 
     let base = path.join(__dirname,pathToFolder);
     let filePath = path.resolve(base,req.params.file);
-
-    if (!filePath.startsWith(base)) {
+    if (!filePath.startsWith(base) || req.params.file == "data.js") { // allow access from client side scripts to helpers folder, but exclude to data.js, since it is really problematic now to transfer data.js into another folder. 
         return res.status(403).send(accessError.message);
     }
 

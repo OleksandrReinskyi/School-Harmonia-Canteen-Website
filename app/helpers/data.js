@@ -5,9 +5,6 @@ export const SQLTables = { // must have the same values as SQL tables
 }
 
 
-export let hourOrderLimit = 9;
-export let minuteOrderLimit = 20;
-
 export let backupsPath = "db";  //folder where backups of database are stored
 
 export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`
