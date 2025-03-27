@@ -184,9 +184,15 @@ class Table{
     }
 
     async sendAllRequests(){
-        if(this.deleteArr.length !=0) await this.request(this.deleteArr,this.url,"DELETE")
+        if(this.deleteArr.length !=0){
+            await this.request(this.deleteArr,this.url,"DELETE")
+            this.deleteArr.length = 0;
+        }
 
-        if(this.updateArr.length !=0) await this.request(this.formatArrForRequest(this.updateArr),this.url,"POST")
+        if(this.updateArr.length !=0){ 
+            await this.request(this.formatArrForRequest(this.updateArr),this.url,"POST")
+            this.updateArr.length = 0;
+        }
 
         if(this.insertArr.length !=0){
             await this.request(this.formatArrForRequest(this.insertArr),this.url,"PUT")
@@ -225,6 +231,15 @@ class Data{
     }
 }
 
+async function sendBackUpRequest(){
+    let response = await fetch("/control/database/backup",{
+        credentials:'include',
+        method:"GET"
+    })
+
+    alert(await response.text())
+}
+
 const data = window.serverData;
 
 const privilegeTable = document.querySelector("#privilege__table");
@@ -239,12 +254,18 @@ let samplePrivilegeKeys = ["id","_name","color","price"]
 let sampleClassKeys = ["id","_name","shift_id"]
 let sampleShiftKeys = ["id","_name"]
 
+document.addEventListener("DOMContentLoaded",(event)=>{
+    let privilegedObj = new Table(privilegeTable,"users/privileges",samplePrivilegeKeys)
+    privilegedObj.addElements(data.privileges)
+    
+    let classObj = new Table(classTable,"users/classes",sampleClassKeys);
+    classObj.addElements(data.classes)
+    
+    let shiftObj = new Table(shiftTable,"users/shifts",sampleShiftKeys);
+    shiftObj.addElements(data.shifts)
 
-let privilegedObj = new Table(privilegeTable,"users/privileges",samplePrivilegeKeys)
-privilegedObj.addElements(data.privileges)
+    if(confirm("Чи ви бажаєте зробити резервну копію бази даних?")){ // make backup if some major changes may occur
+        sendBackUpRequest()
+    }
+})
 
-let classObj = new Table(classTable,"users/classes",sampleClassKeys);
-classObj.addElements(data.classes)
-
-let shiftObj = new Table(shiftTable,"users/shifts",sampleShiftKeys);
-shiftObj.addElements(data.shifts)

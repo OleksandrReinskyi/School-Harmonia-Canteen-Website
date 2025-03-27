@@ -52,3 +52,40 @@ Error:
 [04.03.2025, 19:53:50] - RESTORE db\backup_1741110148856.sql.gz 
 Result:  
 Error: 
+
+
+[27.03.2025, 15:25:00] - DELETE backup_1741110148856.sql.gz 
+Result: null 
+Error: 
+
+
+[27.03.2025, 15:25:00] - DELETE backup_1741110151654.sql.gz 
+Result: null 
+Error: 
+
+
+[27.03.2025, 15:25:00] - DELETE backup_1741110154115.sql.gz 
+Result: null 
+Error: 
+
+
+[27.03.2025, 15:25:00] - BACKUP db\backup_1743081900018.sql.gz 
+Result:  
+Error: -- Warning: column statistics not supported by the server.
+
+
+
+[27.03.2025, 15:25:59] - RESTORE db\backup_1743081900018.sql.gz 
+Result:  
+Error: 
+
+
+[27.03.2025, 15:32:04] - BACKUP db\backup_1743082323832.sql.gz 
+Result:  
+Error: -- Warning: column statistics not supported by the server.
+
+
+
+[27.03.2025, 15:32:19] - BACKUP db\backup_1743082339630.sql.gz 
+Result:  
+Error: -- Warning: column statistics not supported by the server.

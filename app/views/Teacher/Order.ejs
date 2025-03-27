@@ -17,16 +17,18 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <th colspan="3"> <button data-name="OrderForAll">Вибрати всіх</button></th>
+                    <th colspan="3"> <button data-checkedAll="N" data-name="OrderForAll">Вибрати всіх</button></th>
+                </tr>
+                <tr>
+                    <th colspan="3"><button  data-name="SubmitRequest">Замовити</button></th>
                 </tr>
             </tfoot>
         </table>
-        <button type="submit">Замовити</button>
+
     </form>
 
     <%- include("../partials/ServerData.ejs")%>
 
 </main> 
  <script defer type="module" src="JS/RenderMenu.js"></script>
- <script defer type="module" src="JS/Teacher/RenderPupils.js"></script>
- <script defer type="module" src="JS/Teacher/RequestLogic.js"></script>
+ <script defer type="module" src="JS/Teacher/RenderOrder.js"></script>

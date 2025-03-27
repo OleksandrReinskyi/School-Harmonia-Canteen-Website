@@ -1,7 +1,7 @@
 import { scriptError } from "../../helpers/ErrorMessages.js";
 import {formatData} from "../../helpers/Helpers.js"
 
-const {menu} = window.serverData 
+
 
 const menuElement = document.querySelector("#menu_wrapper");
 

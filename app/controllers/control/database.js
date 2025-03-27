@@ -3,7 +3,7 @@ import path from "path"
 import fs from "fs"
 
 import { backupsPath } from "../../helpers/data.js";
-import { formatBackupDate, logBackup } from "../../services/control/database.js";
+import { backupDBOnce, formatBackupDate, logBackup } from "../../services/control/database.js";
 import { successMessage } from "../../helpers/ErrorMessages.js";
 import { myIniFileUse } from "../../helpers/data.js";
 
@@ -34,4 +34,10 @@ export function retrieveBackup(req,res,next){
 export function getView(req,res,next){
     let databaseDir = fs.readdirSync(backupsPath).reverse();
     res.render("Admin/DatabaseControl.ejs",{data:JSON.stringify(databaseDir),formatDate:formatBackupDate})
+}
+
+
+export async function backupDB(req,res,next){
+    backupDBOnce();
+    res.status(successMessage.code).send(successMessage.message);
 }

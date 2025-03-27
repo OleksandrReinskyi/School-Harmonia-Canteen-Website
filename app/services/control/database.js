@@ -37,7 +37,7 @@ export function formatBackupDate(timestapm){
  * Sets up regular backuping of database;
  */
 export function setUpDBBackuping(){
-    const time = "10 9 * * *"; // min hour day month weekday
+    const time = "15 9 * * *"; // min hour day month weekday
     schedule.scheduleJob(time,backupDBOnce)
 }
 
