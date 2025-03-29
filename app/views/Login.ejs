@@ -1,14 +1,19 @@
-<main>
-    <form action="/login" method="post">
-        <label>
-            Ім'я
-            <input type="text" required name="userName" id="inputName">
-        </label>
-        <label for="">
-            Пароль
-            <input type="password" required name="userPassword" id="inputPassword">
-        </label>
-        <button type="submit" id="submit">Ввійти</button>
-    </form>
-</main>
+<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/login.css"]})%>
+
+<body>
+    <main>
+        <form action="/login" method="post">
+            <label>
+                Ім'я
+                <input type="text" required name="userName" id="inputName">
+            </label>
+            <label for="">
+                Пароль
+                <input type="password" required name="userPassword" id="inputPassword">
+            </label>
+            <button type="submit" id="submit">Ввійти</button>
+        </form>
+    </main>
+
+</body>
 <script type="module" src="JS/Login.js"></script>

@@ -1,0 +1,35 @@
+@use "../null";
+@use "../variables" as *; // can use variables without reference to _variables
+
+main{
+    height: 100vh;
+    form{
+        background-color: $blocksBg;
+        display: flex;
+        flex-direction: column;
+
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+        height: 100%;
+        width: 100%;
+
+        label{
+            display: flex;
+            width: 50%;
+            justify-content:space-between ;
+
+            
+        }
+        *{
+            margin:0px 0px 1.2rem 0px;
+        }
+        input{
+            width: 50%;
+
+            background-color: #000
+        }
+    }
+    @include contentWrapper();
+
+}

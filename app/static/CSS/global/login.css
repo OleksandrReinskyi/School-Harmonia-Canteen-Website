@@ -1,0 +1,120 @@
+@charset "UTF-8";
+/*Обнуление*/
+* {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+*, *:before, *:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:focus, :active {
+  outline: none;
+}
+
+a:focus, a:active {
+  outline: none;
+}
+
+nav, footer, header, aside {
+  display: block;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-size: 100%;
+  font-family: "Roboto";
+  line-height: 1;
+  font-size: 16px;
+  -ms-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  background-color: "#F1E3D3";
+}
+
+input, button, textarea {
+  font-family: inherit;
+}
+
+input::-ms-clear {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+a, a:visited {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+ul li {
+  list-style: none;
+}
+
+img {
+  vertical-align: top;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/*--------------------*/
+main {
+  height: 100vh;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+main form {
+  background-color: "#de0a26";
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+main form label {
+  display: flex;
+  width: 50%;
+  justify-content: space-between;
+}
+main form * {
+  margin: 0px 0px 1.2rem 0px;
+}
+main form input {
+  width: 50%;
+  background-color: #000;
+}
+@media screen and (min-width: 1024px) {
+  main {
+    max-width: 900px;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  main {
+    max-width: 900px;
+  }
+}
+@media screen and (max-width: 767px) {
+  main {
+    max-width: 600px;
+  }
+}
