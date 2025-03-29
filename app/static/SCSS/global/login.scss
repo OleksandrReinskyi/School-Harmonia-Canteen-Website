@@ -2,34 +2,74 @@
 @use "../variables" as *; // can use variables without reference to _variables
 
 main{
-    height: 100vh;
+    height: 100%;
+
     form{
         background-color: $blocksBg;
+
+
+        border: 2px $blocksBorders solid ;
+        box-shadow: 2px 0px 20px $blocksBg;
+
+
         display: flex;
         flex-direction: column;
-
         justify-content: center;
-        justify-items: center;
+        align-content: center;
         align-items: center;
-        height: 100%;
+        height: 50vh;
         width: 100%;
+        margin: 7rem 0px 0px 0px ;
+        padding: 2rem 0;
 
-        label{
+        .form__block{
+            min-width: 50%;
+            max-width: 70%;
             display: flex;
-            width: 50%;
-            justify-content:space-between ;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0px 0px 1.5rem 0px;
+            label{
+
+                min-width: 30%;
+            }
+
+            button{
+                width: 100%;
+                padding: 0.2rem 0.1rem;
+            }
 
             
         }
-        *{
-            margin:0px 0px 1.2rem 0px;
-        }
-        input{
-            width: 50%;
 
-            background-color: #000
+        input{
+            padding: 0.7rem 0.5rem ;
+
+            background-color: $blocksBg;
+            border: 2px solid #000;
+            height:100%;
+            width: 70%;
+            
         }
+
     }
     @include contentWrapper();
+    @media screen and (max-width:767px) {
+        form{
+            .form__block{
+                width: 80%;
+                label{
+                    display: none;
+                }
+                input{
+                    width: 100%;
+                }
+                button{
+                    width: 100%;
+                }
+            }   
+        }
 
+    }
 }

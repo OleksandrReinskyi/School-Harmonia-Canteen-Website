@@ -2,16 +2,27 @@
 
 <body>
     <main>
+        
         <form action="/login" method="post">
-            <label>
-                Ім'я
-                <input type="text" required name="userName" id="inputName">
-            </label>
-            <label for="">
-                Пароль
-                <input type="password" required name="userPassword" id="inputPassword">
-            </label>
-            <button type="submit" id="submit">Ввійти</button>
+
+                        <div class="form__block">
+                            <label for="inputName">Ім'я</label>
+                            <input type="text" required name="userName" id="inputName" placeholder="Введіть ім'я...">
+                        </div>
+
+                        <div class="form__block">
+                            <label for="userPassowrd">Пароль: </label>
+                            <input type="password" required name="userPassword" id="inputPassword" placeholder="Введіть пароль...">
+                        </div>
+                        <div class="form__block">
+                            <button type="submit" id="submit">Ввійти</button>
+                        </div>
+
+
+            </table>
+           
+                
+
         </form>
     </main>
 

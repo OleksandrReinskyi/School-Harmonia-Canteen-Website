@@ -1,25 +1,29 @@
-$standartFontSize: 16px; 
+$standartFontSize: 17px; 
+$smallFontSize:15px;
+$largeFontSize:18px;
 $FontFamily: "Roboto";
 
-$bodyBg: "#F1E3D3";
-$footHeadBg: "#E07A5F";
-$blocksBg:"#de0a26";
-$buttonBg:"";
+$bodyBg: #F1E3D3;
+$footHeadBg: #E07A5F;
+$blocksBg:#f1b592;
+$buttonBg:#10e9c5;
+$blocksBorders:#a0500f;
 
 @mixin contentWrapper(){
     margin: 0 auto;
     padding: 0 2rem;
+    
     @media screen and (min-width:1024px){
-        max-width: 900px;
+        max-width: 1000px;
 
     }
     @media screen and (min-width:768px) and (max-width:1023px){
-        max-width: 900px;
-
+        max-width: 700px;
+    
     }
 
     @media screen and (max-width:767px) {
-        max-width: 600px;
+        max-width: 500px;
     }
     
 }
