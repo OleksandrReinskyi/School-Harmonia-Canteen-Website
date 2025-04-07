@@ -1,5 +1,6 @@
+<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/home.css","CSS/global/globals.css"]})%>
+<body>
 <%- include("partials/Header.ejs")%>
-<link rel="stylesheet" href="CSS/home.css">
 <main>
     <section id="calendar">
         <div id="controls">
@@ -54,4 +55,7 @@
     <% } %>
     <script defer type="module" src="JS/RenderHome.js"></script>
 </main>
+<%- include("partials/Footer.ejs")%>
 
+</body>
+ 

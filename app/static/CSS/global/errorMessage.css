@@ -1,0 +1,25 @@
+#errorMessage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+#errorMessage #errorBody {
+  position: relative;
+  padding: 1rem 2rem;
+  background-color: #bd2020;
+  border: 2px solid #f04646;
+  margin: 1rem auto 0px auto;
+  width: 50%;
+}
+#errorMessage #errorBody button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 0.5rem;
+}
+@media screen and (max-width: 767px) {
+  #errorMessage #errorBody {
+    width: 90%;
+  }
+}

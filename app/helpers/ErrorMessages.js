@@ -69,23 +69,26 @@ export function handleErrors(err,document){
         console.error(err);
         error = scriptError(err);
     }
-    document.querySelector("#errorPlace")?.remove();
+    document.querySelector("#errorMessage")?.remove();
 
-    let place = document.createElement("div");
-    place.setAttribute("id","errorPlace")
+    let placeWrapper = document.createElement("div");
+    placeWrapper.setAttribute("id","errorMessage")
+
+    let body = document.createElement("div");
+    body.setAttribute("id","errorBody")
 
     let text = document.createElement("p");
     text.innerHTML = error.replace(/\n/g,"<br>");;
-    place.appendChild(text);
+    body.appendChild(text);
 
     let button = document.createElement("button");
-    button.innerText = "Закрити";
+    button.innerText = "X";
     button.addEventListener("click",(event)=>{
-        place.remove()
+        placeWrapper.remove()
     })
-    place.appendChild(button)
-
-    document.querySelector("main").insertAdjacentElement("beforebegin",place)
+    body.appendChild(button)
+    placeWrapper.appendChild(body);
+    document.querySelector("main").insertAdjacentElement("beforebegin",placeWrapper)
 }
 
 

@@ -1,4 +1,28 @@
 @charset "UTF-8";
+main form .form__block button {
+  padding: 0.5rem 0.1rem;
+  border: 1.5px solid #607188;
+  background-color: #dddddd;
+  transition: all 0.5s ease;
+}
+@media (hover: hover) {
+  main form .form__block button:hover {
+    background-color: #2f3843;
+    color: #dddddd;
+  }
+}
+
+main form input {
+  color: #dddddd;
+  padding: 0.7rem 0.5rem;
+  background-color: #2f3843;
+  border: 2px solid #607188;
+  transition: all 0.5s ease;
+}
+main form input:focus {
+  border-color: #dddddd;
+}
+
 /*Обнуление*/
 * {
   padding: 0;
@@ -33,21 +57,22 @@ html, body {
   -ms-text-size-adjust: 100%;
   -moz-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  background-color: #F1E3D3;
+  background-color: #d4d9d5;
+  color: #dddddd;
 }
 
 @media screen and (min-width: 1024px) {
-  body, button {
+  body, button, input, a, li {
     font-size: 18px;
   }
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
-  body, button {
+  body, button, input, a, li {
     font-size: 17px;
   }
 }
 @media screen and (max-width: 767px) {
-  body, button {
+  body, button, input, a, li {
     font-size: 15px;
   }
 }
@@ -93,13 +118,15 @@ h1, h2, h3, h4, h5, h6 {
 /*--------------------*/
 main {
   height: 100%;
+  padding-top: 8rem;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
 }
 main form {
-  background-color: #f1b592;
-  border: 2px #a0500f solid;
-  box-shadow: 2px 0px 20px #f1b592;
+  background-color: #2f3843;
+  border: 2px #202a30 solid;
+  box-shadow: 2px 0px 20px #2f3843;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -107,7 +134,6 @@ main form {
   align-items: center;
   height: 50vh;
   width: 100%;
-  margin: 7rem 0px 0px 0px;
   padding: 2rem 0;
 }
 main form .form__block {
@@ -124,12 +150,8 @@ main form .form__block label {
 }
 main form .form__block button {
   width: 100%;
-  padding: 0.2rem 0.1rem;
 }
 main form input {
-  padding: 0.7rem 0.5rem;
-  background-color: #f1b592;
-  border: 2px solid #000;
   height: 100%;
   width: 70%;
 }

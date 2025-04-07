@@ -1,16 +1,25 @@
 <header>
     <ul id="header__list">
-        <li><a href="/profile" class="header__link">Profile</a></li>
-        <li><a href="/home" class="header__link">Home</a></li>
-        <li><a href="/logout" id="logout">Logout</a></li>
+        <li><a href="/profile" class="header__item">Profile</a></li>
+        <li><a href="/home" class="header__item">Home</a></li>
+        <li><a href="/logout" class="header__item" id="logout">Logout</a></li>
         <% if (info.access["canExport"]) {%>
             <li><a href="/export" id="export">Export</a></li>
         <% }%>
-        <% if (info.access["canControlUsers"]) {%>
-            <li><a href="/control/users" id="usersControl">usersControl</a></li>
+
+        <% if (info.access["canControlUsers"] || info.access["canControlDB"]) {%>
+            <li class="header__item" id="header__list">
+                <ul>
+                    <% if (info.access["canControlUsers"]) {%>
+                        <li><a href="/control/users" id="usersControl">usersControl</a></li>
+                    <% }%>
+                    <% if (info.access["canControlDB"]) {%>
+                        <li><a href="/control/database" id="databaseControl">databaseControl</a></li>
+                    <% }%>
+                </ul>
+            </li>
         <% }%>
-        <% if (info.access["canControlDB"]) {%>
-            <li><a href="/control/database" id="databaseControl">databaseControl</a></li>
-        <% }%>
+
+       
     </ul>
 </header>

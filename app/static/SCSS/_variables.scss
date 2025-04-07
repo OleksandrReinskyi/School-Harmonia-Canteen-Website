@@ -3,31 +3,72 @@ $smallFontSize:15px;
 $largeFontSize:18px;
 $FontFamily: "Roboto";
 
-$bodyBg: #F1E3D3;
-$footHeadBg: #E07A5F;
-$blocksBg:#f1b592;
-$buttonBg:#10e9c5;
-$blocksBorders:#a0500f;
+$bodyBg: #d4d9d5;
+$footHeadBg: #124e65;
+
+$blocksBg:#2f3843;
+$blocksBorders:#202a30;
+
+$elemBorders: #607188;
+
+$textColor:#dddddd;
+$buttonBg:#748d92;
+
+$deleteBorder:#f04646;
+$deleteBg:#bd2020;
+
+
+$pcScreenSize:1024px;
+$tabletScreenSize:768px;
 
 @mixin contentWrapper(){
     margin: 0 auto;
-    padding: 0 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
     
-    @media screen and (min-width:1024px){
+    @media screen and (min-width:$pcScreenSize){
         max-width: 1000px;
 
     }
-    @media screen and (min-width:768px) and (max-width:1023px){
+    @media screen and (min-width:$tabletScreenSize) and (max-width:($pcScreenSize - 1px)){
         max-width: 700px;
     
     }
 
-    @media screen and (max-width:767px) {
+    @media screen and (max-width:($tabletScreenSize - 1px)) {
         max-width: 500px;
     }
     
 }
 
-%standardElem{
-    
+%normalButton{
+    padding: 0.5rem 0.1rem;
+    border: 1.5px solid $elemBorders;
+    background-color: $textColor;
+    @media (hover: hover) {
+        &:hover{
+            background-color: $blocksBg;
+            color:$textColor
+        }
+    }
+    transition: all 0.5s ease;
+}
+
+%deleteButton{}
+
+%addButton{
+    background-color: $buttonBg;
+}
+
+
+
+%normalInput{
+    color: $textColor;
+    padding: 0.7rem 0.5rem ;
+    background-color: $blocksBg;
+    border: 2px solid $elemBorders;
+    &:focus{
+        border-color: $textColor;
+    }
+        transition: all 0.5s ease;
 }

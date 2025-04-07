@@ -1,0 +1,34 @@
+@use "../variables" as *;
+
+#errorMessage{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+
+    #errorBody{
+        position: relative;
+        padding: 1rem 2rem;
+        background-color: $deleteBg;
+        border: 2px solid $deleteBorder;
+
+        margin: 1rem auto 0px auto;
+        width: 50%;
+
+        button{
+            position: absolute;
+            top: 5px;
+            right: 5px;
+
+            padding: 0.5rem;
+        }
+        @media screen and (max-width:($tabletScreenSize - 1px) ) {
+            &{
+                width: 90%;
+            }
+
+        }
+    }
+}

@@ -1,4 +1,5 @@
-<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/login.css"]})%>
+<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/login.css","CSS/global/errorMessage.css"]})%>
+
 
 <body>
     <main>
@@ -6,8 +7,8 @@
         <form action="/login" method="post">
 
                         <div class="form__block">
-                            <label for="inputName">Ім'я</label>
-                            <input type="text" required name="userName" id="inputName" placeholder="Введіть ім'я...">
+                            <label for="inputName">Логін: </label>
+                            <input type="text" required name="userName" id="inputName" placeholder="Введіть логін...">
                         </div>
 
                         <div class="form__block">
@@ -15,7 +16,7 @@
                             <input type="password" required name="userPassword" id="inputPassword" placeholder="Введіть пароль...">
                         </div>
                         <div class="form__block">
-                            <button type="submit" id="submit">Ввійти</button>
+                            <button type="submit" id="submit">Увійти</button>
                         </div>
 
 
