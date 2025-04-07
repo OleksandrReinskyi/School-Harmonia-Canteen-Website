@@ -4,19 +4,21 @@ $largeFontSize:18px;
 $FontFamily: "Roboto";
 
 $bodyBg: #d4d9d5;
-$footHeadBg: #124e65;
+$footHeadBg: #003459 ;
 
-$blocksBg:#2f3843;
-$blocksBorders:#202a30;
+$blocksBg:#003459 ;
+$blocksBorders:#00171f ;
 
-$elemBorders: #607188;
 
-$textColor:#dddddd;
-$buttonBg:#748d92;
+
+$elemBorders: #00a8e8;
+
+$textColor:#fff;
+$buttonBg:#007ea7 ;
 
 $deleteBorder:#f04646;
 $deleteBg:#bd2020;
-
+ 
 
 $pcScreenSize:1024px;
 $tabletScreenSize:768px;
@@ -71,4 +73,26 @@ $tabletScreenSize:768px;
         border-color: $textColor;
     }
         transition: all 0.5s ease;
+}
+
+
+@mixin hover__underline($bgColor, $defaultOpacity:0){
+    &::before{
+        transition: all 0.2s ease ;
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        opacity: $defaultOpacity;
+        background-color:$bgColor;
+    }
+    @media (hover: hover) {
+        &:hover{
+            &::before{
+               opacity: 100%; 
+            }
+        }
+    }
 }

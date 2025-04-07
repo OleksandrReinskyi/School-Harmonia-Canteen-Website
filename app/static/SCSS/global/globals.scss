@@ -13,10 +13,83 @@ header{
     top: 0;
     left: 0;
     width: 100%;
-    height: 100px;
-
+    padding: 2rem 0.5rem;
     background-color: $footHeadBg;
 
+    ul{
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        width: 100%;
+        *{
+            margin: 0 0.5rem;
+        }
+        #logout__item{
+
+            margin-left: auto;
+            background-color: $deleteBorder;
+            padding: 0.3rem 0.1rem;
+        }
+        .header__item{
+            color: $textColor;
+            position: relative;
+            
+            @include hover__underline($textColor);
+            
+            
+        }
+
+        #header__list{
+            position: relative;
+            &:hover {
+                #list__links{
+                    opacity: 100%;
+                    pointer-events: all;
+                }
+            }
+            #list__title{
+                cursor: pointer;
+                
+                
+            }
+            #list__links{
+
+
+                position: absolute;
+                top:1.2rem;
+                left: 0;
+                inline-size: max-content;
+                padding: 1rem 0.2rem;
+
+                transition: all 0.3s ease;
+                transition-delay: 0.2s;
+                opacity: 0;
+                pointer-events: none;
+
+                align-items: start;
+                display: flex;
+                flex-direction: column;
+
+                background-color: $bodyBg;
+                border: 2px $blocksBorders solid;
+
+                &>*:not(:last-child){
+                    margin-bottom: 1rem;
+                }
+                li{
+
+                    a{
+
+                        position: relative;
+                        color: $blocksBg;
+                        word-break: none;
+                        @include hover__underline($blocksBg);
+                    }
+                }
+            }
+        }
+    }
+    
 }
 
 main{

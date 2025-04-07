@@ -1,25 +1,26 @@
 <header>
     <ul id="header__list">
-        <li><a href="/profile" class="header__item">Profile</a></li>
-        <li><a href="/home" class="header__item">Home</a></li>
-        <li><a href="/logout" class="header__item" id="logout">Logout</a></li>
+        <li><a href="/profile" class="header__item">Профіль</a></li>
+        <li><a href="/home" class="header__item">Головна</a></li>
+
         <% if (info.access["canExport"]) {%>
-            <li><a href="/export" id="export">Export</a></li>
+            <li><a class="header__item" href="/export" id="export">Експорт</a></li>
         <% }%>
 
         <% if (info.access["canControlUsers"] || info.access["canControlDB"]) {%>
-            <li class="header__item" id="header__list">
-                <ul>
+            <li id="header__list">
+                <div id="list__title">Керування:</div>
+                <ul id="list__links">
                     <% if (info.access["canControlUsers"]) {%>
-                        <li><a href="/control/users" id="usersControl">usersControl</a></li>
+                        <li><a href="/control/users" id="usersControl">Учнями</a></li>
                     <% }%>
                     <% if (info.access["canControlDB"]) {%>
-                        <li><a href="/control/database" id="databaseControl">databaseControl</a></li>
+                        <li><a href="/control/database" id="databaseControl">Базою даних</a></li>
                     <% }%>
                 </ul>
             </li>
         <% }%>
 
-       
+        <li id="logout__item"><a href="/logout" class="header__item" id="logout">Вийти</a></li>
     </ul>
 </header>

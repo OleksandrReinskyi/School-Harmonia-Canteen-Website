@@ -34,7 +34,7 @@ html, body {
   -moz-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   background-color: #d4d9d5;
-  color: #dddddd;
+  color: #fff;
 }
 
 @media screen and (min-width: 1024px) {
@@ -130,8 +130,92 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100px;
-  background-color: #124e65;
+  padding: 2rem 0.5rem;
+  background-color: #003459;
+}
+header ul {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+}
+header ul * {
+  margin: 0 0.5rem;
+}
+header ul #logout__item {
+  margin-left: auto;
+  background-color: #f04646;
+  padding: 0.3rem 0.1rem;
+}
+header ul .header__item {
+  color: #fff;
+  position: relative;
+}
+header ul .header__item::before {
+  transition: all 0.2s ease;
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  opacity: 0;
+  background-color: #fff;
+}
+@media (hover: hover) {
+  header ul .header__item:hover::before {
+    opacity: 100%;
+  }
+}
+header ul #header__list {
+  position: relative;
+}
+header ul #header__list:hover #list__links {
+  opacity: 100%;
+  pointer-events: all;
+}
+header ul #header__list #list__title {
+  cursor: pointer;
+}
+header ul #header__list #list__links {
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  inline-size: max-content;
+  padding: 1rem 0.2rem;
+  transition: all 0.3s ease;
+  transition-delay: 0.2s;
+  opacity: 0;
+  pointer-events: none;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  background-color: #d4d9d5;
+  border: 2px #00171f solid;
+}
+header ul #header__list #list__links > *:not(:last-child) {
+  margin-bottom: 1rem;
+}
+header ul #header__list #list__links li a {
+  position: relative;
+  color: #003459;
+  word-break: none;
+}
+header ul #header__list #list__links li a::before {
+  transition: all 0.2s ease;
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  opacity: 0;
+  background-color: #003459;
+}
+@media (hover: hover) {
+  header ul #header__list #list__links li a:hover::before {
+    opacity: 100%;
+  }
 }
 
 main {
@@ -158,5 +242,5 @@ main {
 
 footer {
   width: 100%;
-  background-color: #124e65;
+  background-color: #003459;
 }
