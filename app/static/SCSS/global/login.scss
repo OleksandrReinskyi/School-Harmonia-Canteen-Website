@@ -55,9 +55,16 @@ main{
     }
     @include contentWrapper();
     @media screen and (max-width:($tabletScreenSize - 1px) ) { // for phones 
+        &{
+            padding:0px;
+            width: 100vw ;
+            max-width: 100vw;
+        }
         form{
+            height: 100%;
+            width: 100%;
             .form__block{
-                width: 80%;
+                min-width: 80%;
                 label{
                     display: none;
                 }

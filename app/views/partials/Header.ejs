@@ -1,26 +1,31 @@
-<header>
-    <ul id="header__list">
-        <li><a href="/profile" class="header__item">Профіль</a></li>
-        <li><a href="/home" class="header__item">Головна</a></li>
+<header id="header">
+    <ul id="header__menu">
+        <li class="header__item"><a href="/profile" class="header__link">Профіль</a></li>
+        <li class="header__item"><a href="/home" class="header__link">Головна</a></li>
 
         <% if (info.access["canExport"]) {%>
-            <li><a class="header__item" href="/export" id="export">Експорт</a></li>
+            <li class="header__item"><a class="header__link" href="/export" id="export">Експорт</a></li>
         <% }%>
 
         <% if (info.access["canControlUsers"] || info.access["canControlDB"]) {%>
-            <li id="header__list">
-                <div id="list__title">Керування:</div>
+            <li id="header__list"  >
+                <div id="list__title" class="header__item" data-dropDownTarget="#header__list">
+                    <div id="title__text" data-dropDownTarget="#header__list">Керування</div>
+                    <span id="title__icon" data-dropDownTarget="#header__list">></span>
+                </div>
                 <ul id="list__links">
                     <% if (info.access["canControlUsers"]) {%>
-                        <li><a href="/control/users" id="usersControl">Учнями</a></li>
+                        <li><a href="/control/users" id="usersControl" class="header__link">Учнями</a></li>
                     <% }%>
                     <% if (info.access["canControlDB"]) {%>
-                        <li><a href="/control/database" id="databaseControl">Базою даних</a></li>
+                        <li><a href="/control/database" id="databaseControl" class="header__link">Базою даних</a></li>
                     <% }%>
                 </ul>
+
             </li>
         <% }%>
 
-        <li id="logout__item"><a href="/logout" class="header__item" id="logout">Вийти</a></li>
+        <li id="logout__item" class="header__item"><a href="/logout" class="header__link" id="logout">Вийти</a></li>
     </ul>
+    <div id="header__burger" data-dropDownTarget="#header"><span></span></div>
 </header>

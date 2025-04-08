@@ -3,5 +3,6 @@
  */
 
 export async function logout(req,res,next) {
+
     res.cookie("token","").redirect("/login"); 
 }

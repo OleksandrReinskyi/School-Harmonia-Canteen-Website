@@ -33,7 +33,7 @@ html, body {
   -ms-text-size-adjust: 100%;
   -moz-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-  background-color: #d4d9d5;
+  background-color: #fff;
   color: #fff;
 }
 
@@ -49,7 +49,7 @@ html, body {
 }
 @media screen and (max-width: 767px) {
   body, button, input, a, li {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
@@ -129,9 +129,11 @@ header {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  padding: 2rem 0.5rem;
+  width: 100vw;
+  padding: 1.5rem 1.5rem;
   background-color: #003459;
+  display: flex;
+  justify-content: end;
 }
 header ul {
   display: flex;
@@ -139,19 +141,19 @@ header ul {
   flex-direction: row;
   width: 100%;
 }
-header ul * {
-  margin: 0 0.5rem;
+header ul .header__item:not(:last-child) {
+  margin: 0 2rem 0 0;
 }
 header ul #logout__item {
   margin-left: auto;
   background-color: #f04646;
-  padding: 0.3rem 0.1rem;
+  padding: 0.3rem 0.3rem;
 }
-header ul .header__item {
+header ul .header__link {
   color: #fff;
   position: relative;
 }
-header ul .header__item::before {
+header ul .header__link::before {
   transition: all 0.2s ease;
   content: "";
   position: absolute;
@@ -163,24 +165,23 @@ header ul .header__item::before {
   background-color: #fff;
 }
 @media (hover: hover) {
-  header ul .header__item:hover::before {
+  header ul .header__link:hover::before {
     opacity: 100%;
   }
 }
 header ul #header__list {
   position: relative;
 }
-header ul #header__list:hover #list__links {
-  opacity: 100%;
-  pointer-events: all;
+@media (hover: hover) {
+  header ul #header__list:hover #list__links {
+    opacity: 100%;
+    pointer-events: all;
+  }
 }
 header ul #header__list #list__title {
   cursor: pointer;
 }
 header ul #header__list #list__links {
-  position: absolute;
-  top: 1.2rem;
-  left: 0;
   inline-size: max-content;
   padding: 1rem 0.2rem;
   transition: all 0.3s ease;
@@ -190,8 +191,15 @@ header ul #header__list #list__links {
   align-items: start;
   display: flex;
   flex-direction: column;
-  background-color: #d4d9d5;
+  background-color: #fff;
   border: 2px #00171f solid;
+}
+@media screen and (min-width: 1024px) {
+  header ul #header__list #list__links {
+    position: absolute;
+    top: 1.2rem;
+    left: 0;
+  }
 }
 header ul #header__list #list__links > *:not(:last-child) {
   margin-bottom: 1rem;
@@ -215,6 +223,127 @@ header ul #header__list #list__links li a::before {
 @media (hover: hover) {
   header ul #header__list #list__links li a:hover::before {
     opacity: 100%;
+  }
+}
+header ul #header__list #title__icon {
+  display: none;
+}
+header #header__burger {
+  position: relative;
+  display: none;
+  width: 40px;
+  height: 2rem;
+}
+header #header__burger::before, header #header__burger::after, header #header__burger span {
+  content: "";
+  width: 100%;
+  height: 3px;
+  background-color: #fff;
+  position: absolute;
+  left: 0;
+  transition: all 0.3s ease;
+}
+header #header__burger::before {
+  top: 0;
+}
+header #header__burger::after {
+  bottom: 0;
+}
+header #header__burger span {
+  top: 45%;
+}
+@media screen and (max-width: 1023px) {
+  header.active ul {
+    left: 0;
+  }
+  header.active #header__burger::before {
+    opacity: 0;
+  }
+  header.active #header__burger::after {
+    top: 50%;
+    transform: rotate(45deg);
+  }
+  header.active #header__burger span {
+    top: 50%;
+    transform: rotate(-45deg);
+  }
+  header ul {
+    transition: all 0.5s ease;
+    flex-direction: column;
+    position: absolute;
+    align-items: start;
+    align-content: center;
+    top: 0;
+    left: -100%;
+    width: 30vw;
+    height: 100vh;
+    padding: 5rem 0 0 0;
+    background-color: #003459;
+  }
+  header ul .header__link {
+    display: inline-block;
+    font-size: 22px;
+    width: 100%;
+    height: 100%;
+    padding-left: 0.5rem;
+    display: flex;
+    align-items: center;
+  }
+  header ul .header__item {
+    margin: 0;
+  }
+  header ul li {
+    margin: 0;
+    border-top: 1px solid #fff;
+    width: 100%;
+    height: 4rem;
+  }
+  header ul #logout__item {
+    margin: 0;
+    align-self: center;
+  }
+  header ul #header__list {
+    height: auto;
+    overflow: hidden;
+    height: 4rem;
+  }
+  header ul #header__list.active {
+    height: auto;
+  }
+  header ul #header__list.active #title__icon {
+    transform: rotate(90deg);
+  }
+  header ul #header__list #list__title {
+    display: flex;
+    flex-direction: row;
+    height: 4rem;
+    align-items: center;
+  }
+  header ul #header__list #list__title > * {
+    margin-left: 0.5rem;
+    font-size: 22px;
+  }
+  header ul #header__list #title__icon {
+    transition: all 0.3s ease;
+    display: inline;
+  }
+  header ul #header__list #list__links {
+    position: relative;
+    top: 0;
+    left: 0;
+    height: auto;
+    opacity: 100%;
+    pointer-events: all;
+    width: 100%;
+  }
+  header #header__burger {
+    display: inline-block;
+    z-index: 2;
+  }
+}
+@media screen and (max-width: 767px) {
+  header ul {
+    width: 100vw;
   }
 }
 

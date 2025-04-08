@@ -5,5 +5,6 @@ import pool from "../api/connectDB.js"
  * @returns {undefined}
  */
 export async function getView(req,res,next){
+
     res.status(200).render("Home.ejs")
 }

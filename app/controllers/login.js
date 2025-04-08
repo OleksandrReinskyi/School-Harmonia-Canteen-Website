@@ -55,8 +55,9 @@ export async function login(req,res) {
                 res.cookie("token",token,{
                     httpOnly:true,
                     sameSite:"Strict",
-                    secure:true
+                    secure:false
                 });
+
                 res.status(200).send(successMessage)
         });
     }else{
