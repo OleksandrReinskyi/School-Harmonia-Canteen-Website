@@ -39,29 +39,22 @@ html, body {
 
 /*Adaptive text*/
 @media screen and (min-width: 1024px) {
-  body, button, input, a, li {
-    font-size: 18px;
+  :root {
+    font-size: 20px;
   }
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
-  body, button, input, a, li {
-    font-size: 17px;
+  :root {
+    font-size: 18px;
   }
 }
 @media screen and (max-width: 767px) {
-  body, button, input, a, li {
+  :root {
     font-size: 17px;
   }
 }
 
 /* Padding space for header + footer always at the bottom*/
-body {
-  padding-top: 100px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 input, button, textarea {
   font-family: inherit;
 }
@@ -101,6 +94,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /*--------------------*/
+button, input, a, li, div, label {
+  font-size: 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
 #errorMessage {
   position: fixed;
   top: 0;
@@ -128,6 +133,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /*------ Local Variables -------*/
+body {
+  padding-top: 5.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: space-between;
+}
+
+#errorMessage {
+  margin-top: 4.7rem;
+}
+
 /*Shadow effect when opening header*/
 #header__shadow {
   position: absolute;
@@ -136,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 100%;
   width: 100%;
   background-color: #000;
-  pointer-events: all;
+  pointer-events: none;
   opacity: 0;
   transition: all 0.5s ease;
 }
@@ -146,7 +162,7 @@ header {
   top: 0;
   left: 0;
   width: 100vw;
-  padding: 1.5rem 1.5rem;
+  padding: 1.5rem;
   background-color: #003459;
   display: flex;
   justify-content: end;
@@ -296,13 +312,13 @@ header #header__burger span {
     top: 0;
     left: -100%;
     width: 30vw;
-    height: 100vh;
+    min-height: 100vh;
     padding: 4.7rem 0 0 0;
     background-color: #003459;
   }
   header ul .header__link {
     display: inline-block;
-    font-size: 22px;
+    font-size: 1.5rem;
     width: 100%;
     height: 100%;
     padding-left: 0.5rem;
@@ -318,16 +334,9 @@ header #header__burger span {
     width: 100%;
     height: 4rem;
   }
-  header ul #logout__item {
-    margin: 0;
-    align-self: center;
-  }
   header ul #header__list {
     height: auto;
     overflow: hidden;
-  }
-  header ul #header__list.active #title__icon {
-    transform: rotate(90deg);
   }
   header ul #header__list #list__title {
     display: flex;
@@ -337,21 +346,36 @@ header #header__burger span {
   }
   header ul #header__list #list__title > * {
     margin-left: 0.5rem;
-    font-size: 22px;
+    font-size: 1.5rem;
   }
   header ul #header__list #title__icon {
     transition: all 0.3s ease;
     display: inline;
   }
+  header ul #header__list #title__icon.active {
+    transform: rotate(90deg);
+  }
   header ul #header__list #list__links {
     position: relative;
     top: 0;
     left: 0;
-    height: 0px;
+    padding: 0;
     opacity: 100%;
     pointer-events: all;
     width: 100%;
     border: none;
+    max-height: 0;
+    min-height: 0;
+  }
+  header ul #header__list #list__links li {
+    min-height: 4rem;
+    margin: 0 0px 0px 1.5rem !important;
+  }
+  header ul #header__list #list__links li a {
+    padding: 0;
+  }
+  header ul #header__list #list__links li:not(:first-child) {
+    border-top: 1px #003459 solid;
   }
   header #header__burger {
     display: inline-block;
@@ -367,6 +391,7 @@ header #header__burger span {
 @media screen and (max-width: 1023px) {
   #header__shadow.active {
     opacity: 50%;
+    pointer-events: all;
   }
 }
 main {
@@ -382,7 +407,7 @@ main {
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   main {
-    max-width: 700px;
+    max-width: 1000px;
   }
 }
 @media screen and (max-width: 767px) {
@@ -394,4 +419,47 @@ main {
 footer {
   width: 100%;
   background-color: #003459;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+footer #info__contact {
+  margin-bottom: 2rem;
+}
+footer #info__contact #contact__title {
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+footer #info__contact #contact__title::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0px;
+  width: 100%;
+  height: 3px;
+  background-color: #00a8e8;
+}
+footer #info__contact #contact__items {
+  margin-left: 1rem;
+}
+footer #info__contact #contact__items .contact__item {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+footer #info__contact #contact__items .contact__item:before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 35%;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 100%;
+  background-color: #00a8e8;
+}
+footer #info__copyright {
+  text-align: center;
+  font-weight: bold;
+  padding: 1rem 0.5rem;
+  margin: 0rem -1.5rem;
+  color: #003459;
+  background-color: #00a8e8;
 }

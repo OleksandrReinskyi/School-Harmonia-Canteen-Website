@@ -9,9 +9,9 @@
 
         <% if (info.access["canControlUsers"] || info.access["canControlDB"]) {%>
             <li id="header__list">
-                <div id="list__title" class="header__item" data-toggleTarget="#header__list" >
-                    <div id="title__text" data-toggleTarget="#header__list">Керування</div>
-                    <span id="title__icon" data-toggleTarget="#header__list" >></span>
+                <div id="list__title" class="header__item" data-toggleTarget="#list__links,#title__icon" >
+                    <div id="title__text" data-toggleTarget="#list__links,#title__icon">Керування</div>
+                    <span id="title__icon" data-toggleTarget="#list__links,#title__icon" >></span>
                 </div>
                 <ul id="list__links" data-isDropDown="true">
                     <% if (info.access["canControlUsers"]) {%>
@@ -27,7 +27,7 @@
 
         <li id="logout__item" class="header__item"><a href="/logout" class="header__link" id="logout">Вийти</a></li>
     </ul>
-    <div id="header__burger" data-toggleTarget="#header,#header__shadow"><span></span></div>
+    <div id="header__burger" data-toggleTarget="#header,#header__shadow"><span data-toggleTarget="#header,#header__shadow"></span></div>
 
 </header>
 <div id="header__shadow"></div>

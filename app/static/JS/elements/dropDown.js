@@ -1,42 +1,40 @@
+
 function handleToggleClick(elements){
     elements.split(",").forEach(element => {
         let elem = document.querySelector(element);
-        let isDropDown = elem.getAttribute("data-isdropdown");
-        let targetDropDown;
-
-        if(isDropDown){
-            targetDropDown = elem
-        }else{
-            targetDropDown = elem.querySelector("[data-isdropdown]")
-        }
-
-        if(targetDropDown){
-            console.log(targetDropDown)
-            targetDropDown.style.height = "auto";
-            let height = targetDropDown.offsetHeight;
-            targetDropDown.style.height = `${height}px`;
-        }
+        handleDropDown(elem);
         elem.classList.toggle("active");
     });
 
 
 }   
 
-function handleClickThrottle(){
-    let allowClick = true;
-    return function(event){
-        let target = event.target;
-        let dropTarget = target.getAttribute("data-toggleTarget")
-        if(dropTarget && allowClick){
-            handleToggleClick(dropTarget);
+function handleDropDown(elem){
+    let isDropDown = elem.getAttribute("data-isdropdown");
+    if(isDropDown){
+        if(elem.style.maxHeight == "0px" || elem.style.maxHeight == ""){
+            let height = 0;
+            Array.from(elem.children).forEach(item=>{
+                height+=item.offsetHeight;
+            })
+
+            elem.style.maxHeight = `${height}px`;
+        }else{
+            elem.style.maxHeight = "0px";
+            elem.style.minHeight = "0px";
         }
-        allowClick=false;
-        setTimeout((()=>{
-            allowClick=true;
-        }),500)
     }
 }
 
+
+
 document.addEventListener("DOMContentLoaded",(event)=>{
-    document.addEventListener("click",handleClickThrottle())
+    document.addEventListener("click",(event)=>{
+        let target = event.target;
+        let dropTarget = target.getAttribute("data-toggleTarget")
+        if(dropTarget){
+            handleToggleClick(dropTarget);
+        }
+    })
 })
+

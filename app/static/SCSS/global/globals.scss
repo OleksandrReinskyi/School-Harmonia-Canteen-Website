@@ -7,6 +7,18 @@
 $burgerHeight__HeaderPaddingTop:1.7rem; 
 $headerVerticalPadding:1.5rem;
 
+
+body{
+    padding-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+}
+
+#errorMessage{
+    margin-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
+}
+
 /*Shadow effect when opening header*/
 #header__shadow{
     position: absolute;
@@ -15,7 +27,7 @@ $headerVerticalPadding:1.5rem;
     height: 100%;
     width: 100%;
     background-color: #000;
-    pointer-events: all;
+    pointer-events: none;
     opacity: 0;
     transition: all 0.5s ease;
 
@@ -27,7 +39,7 @@ header{
     top: 0;
     left: 0;
     width: 100vw;
-    padding: $headerVerticalPadding 1.5rem;
+    padding: $headerVerticalPadding;
     background-color: $footHeadBg;
     display: flex;
     justify-content: end;
@@ -172,7 +184,7 @@ header{
             top: 0;
             left: -100%;
             width: 30vw;
-            height: 100vh;
+            min-height: 100vh;
             padding: ($burgerHeight__HeaderPaddingTop+2*$headerVerticalPadding) 0 0 0;
             background-color: $footHeadBg;
             .header__link{
@@ -194,18 +206,9 @@ header{
                 height: 4rem;
             }
 
-            #logout__item{
-                margin: 0;
-                align-self: center;
-            }
             #header__list{
                 height: auto;
                 overflow: hidden;
-                &.active{
-                    #title__icon{
-                        transform: rotate(90deg);
-                    }
-                }
                 #list__title{
                     display: flex;
                     flex-direction: row;
@@ -219,16 +222,34 @@ header{
                 #title__icon{
                     transition: all 0.3s ease;
                     display: inline;
+                    &.active{
+
+                        transform: rotate(90deg);
+                    }
                 }
                 #list__links{
                     position: relative;
                     top: 0;
                     left: 0;
-                    height: 0px;
+                    padding: 0;
                     opacity: 100%;
                     pointer-events: all;
                     width: 100%;
                     border:none;
+
+                    max-height: 0;
+                    min-height: 0;
+                    li{
+                        min-height:4rem;
+                        
+                        margin: 0 0px 0px 1.5rem !important;
+                        a{
+                            padding: 0;
+                        }
+                    }
+                    li:not(:first-child){
+                        border-top: 1px $blocksBg solid;
+                    }
 
                 }
             }
@@ -252,6 +273,7 @@ header{
 @media screen and (max-width:($pcScreenSize - 1px)){
     #header__shadow.active{
         opacity: 50%;
+        pointer-events: all
     }
 }
 
@@ -263,4 +285,50 @@ main{
 footer{
     width: 100%;
     background-color: $footHeadBg;
+    padding: $headerVerticalPadding $headerVerticalPadding 0 $headerVerticalPadding;
+    #info__contact{
+        #contact__title{
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            &::before{
+                content: "";
+                position: absolute;
+                bottom: -5px;
+                left: 0px;
+                width: 100%;
+                height: 3px;
+                background-color: $elemBorders;
+
+            }
+
+        }
+        #contact__items{
+            margin-left: 1rem;
+            .contact__item{
+                position:relative;
+                &:before{
+                    content: "";
+                    position: absolute;
+                    left: -0.7rem;
+                    top: 35%;
+                    width: 0.4rem;
+                    height: 0.4rem;
+                    border-radius: 100%;
+                    background-color: $elemBorders;
+                }
+                margin-bottom: 1.25rem;
+            }
+            
+        }
+        margin-bottom: 2rem;
+    }
+    #info__copyright{
+        text-align: center;
+        font-weight: bold;
+        padding: 1rem 0.5rem;
+        margin: 0rem (-$headerVerticalPadding);
+        color: $footHeadBg;
+        background-color: $elemBorders;
+    }
 }
