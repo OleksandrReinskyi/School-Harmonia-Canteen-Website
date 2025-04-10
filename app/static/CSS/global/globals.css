@@ -37,6 +37,7 @@ html, body {
   color: #fff;
 }
 
+/*Adaptive text*/
 @media screen and (min-width: 1024px) {
   body, button, input, a, li {
     font-size: 18px;
@@ -51,6 +52,14 @@ html, body {
   body, button, input, a, li {
     font-size: 17px;
   }
+}
+
+/* Padding space for header + footer always at the bottom*/
+body {
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 input, button, textarea {
@@ -118,11 +127,18 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-body {
-  padding-top: 100px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+/*------ Local Variables -------*/
+/*Shadow effect when opening header*/
+#header__shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: #000;
+  pointer-events: all;
+  opacity: 0;
+  transition: all 0.5s ease;
 }
 
 header {
@@ -134,6 +150,7 @@ header {
   background-color: #003459;
   display: flex;
   justify-content: end;
+  z-index: 1;
 }
 header ul {
   display: flex;
@@ -225,6 +242,9 @@ header ul #header__list #list__links li a::before {
     opacity: 100%;
   }
 }
+header ul #header__list #list__links li {
+  margin: 0 0.5rem;
+}
 header ul #header__list #title__icon {
   display: none;
 }
@@ -232,7 +252,7 @@ header #header__burger {
   position: relative;
   display: none;
   width: 40px;
-  height: 2rem;
+  height: 1.7rem;
 }
 header #header__burger::before, header #header__burger::after, header #header__burger span {
   content: "";
@@ -277,7 +297,7 @@ header #header__burger span {
     left: -100%;
     width: 30vw;
     height: 100vh;
-    padding: 5rem 0 0 0;
+    padding: 4.7rem 0 0 0;
     background-color: #003459;
   }
   header ul .header__link {
@@ -305,10 +325,6 @@ header #header__burger span {
   header ul #header__list {
     height: auto;
     overflow: hidden;
-    height: 4rem;
-  }
-  header ul #header__list.active {
-    height: auto;
   }
   header ul #header__list.active #title__icon {
     transform: rotate(90deg);
@@ -331,10 +347,11 @@ header #header__burger span {
     position: relative;
     top: 0;
     left: 0;
-    height: auto;
+    height: 0px;
     opacity: 100%;
     pointer-events: all;
     width: 100%;
+    border: none;
   }
   header #header__burger {
     display: inline-block;
@@ -347,6 +364,11 @@ header #header__burger span {
   }
 }
 
+@media screen and (max-width: 1023px) {
+  #header__shadow.active {
+    opacity: 50%;
+  }
+}
 main {
   margin: 0 auto;
   padding-left: 2rem;

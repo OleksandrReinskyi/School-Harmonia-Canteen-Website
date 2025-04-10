@@ -30,7 +30,7 @@ html,body{
 
 } 
 
-
+/*Adaptive text*/
 body,button,input,a,li{
 	@media screen and (min-width:$pcScreenSize){
 		font-size: $largeFontSize;
@@ -45,6 +45,16 @@ body,button,input,a,li{
 		font-size: $smallFontSize;
     }
 }
+
+
+/* Padding space for header + footer always at the bottom*/
+body{
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
 
 input,button,textarea{font-family:inherit;}
 

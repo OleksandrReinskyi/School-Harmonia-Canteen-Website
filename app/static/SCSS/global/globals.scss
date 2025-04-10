@@ -2,21 +2,36 @@
 @use "../null";
 @use "errorMessage";
 
-body{
-    padding-top: 100px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+
+/*------ Local Variables -------*/
+$burgerHeight__HeaderPaddingTop:1.7rem; 
+$headerVerticalPadding:1.5rem;
+
+/*Shadow effect when opening header*/
+#header__shadow{
+    position: absolute;
+    top:0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #000;
+    pointer-events: all;
+    opacity: 0;
+    transition: all 0.5s ease;
+
 }
+
+
 header{
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
-    padding: 1.5rem 1.5rem;
+    padding: $headerVerticalPadding 1.5rem;
     background-color: $footHeadBg;
     display: flex;
     justify-content: end;
+    z-index: 1;
     ul{
         display: flex;
         align-items: center;
@@ -88,6 +103,9 @@ header{
                         @include hover__underline($blocksBg);
                     }
                 }
+                li{
+                    margin: 0 0.5rem;
+                }
             }
 
             #title__icon{
@@ -101,7 +119,7 @@ header{
         position: relative;
         display: none;
         width: 40px;
-        height: 2rem;
+        height: $burgerHeight__HeaderPaddingTop;
 
         &::before,&::after,span{
             content: "";
@@ -122,6 +140,8 @@ header{
             top: 45%;
         }
     }
+
+
 
     @media screen and (max-width:($pcScreenSize - 1px)) {
         &.active{
@@ -153,7 +173,7 @@ header{
             left: -100%;
             width: 30vw;
             height: 100vh;
-            padding: 5rem 0 0 0;
+            padding: ($burgerHeight__HeaderPaddingTop+2*$headerVerticalPadding) 0 0 0;
             background-color: $footHeadBg;
             .header__link{
                 display: inline-block;
@@ -177,14 +197,11 @@ header{
             #logout__item{
                 margin: 0;
                 align-self: center;
-
             }
             #header__list{
                 height: auto;
                 overflow: hidden;
-                height: 4rem;
                 &.active{
-                    height: auto;
                     #title__icon{
                         transform: rotate(90deg);
                     }
@@ -207,10 +224,12 @@ header{
                     position: relative;
                     top: 0;
                     left: 0;
-                    height: auto;
+                    height: 0px;
                     opacity: 100%;
                     pointer-events: all;
                     width: 100%;
+                    border:none;
+
                 }
             }
             
@@ -228,6 +247,12 @@ header{
         }
     }
     
+}
+
+@media screen and (max-width:($pcScreenSize - 1px)){
+    #header__shadow.active{
+        opacity: 50%;
+    }
 }
 
 main{
