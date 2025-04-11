@@ -1,7 +1,7 @@
 import { setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import {formatData,weekEndCheck} from "../../helpers/Helpers.js"
 
-const table = document.querySelector("#table__body");
+const table = document.querySelector("#calendar__body");
 let currentMonthTag = document.querySelector("#current__month");
 let buttonPrev = document.querySelector("#button__prev");
 let buttonNext = document.querySelector("#button__next");
@@ -34,6 +34,7 @@ export let currentMonth = date.getMonth();
 export let currentYear = date.getFullYear();
 
 
+
 /**
  * Renders a calendar where weekends are omitted
  * @param {Number} currMonth 
@@ -42,45 +43,47 @@ export let currentYear = date.getFullYear();
 function loadTable(currMonth,currYear){
     table.innerHTML = "";
 
-    let firstDayOfMonth = ((new Date(currYear,currMonth,1)).getDay())-1 // the day of the week of the first day of month
-    let lastDateOfMonth = ((new Date(currYear,currMonth+1,0)).getDate()); // the number of days in month
+    let currDate = new Date(currYear,currMonth,0,0,0,0,0);
+    while(currDate.getDay()!=1){
+        currDate.setDate(currDate.getDate()-1);
+    }
 
-    if(firstDayOfMonth == -1) firstDayOfMonth = 6;
-
-    let dayOfMonth = 1;
     for(let rowNumber = 0; rowNumber<numberOfRows;rowNumber++){
-        let row = document.createElement("tr");
-        
-        for(let dayNumber = 0; dayNumber<7;dayNumber++){
+        let row = document.createElement("div");
+        row.classList.add("table__row")
 
-            let cell;
-            if((rowNumber==0 && dayNumber<firstDayOfMonth) || dayOfMonth>lastDateOfMonth){ // create cells for days that are not in the current month to keep calendar with rectangular shape
-                cell = createCell()
-            }else{
-                if(weekEndCheck(dayOfMonth,currMonth,currYear)){
-                    dayOfMonth = dayOfMonth+1;
-                    continue;
-                }else{
-                    cell = createCell(dayOfMonth, currMonth,currYear)
-                }
-                dayOfMonth = dayOfMonth+1;
+        for(let dayNumber = 0; dayNumber<7;dayNumber++){
+            if(weekEndCheck(currDate.getDate(),currDate.getMonth(),currDate.getFullYear())){
+
+                currDate.setDate(currDate.getDate()+1);
+                continue;
             }
 
+            let cell;
+            if(currDate.getMonth()!=currMonth){ // create cells for days that are not in the current month to keep calendar with rectangular shape
+                cell = createCell()
+            }else{
+                cell = createCell(currDate.getDate(),currDate.getMonth(),currDate.getFullYear())
+
+            }
+            currDate.setDate(currDate.getDate()+1);
             row.insertAdjacentElement("beforeend",cell);
         }
         
         table.appendChild(row);
+
     }
-    currentMonthTag.innerHTML = `${months[currentMonth]} ${currYear} року`;
+    currentMonthTag.innerHTML = `${months[currentMonth]} ${currYear}`;
 }
 
 
 
 function createCell(day,month,year){
-    let cell = document.createElement("th");
+    let cell = document.createElement("div");
+    cell.classList.add("table__cell")
     if(day){
         let href = `/order?day=${day}&month=${month}&year=${year}`;
-        let text = formatData(day,month,year);
+        let text = `${day}`
 
         let link = document.createElement("a")
         link.setAttribute("href",href);
@@ -98,7 +101,7 @@ function createCell(day,month,year){
         currentDate.setUTCHours(0,0,0,0,0,0);
 
         if(cellDate.getTime() == currentDate.getTime()){ // mark current day for convenience
-            cell.classList.add("today");
+            link.classList.add("today");
         }
 
         cell.insertAdjacentElement("beforeend",link)

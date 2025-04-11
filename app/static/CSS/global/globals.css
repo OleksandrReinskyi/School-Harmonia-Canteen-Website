@@ -40,7 +40,7 @@ html, body {
 /*Adaptive text*/
 @media screen and (min-width: 1024px) {
   :root {
-    font-size: 20px;
+    font-size: 19px;
   }
 }
 @media screen and (min-width: 768px) and (max-width: 1023px) {
@@ -133,8 +133,11 @@ h2 {
 }
 
 /*------ Local Variables -------*/
-body {
+main {
   padding-top: 5.7rem;
+}
+
+body {
   display: flex;
   flex-direction: column;
   align-items: space-between;
@@ -341,6 +344,7 @@ header #header__burger span {
   header ul #header__list #list__title {
     display: flex;
     flex-direction: row;
+    align-content: center;
     height: 4rem;
     align-items: center;
   }
@@ -350,7 +354,10 @@ header #header__burger span {
   }
   header ul #header__list #title__icon {
     transition: all 0.3s ease;
-    display: inline;
+    display: inline-block;
+    transform-origin: center center;
+    font-size: 1.5rem;
+    font-weight: bold;
   }
   header ul #header__list #title__icon.active {
     transform: rotate(90deg);
@@ -394,28 +401,6 @@ header #header__burger span {
     pointer-events: all;
   }
 }
-main {
-  margin: 0 auto;
-  padding-left: 2rem;
-  padding-right: 2rem;
-  height: 100%;
-}
-@media screen and (min-width: 1024px) {
-  main {
-    max-width: 1000px;
-  }
-}
-@media screen and (min-width: 768px) and (max-width: 1023px) {
-  main {
-    max-width: 1000px;
-  }
-}
-@media screen and (max-width: 767px) {
-  main {
-    max-width: 500px;
-  }
-}
-
 footer {
   width: 100%;
   background-color: #003459;

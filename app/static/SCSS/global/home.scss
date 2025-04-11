@@ -1,0 +1,122 @@
+@use "../variables" as *;
+
+
+main{
+    @include contentWrapper();
+    min-height: 100vh;
+    width: 65%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    #calendar{
+        width: 100%;
+        #controls{
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            margin-bottom: 2rem;
+            &>*:not(:last-child){
+                margin-right: 1.2rem ;
+            }
+            .controls__button{
+                cursor: pointer;
+                background-color: $elemBorders;
+
+                color: $textColor;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                vertical-align: middle;
+                transition: 0.3s all ease ;
+
+                @media (hover:hover) {
+                    &:hover{
+                        background-color: $footHeadBg;
+                    }
+                }
+
+                span{
+                    display: inline;
+                    line-height: 1;
+                    padding: 0 0.7rem 0.2rem 0.7rem;
+                }
+            }
+            .controls__button,#current__month{
+                font-size: 1.8rem;
+                font-weight: bold;
+
+            }
+            #current__month{
+                width: 65%;
+                color: #000;
+                text-align: center;
+            }
+        }
+        #calendar__table{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            .table__row{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content:space-between ;
+                margin-bottom: 0.5rem;
+                .table__cell{
+                    flex-grow: 1;
+                    text-align: center;
+                    width: 20%;
+                    padding: 0.5rem;
+
+                    a{
+                        transition: 0.3s ease all;
+                        padding: 0.5rem;
+
+                        border-radius: 50px;
+                        font-size: 1.3rem;
+
+                        ::before{
+                            content: "";
+                        }
+                    }
+                }
+            }
+            #calendar__head{
+                font-size: 1.5rem;
+                color: $footHeadBg;
+                border-bottom: 2px solid $elemBorders;
+                margin-bottom: 1rem;
+                padding-bottom: 0.2rem;
+                font-weight: bold;
+            }
+            #calendar__body{
+
+                .table__row{
+                    .table__cell{
+
+                        a{
+                            color: #000;
+                            &:hover,&.today{
+                                background-color: $elemBorders;
+                                color:$textColor
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+    @media screen and (max-width:($pcScreenSize - 1px)) {
+        &{
+            width: 100%;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .controls__button{
+            font-size: 2rem;
+        }
+    }
+}

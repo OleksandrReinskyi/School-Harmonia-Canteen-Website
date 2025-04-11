@@ -1,28 +1,26 @@
-<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/home.css","CSS/global/globals.css"]})%>
+<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/home.css","CSS/global/globals.css"]})%>
 <body>
 <%- include("partials/Header.ejs")%>
 <main>
     <section id="calendar">
         <div id="controls">
-            <div id="button__prev"><</div>
+            <div id="button__prev" class="controls__button"><span>&lsaquo;</span></div>
             <h2 id="current__month"></h2>
-            <div id="button__next">></div>
+            <div id="button__next" class="controls__button"><span>&#x203A;</span></div>
         </div>
-        <table id="calendar__table">
-            <thead>
-                <tr>
-                    <th>Пн</th>
-                    <th>Вт</th>
-                    <th>Ср</th>
-                    <th>Чт</th>
-                    <th>Пт</th>
-                </tr>
-            </thead>
-            <tbody id="table__body">
-            </tbody>
+        <section id="calendar__table">
+            <div id="calendar__head">
+                <div class="table__row">
+                    <div class="table__cell">Пн</div>
+                    <div class="table__cell">Вт</div>
+                    <div class="table__cell">Ср</div>
+                    <div class="table__cell">Чт</div>
+                    <div class="table__cell">Пт</div>
+                </div>
+            </div>
+            <div id="calendar__body"></div>
             
-            
-        </table>
+        </section>
 
     </section> 
 
