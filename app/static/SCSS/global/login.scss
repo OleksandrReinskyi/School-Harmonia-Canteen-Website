@@ -2,7 +2,7 @@
 @use "../variables" as *; // can use variables without reference to _variables
 
 main{
-    height: 100%;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,26 +16,26 @@ main{
         letter-spacing: 0.05em;
         line-height: 1.5em;
     }
+    form,#info__copyright{
+        background-color: $blocksBg;
+        border: 2px $elemBorders solid ;
+    }
     #info__copyright{
         width: 80%;
         padding: 3rem 0;
         text-align: center;
-        
+
         border-bottom-left-radius: 30px;
         border-bottom-right-radius: 30px;
-        box-shadow: 0px 3px 15px $elemBorders;
-        margin-top: 0.1rem;
+        border-top:none;
+        margin-top: 0.2rem;
+        
     }
-    form,#info__copyright{
-        background-color: $blocksBg;
-        border: 2px $blocksBorders solid ;
-    }
+
     form{
-
-
         border-top-left-radius: 30px;
         border-top-right-radius: 30px;
-        box-shadow: 0px -3px 15px $elemBorders;
+        border-bottom: none;
 
 
         display: flex;
@@ -45,7 +45,7 @@ main{
         justify-content: center;
         height: auto;
         width: 80%;
-        margin: -5rem auto 0 auto;
+        margin: 0 auto;
         padding: 3rem 0;
 
         .form__block{
@@ -63,21 +63,19 @@ main{
                 min-width: 30%;
             }
 
+
             button{
                 width: 100%;
                 @extend %normalButton
-
-
             }
 
             
         }
 
         input{
-
             height:100%;
             width: 70%;
-                        @extend %normalInput;
+            @extend %normalInput;
         }
 
     }
@@ -94,21 +92,26 @@ main{
             color: $textColor;
         }
         form{
-
-            height: 90%
+            height: 90%;
+            width: 100%;
         }
         #info__copyright{
+            min-width: 80%;
+            padding: 0;
         }
         form,#info__copyright{
-            width: 100%;
+
             border: none;
             border-radius: none;
             box-shadow: none;
-
+        }
+        form{
             .form__block{
                 min-width: 80%;
+                flex-direction: column;
                 label{
-                    display: none;
+                    margin-bottom: 0.5rem;
+                    align-self: flex-start;
                 }
                 input{
                     width: 100%;

@@ -4,9 +4,8 @@
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
-
+    z-index: $zIndexPopUp;
 
     #errorBody{
         position: relative;
@@ -18,11 +17,7 @@
         width: 50%;
 
         button{
-            position: absolute;
-            top: 5px;
-            right: 5px;
-
-            padding: 0.5rem;
+           @include closeWindow__button($textColor,$deleteBorder,$deleteBg)
         }
         @media screen and (max-width:($tabletScreenSize - 1px) ) {
             &{

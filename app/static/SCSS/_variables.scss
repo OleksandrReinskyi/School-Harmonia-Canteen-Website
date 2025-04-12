@@ -3,7 +3,7 @@ $smallFontSize:17px;
 $standartFontSize: 18px; 
 $largeFontSize:19px;  
 
-$h1FontSize:1.5rem;
+$h1FontSize:1.7rem;
 $h2FontSize:1.2rem;
 
 
@@ -22,12 +22,20 @@ $elemBorders: #00a8e8;
 $textColor:#fff;
 $buttonBg:#007ea7 ;
 
-$deleteBorder:#f04646;
+$deleteBorder:#f56262;
 $deleteBg:#bd2020;
  
 
 $pcScreenSize:1024px;
 $tabletScreenSize:768px;
+
+$zIndexDefault:1;
+$zIndexImp:2;
+$zIndexPopUp:3;
+$zindexVeryImp:4;
+
+$appearanceTransition: all 0.5s ease;
+$changeTransition:all 0.3s ease;
 
 @mixin contentWrapper(){
     margin: 0 auto;
@@ -50,16 +58,19 @@ $tabletScreenSize:768px;
 }
 
 %normalButton{
-    padding: 0.5rem 0.1rem;
+    padding: 0.5rem 0.5rem;
     border: 1.5px solid $elemBorders;
+    text-align: center;
     background-color: $textColor;
+    color: $blocksBg;
+    font-size: 1rem;
     @media (hover: hover) {
         &:hover{
             background-color: $blocksBg;
             color:$textColor
         }
     }
-    transition: all 0.5s ease;
+    transition: $appearanceTransition;
 }
 
 %deleteButton{}
@@ -78,13 +89,13 @@ $tabletScreenSize:768px;
     &:focus{
         border-color: $textColor;
     }
-        transition: all 0.5s ease;
+        transition: $appearanceTransition;
 }
 
 
 @mixin hover__underline($bgColor, $defaultOpacity:0){
     &::before{
-        transition: all 0.2s ease ;
+        transition: $changeTransition;
         content: "";
         position: absolute;
         bottom: 0;
@@ -100,5 +111,27 @@ $tabletScreenSize:768px;
                opacity: 100%; 
             }
         }
+    }
+}
+
+@mixin closeWindow__button($bgColor,$bgHoverColor,$textColor){
+    position: absolute;
+    top: 5px;
+    right: 5px;
+
+    transition: $changeTransition;
+
+    width: 2rem;
+    height: 2rem;
+    color: $textColor;
+    background-color: $bgColor;
+    z-index: 3;
+
+    @media (hover:hover){
+        &:hover{
+            background-color: $bgHoverColor ;
+            color:$bgColor
+        }
+
     }
 }

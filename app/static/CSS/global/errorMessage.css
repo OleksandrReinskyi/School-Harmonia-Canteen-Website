@@ -3,12 +3,13 @@
   top: 0;
   left: 0;
   width: 100%;
+  z-index: 3;
 }
 #errorMessage #errorBody {
   position: relative;
   padding: 1rem 2rem;
   background-color: #bd2020;
-  border: 2px solid #f04646;
+  border: 2px solid #f56262;
   margin: 1rem auto 0px auto;
   width: 50%;
 }
@@ -16,7 +17,18 @@
   position: absolute;
   top: 5px;
   right: 5px;
-  padding: 0.5rem;
+  transition: all 0.3s ease;
+  width: 2rem;
+  height: 2rem;
+  color: #bd2020;
+  background-color: #fff;
+  z-index: 3;
+}
+@media (hover: hover) {
+  #errorMessage #errorBody button:hover {
+    background-color: #f56262;
+    color: #fff;
+  }
 }
 @media screen and (max-width: 767px) {
   #errorMessage #errorBody {

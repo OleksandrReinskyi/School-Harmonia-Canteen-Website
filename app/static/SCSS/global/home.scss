@@ -28,7 +28,7 @@ main{
                 align-items: center;
                 justify-content: center;
                 vertical-align: middle;
-                transition: 0.3s all ease ;
+                transition: $changeTransition ;
 
                 @media (hover:hover) {
                     &:hover{
@@ -68,17 +68,11 @@ main{
                     text-align: center;
                     width: 20%;
                     padding: 0.5rem;
-
                     a{
-                        transition: 0.3s ease all;
+                        transition: $changeTransition;
                         padding: 0.5rem;
-
                         border-radius: 50px;
                         font-size: 1.3rem;
-
-                        ::before{
-                            content: "";
-                        }
                     }
                 }
             }

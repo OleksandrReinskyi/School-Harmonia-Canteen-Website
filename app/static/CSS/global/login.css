@@ -1,8 +1,11 @@
 @charset "UTF-8";
 main form .form__block button {
-  padding: 0.5rem 0.1rem;
+  padding: 0.5rem 0.5rem;
   border: 1.5px solid #00a8e8;
+  text-align: center;
   background-color: #fff;
+  color: #003459;
+  font-size: 1rem;
   transition: all 0.5s ease;
 }
 @media (hover: hover) {
@@ -49,7 +52,7 @@ nav, footer, header, aside {
 }
 
 html, body {
-  height: 100%;
+  height: auto;
   width: 100%;
   font-size: 100%;
   font-family: "Roboto";
@@ -98,6 +101,7 @@ button::-moz-focus-inner {
 
 a, a:visited {
   text-decoration: none;
+  color: #fff;
 }
 
 a:hover {
@@ -123,7 +127,7 @@ button, input, a, li, div, label {
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
 }
 
 h2 {
@@ -131,7 +135,7 @@ h2 {
 }
 
 main {
-  height: 100%;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -149,30 +153,30 @@ main #login__title {
   letter-spacing: 0.05em;
   line-height: 1.5em;
 }
+main form, main #info__copyright {
+  background-color: #003459;
+  border: 2px #00a8e8 solid;
+}
 main #info__copyright {
   width: 80%;
   padding: 3rem 0;
   text-align: center;
   border-bottom-left-radius: 30px;
   border-bottom-right-radius: 30px;
-  box-shadow: 0px 3px 15px #00a8e8;
-  margin-top: 0.1rem;
-}
-main form, main #info__copyright {
-  background-color: #003459;
-  border: 2px #00171f solid;
+  border-top: none;
+  margin-top: 0.2rem;
 }
 main form {
   border-top-left-radius: 30px;
   border-top-right-radius: 30px;
-  box-shadow: 0px -3px 15px #00a8e8;
+  border-bottom: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: auto;
   width: 80%;
-  margin: -5rem auto 0 auto;
+  margin: 0 auto;
   padding: 3rem 0;
 }
 main form .form__block {
@@ -223,23 +227,29 @@ main form input {
   }
   main form {
     height: 90%;
+    width: 100%;
+  }
+  main #info__copyright {
+    min-width: 80%;
+    padding: 0;
   }
   main form, main #info__copyright {
-    width: 100%;
     border: none;
     border-radius: none;
     box-shadow: none;
   }
-  main form .form__block, main #info__copyright .form__block {
+  main form .form__block {
     min-width: 80%;
+    flex-direction: column;
   }
-  main form .form__block label, main #info__copyright .form__block label {
-    display: none;
+  main form .form__block label {
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
   }
-  main form .form__block input, main #info__copyright .form__block input {
+  main form .form__block input {
     width: 100%;
   }
-  main form .form__block button, main #info__copyright .form__block button {
+  main form .form__block button {
     width: 100%;
   }
 }

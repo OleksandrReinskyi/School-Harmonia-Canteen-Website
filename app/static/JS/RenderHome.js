@@ -92,6 +92,7 @@ function createCell(day,month,year){
         // e.g if we are in admin mode display a prompt for user to choose where to go
         if(window.displayPrompt){ 
             link.addEventListener("click",window.displayPrompt) // a function that is created in modeSwitch.js
+            link.setAttribute("data-toggleTarget","#header__shadow"); 
         }
 
         let cellDate = new Date(year,month,day+1);
@@ -104,7 +105,9 @@ function createCell(day,month,year){
             link.classList.add("today");
         }
 
+
         cell.insertAdjacentElement("beforeend",link)
+
     }
     return cell;
 }
@@ -135,3 +138,4 @@ buttonPrev.addEventListener("click",(event)=>{
 
     loadTable(currentMonth,currentYear)
 })
+

@@ -44,7 +44,7 @@ main #calendar #controls .controls__button {
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  transition: 0.3s all ease;
+  transition: all 0.3s ease;
 }
 @media (hover: hover) {
   main #calendar #controls .controls__button:hover {
@@ -84,13 +84,10 @@ main #calendar #calendar__table .table__row .table__cell {
   padding: 0.5rem;
 }
 main #calendar #calendar__table .table__row .table__cell a {
-  transition: 0.3s ease all;
+  transition: all 0.3s ease;
   padding: 0.5rem;
   border-radius: 50px;
   font-size: 1.3rem;
-}
-main #calendar #calendar__table .table__row .table__cell a ::before {
-  content: "";
 }
 main #calendar #calendar__table #calendar__head {
   font-size: 1.5rem;

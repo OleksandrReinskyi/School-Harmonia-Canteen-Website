@@ -1,4 +1,4 @@
-<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/home.css","CSS/global/globals.css"]})%>
+<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/home.css","CSS/global/globals.css", (info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ? "CSS/admin/prompt.css" : "")]})%>
 <body>
 <%- include("partials/Header.ejs")%>
 <main>
@@ -25,29 +25,26 @@
     </section> 
 
     <% if(info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ) {%>
-        <div id="prompt" class="hidden" > 
-            <div id="prompt_wrapper">
-                <button id="prompt__close">Закрити</button>
-                <p id="prompt__text"></p>
-                <div id="prompt_buttons">
+        <div id="prompt" class=""> 
+            
+            <div id="prompt__wrapper">
+                <button id="prompt__close" data-removeTarget="#header__shadow,#prompt">X</button>
+                <h1 id="prompt__text">Оберіть дію:</h1>
+                <div id="prompt__buttons">
                     <% if(info.access["canControlMenu"]) {%>
-                        <a href="" id="prompt__menu">Змінити меню на цей день</a>
+                        <a href="" id="prompt__menu" class="prompt__button">Змінити меню на цей день</a>
                     <% } %>
 
                     <% if(info.access["canViewDashboard"]) {%>
-                        <a href="" id="prompt__dashboard">Переглянути інформацію за цей день</a>
+                        <a href="" id="prompt__dashboard" class="prompt__button">Переглянути інформацію за цей день</a>
                     <% } %>
                     <% if(info.access["canOrderForAll"]) {%>
-                        <a href="" id="prompt__classes">Замовити порції на цей день</a>
+                        <a href="" id="prompt__classes" class="prompt__button">Замовити порції на цей день</a>
                     <% } %>
                 </div>
             </div>
         </div>
-        <style>
-            .hidden{
-                display: none;
-            }
-        </style>
+        
         <script defer type="module" src="JS/Admin/ModeSwitch.js"></script> <!--For unknown reason the 
         order is strict-->
     <% } %>

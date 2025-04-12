@@ -1,0 +1,95 @@
+main #prompt #prompt__wrapper #prompt__buttons .prompt__button {
+  padding: 0.5rem 0.5rem;
+  border: 1.5px solid #00a8e8;
+  text-align: center;
+  background-color: #fff;
+  color: #003459;
+  font-size: 1rem;
+  transition: all 0.5s ease;
+}
+@media (hover: hover) {
+  main #prompt #prompt__wrapper #prompt__buttons .prompt__button:hover {
+    background-color: #003459;
+    color: #fff;
+  }
+}
+
+main #prompt {
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main #prompt.active #prompt__wrapper {
+  pointer-events: all;
+  opacity: 100%;
+}
+main #prompt #prompt__wrapper {
+  opacity: 0;
+  pointer-events: none;
+  width: 65%;
+  transition: all 0.5s ease;
+  background-color: #003459;
+  border: 1px solid #00a8e8;
+  padding: 2rem 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+main #prompt #prompt__wrapper #prompt__text {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  display: inline-block;
+  align-self: center;
+}
+main #prompt #prompt__wrapper #prompt__buttons {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+}
+main #prompt #prompt__wrapper #prompt__buttons .prompt__button {
+  color: #003459;
+  font-size: 1.1rem;
+}
+main #prompt #prompt__wrapper #prompt__buttons .prompt__button:not(:last-child) {
+  margin-right: 0.5rem;
+}
+main #prompt #prompt__close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  transition: all 0.3s ease;
+  width: 2rem;
+  height: 2rem;
+  color: #003459;
+  background-color: #fff;
+  z-index: 3;
+}
+@media (hover: hover) {
+  main #prompt #prompt__close:hover {
+    background-color: #00a8e8;
+    color: #fff;
+  }
+}
+@media screen and (max-width: 1023px) {
+  main #prompt #prompt__wrapper {
+    width: 90%;
+  }
+  main #prompt #prompt__wrapper #prompt__buttons {
+    flex-direction: column;
+  }
+  main #prompt #prompt__wrapper #prompt__buttons .prompt__button {
+    margin: 0;
+    width: 100%;
+  }
+  main #prompt #prompt__wrapper #prompt__buttons .prompt__button:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+}
