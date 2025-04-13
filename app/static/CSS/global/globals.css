@@ -146,14 +146,18 @@ h2 {
 }
 
 /*------ Local Variables -------*/
+/*---------------- Global styles -------------*/
 main {
-  padding-top: 5.7rem;
+  padding-top: 4.7rem;
+  flex-grow: 1;
 }
 
+/*Footer always at the bottom*/
 body {
   display: flex;
   flex-direction: column;
-  align-items: space-between;
+  justify-content: space-between;
+  min-height: 100vh;
 }
 
 #errorMessage {
@@ -178,6 +182,7 @@ body {
   pointer-events: all;
 }
 
+/*-------------- HEADER -------------*/
 header {
   position: fixed;
   top: 0;
@@ -198,6 +203,9 @@ header ul {
 }
 header ul .header__item:not(:last-child) {
   margin: 0 2rem 0 0;
+}
+header ul .header__item {
+  font-size: 1.2rem;
 }
 header ul #logout__item {
   margin-left: auto;
@@ -228,21 +236,48 @@ header ul #header__list {
   position: relative;
 }
 @media (hover: hover) {
+  header ul #header__list #list__links {
+    max-height: auto;
+    opacity: 0;
+    pointer-events: none;
+  }
   header ul #header__list:hover #list__links {
     opacity: 100%;
     pointer-events: all;
   }
+  header ul #header__list #title__icon {
+    display: none;
+  }
+  header ul #header__list #list__title {
+    cursor: pointer;
+  }
 }
-header ul #header__list #list__title {
-  cursor: pointer;
+@media (hover: none) {
+  header ul #header__list #list__links {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 100%;
+    pointer-events: all;
+  }
+  header ul #header__list #title__icon {
+    display: inline;
+    margin-left: 0.5rem;
+  }
+  header ul #header__list #list__title {
+    display: flex;
+    flex-direction: row;
+  }
+}
+header ul #header__list #title__icon {
+  transition: all 0.3s ease;
+}
+header ul #header__list #title__icon.active {
+  transform: rotate(90deg);
 }
 header ul #header__list #list__links {
   inline-size: max-content;
-  padding: 1rem 0.2rem;
   transition: all 0.3s ease;
   transition-delay: 0.1s;
-  opacity: 0;
-  pointer-events: none;
   align-items: start;
   display: flex;
   flex-direction: column;
@@ -256,8 +291,12 @@ header ul #header__list #list__links {
     left: 0;
   }
 }
-header ul #header__list #list__links > *:not(:last-child) {
-  margin-bottom: 1rem;
+header ul #header__list #list__links li {
+  display: inline-block;
+  min-height: 2.5rem;
+  padding: 0 0.4rem;
+  display: flex;
+  align-items: center;
 }
 header ul #header__list #list__links li a {
   position: relative;
@@ -279,12 +318,6 @@ header ul #header__list #list__links li a::before {
   header ul #header__list #list__links li a:hover::before {
     opacity: 100%;
   }
-}
-header ul #header__list #list__links li {
-  margin: 0 0.5rem;
-}
-header ul #header__list #title__icon {
-  display: none;
 }
 header #header__burger {
   position: relative;
@@ -371,14 +404,10 @@ header #header__burger span {
     font-size: 1.7rem;
   }
   header ul #header__list #title__icon {
-    transition: all 0.3s ease;
     display: inline-block;
     transform-origin: center center;
     font-size: 1.5rem;
     font-weight: bold;
-  }
-  header ul #header__list #title__icon.active {
-    transform: rotate(90deg);
   }
   header ul #header__list #list__links {
     position: relative;
@@ -408,6 +437,7 @@ header #header__burger span {
   }
 }
 
+/*-------------- FOOTER ------------------*/
 footer {
   z-index: 1;
   width: 100%;

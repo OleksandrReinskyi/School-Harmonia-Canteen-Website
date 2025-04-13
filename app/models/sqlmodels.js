@@ -21,7 +21,7 @@ export async function findUser(login,password){
             ,[login]);
 
         if(rows.length != 0){
-            rows.table = i;
+            rows[0].table = i;
             break
         } 
     }
@@ -74,3 +74,5 @@ export async function generateHashedPassword(password){
     let salt = await bcrypt.genSalt(10);
     return await bcrypt.hash(password,salt);
 } 
+
+

@@ -27,6 +27,7 @@ export async function changePasword(req,res){
     let user = await findUser(info.login,oldPassword);
 
     if(user){
+        console.log(user)
         const chagePasswordQuery = `
         UPDATE ${user.table} SET _password = ? WHERE id = ?;`
         let hashedPassword = await generateHashedPassword(newPassword);

@@ -7,13 +7,20 @@
 $burgerHeight__HeaderPaddingTop:1.7rem; 
 $headerVerticalPadding:1.5rem;
 
+
+/*---------------- Global styles -------------*/
+
 main{
-    padding-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 1rem;
+    padding-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) ;
+    flex-grow: 1;
 }
+
+/*Footer always at the bottom*/
 body{
     display: flex;
     flex-direction: column;
-    align-items: space-between;
+    justify-content: space-between;
+    min-height: 100vh;
 }
 
 #errorMessage{
@@ -34,11 +41,13 @@ body{
     transition: $appearanceTransition;
     &.active{
         opacity: 50%;
-        pointer-events: all
-    }
+        pointer-events: all;
 
+    }
 }
 
+
+/*-------------- HEADER -------------*/
 header{
     position: fixed;
     top: 0;
@@ -58,8 +67,10 @@ header{
         .header__item:not(:last-child){
             margin: 0 2rem 0 0;
         }
+        .header__item{
+            font-size: 1.2rem;
+        }
         #logout__item{
-
             margin-left: auto;
             background-color: $deleteBorder;
             padding: 0.3rem 0.3rem;
@@ -73,17 +84,54 @@ header{
 
         #header__list{
             position: relative;
-            @media(hover:hover){
+            
+            // For pc's - this list shows on hover
+            @media(hover:hover){ 
+                #list__links{
+                    max-height: auto;
+                    opacity: 0;
+                    pointer-events: none;
+                }
                 &:hover {
                     #list__links{
                         opacity: 100%;
                         pointer-events: all;
                     }
                 }
+                #title__icon{
+                    display: none;
+                }
+                #list__title{
+                    cursor: pointer;
+                }
             }
-            #list__title{
-                cursor: pointer;
+
+            // for wide tablets or touch screens this list shows on click
+            @media (hover:none){  
+                #list__links{
+                    max-height: 0;
+                    overflow: hidden;
+                    opacity: 100%;
+                    pointer-events: all;
+                }
+                #title__icon{
+                    display: inline;
+                    margin-left: 0.5rem;
+                }
+                #list__title{
+                    display: flex;
+                    flex-direction: row;
+                }
             }
+
+            #title__icon{
+                transition: $changeTransition;
+                &.active{
+                    transform: rotate(90deg);
+                }
+
+            }
+
             #list__links{
                 @media screen and (min-width:$pcScreenSize) {
                     &{
@@ -93,13 +141,11 @@ header{
                     }
 
                 }
-                inline-size: max-content;
-                padding: 1rem 0.2rem;
 
+                inline-size: max-content;
+               
                 transition: $changeTransition;
                 transition-delay: 0.1s;
-                opacity: 0;
-                pointer-events: none;
 
                 align-items: start;
                 display: flex;
@@ -108,30 +154,24 @@ header{
                 background-color: $bodyBg;
                 border: 2px $footHeadBg solid;
 
-                &>*:not(:last-child){
-                    margin-bottom: 1rem;
-                }
+
                 li{
+                    display: inline-block;
+                    min-height: 2.5rem;
+                    padding: 0  0.4rem;
 
+                    display: flex;
+                    align-items: center;
                     a{
-
                         position: relative;
                         color: $blocksBg;
                         word-break: none;
                         @include hover__underline($blocksBg);
                     }
                 }
-                li{
-                    margin: 0 0.5rem;
-                }
-            }
 
-            #title__icon{
-                display: none;
             }
         }
-
-
     }
     #header__burger{
         position: relative;
@@ -160,7 +200,7 @@ header{
     }
 
 
-
+    // Header hides into burger
     @media screen and (max-width:($pcScreenSize - 1px)) {
         &.active{
             ul{left: 0;}
@@ -224,16 +264,10 @@ header{
                     align-items: center;
                 }
                 #title__icon{
-                    transition: all 0.3s ease;
                     display: inline-block;
                     transform-origin: center center;
                     font-size: 1.5rem;
                     font-weight: bold;
-
-                    &.active{
-
-                        transform: rotate(90deg);
-                    }
                 }
                 #list__links{
                     position: relative;
@@ -263,7 +297,6 @@ header{
             }
             
         }
-
         #header__burger{
             display: inline-block;
             z-index: 2;
@@ -274,6 +307,7 @@ header{
 
 
 
+/*-------------- FOOTER ------------------*/
 
 footer{
     z-index: $zIndexDefault;

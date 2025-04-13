@@ -3,7 +3,7 @@ import {formatData} from "../../helpers/Helpers.js"
 
 
 
-const menuElement = document.querySelector("#menu_wrapper");
+const menuElement = document.querySelector("#menu__wrapper");
 
 function renderMenu(menu){
     if(!menu.info.id){
@@ -18,30 +18,27 @@ function renderMenu(menu){
 
 function renderWarning(info){
     return `
-    <div id="menu_warning">
-        <h1 id="menu_warning">Вибачте, на цей день меню ще не призначене! </h1>
-        <h3 id="menu_date">Дата: ${formatData(info.day,info.month,info.year)}</h3>
+    <div id="menu__info">
+        <h1 id="menu__name">Меню ще не призначене! </h1>
+        <h2 id="menu__date" class="warning">${formatData(info.day,info.month,info.year)}</h2>
     </div>
     
     `
 }
-
-
 
 function renderMenuInfo(info){
     return `
-    <div id="menu_info">
-        <h1 id="menu_name">Назва: ${info.name}</h1>
-        <h3 id="menu_price">Ціна: ${info.price}</h3>
-        <h3 id="menu_date">Дата: ${formatData(info.day,info.month,info.year)}</h3>
-    </div>
-    
-    `
+    <div id="menu__info">
+        <h1 id="menu__name">${info.name}</h1>
+        <h2 id="menu__date"> ${formatData(info.day,info.month,info.year)}</h2>
+        <h2 id="menu__price">${info.price} грн</h2>
 
+    </div>
+    `
 }
 function renderMenuBody(ingridients){
     let menuBody = document.createElement("div");
-    menuBody.classList.add("menu__body");
+    menuBody.setAttribute("id","menu__body");
 
     for(let item of ingridients){
         menuBody.insertAdjacentHTML("beforeend",createMenuItem(item))
@@ -51,11 +48,11 @@ function renderMenuBody(ingridients){
 }
 function createMenuItem(item){
     return `
-        <div class="menu_item">
-            <div class="item_info">
-                <p class="item_name">${item.ingridient_name}</p>
-                <p class="item_price">Ціна: ${item.ingridient_price}</p>
-                <p class="item_weight">Вага: ${item.ingridient_weight}</p>
+        <div class="menu__item">
+            <div class="item__info">
+                <p class="item__name">Назва: ${item.ingridient_name}</p>
+                <p class="item__price">Ціна: ${item.ingridient_price}</p>
+                <p class="item__weight">Вага: ${item.ingridient_weight}</p>
             </div>
         </div>
     `

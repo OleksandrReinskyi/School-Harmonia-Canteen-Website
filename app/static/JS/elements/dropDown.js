@@ -16,7 +16,23 @@ function handleRemoveClick(elements){
     });
 }
 
-function handleDropDown(elem){
+function handleShowPassword(element,target){
+    let elem = document.querySelector(element);
+    if(elem.type=="text"){
+        elem.type = "password"
+        target.innerText = "Показати"
+    }else if(elem.type=="password"){ 
+        elem.type = "text"
+        target.innerText = "Сховати"
+    }
+    elem.focus();
+}
+
+/**
+ * Dynamically calculates the height of a dropdown element that needs to be animated. And sets that height. If this method is used it is necessary to omit any vertical paddings or margins from child elements since they are not included into "elem.offsetHeight";
+ */
+
+function handleDropDown(elem){ 
     let isDropDown = elem.getAttribute("data-isdropdown");
     if(isDropDown){
         if(elem.style.maxHeight == "0px" || elem.style.maxHeight == ""){
@@ -34,18 +50,25 @@ function handleDropDown(elem){
 }
 
 
-
+/**
+ * Uses event delegation and based on data- attributes toggles class "active" to listed elements
+ */
 document.addEventListener("DOMContentLoaded",(event)=>{
     document.addEventListener("click",(event)=>{
         let target = event.target;
         let dropTarget = target.getAttribute("data-toggleTarget");
 
         let removeTarget = target.getAttribute("data-removeTarget");
+
+        let passwordTarget = target.getAttribute("data-passwordShow")
         if(dropTarget){
             handleToggleClick(dropTarget);
         }
         if(removeTarget){
             handleRemoveClick(removeTarget);
+        }
+        if(passwordTarget){
+            handleShowPassword(passwordTarget,target)
         }
     })
 })

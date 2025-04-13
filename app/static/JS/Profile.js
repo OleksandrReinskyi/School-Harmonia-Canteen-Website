@@ -1,6 +1,6 @@
 import { formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
 
-const formReset = document.getElementById("main__formReset");
+const formReset = document.getElementById("reset__form");
 const oldInput = document.getElementById("oldPassword");
 const newInput = document.getElementById("newPassword");
 

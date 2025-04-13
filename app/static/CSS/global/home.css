@@ -2,12 +2,12 @@ main {
   margin: 0 auto;
   padding-left: 2rem;
   padding-right: 2rem;
-  min-height: 100vh;
   width: 65%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  height: auto;
 }
 @media screen and (min-width: 1024px) {
   main {
@@ -25,6 +25,7 @@ main {
   }
 }
 main #calendar {
+  margin: 4rem 0;
   width: 100%;
 }
 main #calendar #controls {

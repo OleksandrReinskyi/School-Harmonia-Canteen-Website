@@ -27,12 +27,12 @@ main{
         #prompt__wrapper{
             opacity: 0;
             pointer-events: none;
-            width: 65%;
+            width: 50%;
             transition: $appearanceTransition;
 
             background-color: $blocksBg;
             border: 1px solid $elemBorders;
-            padding: 2rem 2rem;
+            padding: 1.5rem 2rem;
 
             position: relative;
             display: flex;
@@ -43,6 +43,7 @@ main{
                 margin-bottom: 2.5rem;
                 display: inline-block;
                 align-self: center;
+                line-height: 1.2em;
             }
             #prompt__buttons{
                 display: flex;

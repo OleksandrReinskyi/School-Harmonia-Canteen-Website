@@ -45,13 +45,15 @@ $changeTransition:all 0.3s ease;
     @media screen and (min-width:$pcScreenSize){
         max-width: 1000px;
 
+
     }
     @media screen and (min-width:$tabletScreenSize) and (max-width:($pcScreenSize - 1px)){
+
         max-width: 1000px;
-    
     }
 
     @media screen and (max-width:($tabletScreenSize - 1px)) {
+
         max-width: 500px;
     }
     
@@ -92,6 +94,11 @@ $changeTransition:all 0.3s ease;
         transition: $appearanceTransition;
 }
 
+%passwordInput{
+    @extend %normalInput;
+
+
+}
 
 @mixin hover__underline($bgColor, $defaultOpacity:0){
     &::before{
@@ -133,5 +140,102 @@ $changeTransition:all 0.3s ease;
             color:$bgColor
         }
 
+    }
+}
+
+%normalForm{
+    background-color: $blocksBg;
+    border: 2px $elemBorders solid ;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    width: 80%;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+
+    .form__block{
+        position: relative;
+        min-width: 70%;
+        max-width: 90%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0px 0px 1.5rem 0px;
+        font-size: 1rem;
+        .form__label{
+            font-size: 1.2rem;
+            max-width: 30%;
+        }
+        .form__button{
+            width: 100%;
+            @extend %normalButton
+        }
+        .form__input{
+            height:100%;
+            width: 70%;
+            @extend %normalInput;
+        }
+        .form__password{
+            width: 100%;
+        }
+        .password__container{
+            height:100%;
+            width: 70%;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: center;
+            .form__show-password{
+                position: absolute;
+                background-color: $blocksBg;
+                display: flex;
+                align-items: center;
+                height: 90%;
+                margin-right: 0.1rem;
+                padding: 0 0.5rem;
+                border-left: 2px $elemBorders solid;
+                cursor: pointer;
+            }
+        }
+
+    }
+
+    #form__title{
+        font-size: 3rem;
+        text-align:center;
+        margin-bottom: 2.5rem;
+        color:$textColor;
+        font-weight: bolder;
+        letter-spacing: 0.05em;
+        line-height: 1.5em;
+    }
+
+    @media screen and (max-width:($tabletScreenSize - 1px)) {
+        &{
+            width: 100%;
+            .form__block{
+                min-width: 80%;
+                flex-direction: column;
+                .form__label{
+                    margin-bottom: 0.5rem;
+                    align-self: flex-start;
+                }
+                .form__input,.password__container{
+                    width: 100%;
+                }
+                .form__button{
+                    width: 100%;
+                }
+            }   
+            #form__title{
+                color: $textColor;
+                line-height: 1.2em;
+            }
+        }
     }
 }

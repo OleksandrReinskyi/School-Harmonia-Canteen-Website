@@ -1,14 +1,22 @@
-<%- include("../partials/Header.ejs")%>
+<%- include("../partials/Head.ejs",{title:"Замовити", stylesheets:["CSS/pupil/order.css","CSS/global/globals.css","CSS/global/menu.css"]})%>
 
-<main>
-    <%- include("../partials/ServerData.ejs")%>
-    <%- include("../partials/Menu.ejs")%>
 
-    <form id="order">
-        <p id="order__status"></p>
-        <button type="submit" id="order__submit"></button>
-    </form>
-</main>
-<script defer type="module" src="JS/RenderMenu.js"></script>
-<script defer type="module" src="JS/Pupil/RequestLogic.js"></script>
+
+<body>
+    <%- include("../partials/Header.ejs")%>
+    <main>
+        <%- include("../partials/ServerData.ejs")%>
+        <%- include("../partials/Menu.ejs")%>
+    
+        <form id="order">
+            <p id="order__status"></p>
+            <button type="submit" id="order__submit"></button>
+        </form>
+    </main>
+    <%- include("../partials/Footer.ejs")%>
+    <script defer type="module" src="JS/RenderMenu.js"></script>
+    <script defer type="module" src="JS/Pupil/RequestLogic.js"></script> 
+</body>
+
+
 

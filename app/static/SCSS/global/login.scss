@@ -7,16 +7,8 @@ main{
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    #login__title{
-        font-size: 3rem;
-        text-align:center;
-        margin-bottom: 2.5rem;
-        color:$textColor;
-        font-weight: bolder;
-        letter-spacing: 0.05em;
-        line-height: 1.5em;
-    }
-    form,#info__copyright{
+   
+    #info__copyright{
         background-color: $blocksBg;
         border: 2px $elemBorders solid ;
     }
@@ -32,53 +24,17 @@ main{
         
     }
 
-    form{
+    #login__form{
         border-top-left-radius: 30px;
         border-top-right-radius: 30px;
         border-bottom: none;
 
+        @extend %normalForm;
 
-        display: flex;
-        flex-direction: column;
-
-        align-items: center;
-        justify-content: center;
-        height: auto;
-        width: 80%;
-        margin: 0 auto;
-        padding: 3rem 0;
-
-        .form__block{
-            min-width: 70%;
-            max-width: 90%;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            margin: 0px 0px 1.5rem 0px;
-            font-size: 1rem;
-            label{
-                font-size: 1.2rem;
-
-                min-width: 30%;
-            }
-
-
-            button{
-                width: 100%;
-                @extend %normalButton
-            }
-
-            
-        }
-
-        input{
-            height:100%;
-            width: 70%;
-            @extend %normalInput;
-        }
+        
 
     }
+
     @include contentWrapper();
     @media screen and (max-width:($tabletScreenSize - 1px) ) { // for phones 
         &{
@@ -86,42 +42,21 @@ main{
             width: 100vw ;
             max-width: 100vw;
             background-color: $blocksBg;
+        }
 
-        }
-        #login__title{
-            color: $textColor;
-        }
-        form{
-            height: 90%;
-            width: 100%;
-        }
         #info__copyright{
             min-width: 80%;
             padding: 0;
         }
-        form,#info__copyright{
-
+        #login__form,#info__copyright{
             border: none;
             border-radius: none;
             box-shadow: none;
         }
-        form{
-            .form__block{
-                min-width: 80%;
-                flex-direction: column;
-                label{
-                    margin-bottom: 0.5rem;
-                    align-self: flex-start;
-                }
-                input{
-                    width: 100%;
-                }
-                button{
-                    width: 100%;
-                }
-            }   
 
-
+        #login__form{
+            padding: 0;
+            width: 100%;
         }
 
 

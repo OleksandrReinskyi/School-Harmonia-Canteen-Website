@@ -1,3 +1,5 @@
+import { formatData } from "../../../helpers/Helpers.js";
+
 let prompt = document.querySelector("#prompt");
 
 let dashboardButton = document.querySelector("#prompt__dashboard");
@@ -5,13 +7,15 @@ let classesButton = document.querySelector("#prompt__classes");
 let menuButton = document.querySelector("#prompt__menu");
 let promptText = document.querySelector("#prompt__text");
 
-let closePromptButton =document.querySelector("#prompt__close");
 
 
 
 window.displayPrompt = function(event){
     event.preventDefault()
     let linkInfo = event.target.getAttribute("href");
+
+    let linkUrl = new URL(window.location.href + linkInfo.replace("/",""));
+    promptText.innerHTML = `Оберіть дію <br> ${formatData(linkUrl.searchParams.get("day"),linkUrl.searchParams.get("month"),linkUrl.searchParams.get("year"))}`
 
     let menuAdress = "menu";
     let dashboardAdress = "dashboard";

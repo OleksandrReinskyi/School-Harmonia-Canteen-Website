@@ -4,19 +4,23 @@
 <body>
     <main>
 
-        <form action="/login" method="post">
-                    <div id="login__title">Гармонія Food</div>
+        <form id="login__form" action="/login" method="post">
+                    <div id="form__title">Гармонія Food</div>
                         <div class="form__block">
-                            <label for="inputName">Логін: </label>
-                            <input type="text" required name="userName" id="inputName" placeholder="Введіть логін...">
+                            <label class="form__label" for="inputName">Логін: </label>
+                            <input class="form__input" type="text" required name="userName" id="inputName" placeholder="Введіть логін...">
                         </div>
 
                         <div class="form__block">
-                            <label for="userPassowrd">Пароль: </label>
-                            <input type="password" required name="userPassword" id="inputPassword" placeholder="Введіть пароль...">
+                            <label class="form__label" for="userPassowrd">Пароль: </label>
+                            <div class="password__container ">
+                                <input class="form__password form__input" type="password" required name="userPassword" id="inputPassword" placeholder="Введіть пароль...">
+                                <span data-passwordShow="#inputPassword" class="form__show-password">Показати</span>
+                            </div>
+                            
                         </div>
                         <div class="form__block">
-                            <button type="submit" id="submit">Увійти</button>
+                            <button type="submit" class="form__button" id="submit">Увійти</button>
                         </div>
 
 
