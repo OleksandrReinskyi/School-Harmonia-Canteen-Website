@@ -1,3 +1,4 @@
+/*Header variables*/
 main {
   width: 80%;
   flex-grow: 1;
@@ -92,7 +93,7 @@ main #menu #menu__wrapper #menu__body .menu__item .item__info > .info__field:not
   main {
     max-width: 100vw;
     width: 100vw;
-    padding-left: 0.3rem;
-    padding-right: 0.3rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 }

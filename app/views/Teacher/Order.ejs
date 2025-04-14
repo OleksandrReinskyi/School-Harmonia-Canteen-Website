@@ -8,23 +8,28 @@
 
     <form id="orders" >
         <div id="orders__table">
+            
             <div id="table__header">
                 <div class="table__row">
                     <div class="table__cell cell__number">№</div>
-                    <div class="table__cell cell__name">Учень</div>
+                    <div class="table__cell cell__name">ПІБ</div>
                     <div class="table__cell cell__checkbox">Замовлення</div>
                 </div>
             </div>
-            <div id="table__body"></div>
             <div id="table__footer">
                 <div class="table__row">
-                    <button data-checkedAll="N" data-name="OrderForAll">Вибрати всіх</button>
-                </div>
-                <div class="table__row">
-                    <button  data-name="SubmitRequest">Замовити</button>
+                    <div class="table__cell">
+                        <button data-checkedAll="N" data-name="OrderForAll">Вибрати всіх</button>
+                    </div>
+                    <div class="table__cell">
+                        <button  data-name="SubmitRequest">Замовити</button>
+                    </div>
                 </div>
 
+
             </div>
+            <div id="table__body"></div>
+
         </div>
     </form>
 

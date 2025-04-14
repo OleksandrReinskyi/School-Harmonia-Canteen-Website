@@ -1806,3 +1806,8 @@ Could not find the include file "partials/head.ejs"
     at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
     at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
     at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
+
+
+ 0: Mon Apr 14 2025 19:22 
+ METHOD: GET, URL: http://localhost:3000/CSS/global/menu.css  
+ Error: ENOENT: no such file or directory, open 'E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\static\CSS\global\menu.css'

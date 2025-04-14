@@ -4,14 +4,13 @@
 
 
 /*------ Local Variables -------*/
-$burgerHeight__HeaderPaddingTop:1.7rem; 
-$headerVerticalPadding:1.5rem;
+
 
 
 /*---------------- Global styles -------------*/
 
 main{
-    padding-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) ;
+    padding-top:$headerHeight  ;
     flex-grow: 1;
 }
 

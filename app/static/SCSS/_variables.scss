@@ -20,11 +20,14 @@ $blocksBorders:#00171f ;
 $elemBorders: #00a8e8;
 
 $textColor:#fff;
-$buttonBg:#007ea7 ;
+
 
 $deleteBorder:#f56262;
 $deleteBg:#bd2020;
- 
+
+$addBorder:#62f5a2;
+$addBg:#20bd61;
+
 
 $pcScreenSize:1024px;
 $tabletScreenSize:768px;
@@ -36,6 +39,12 @@ $zindexVeryImp:4;
 
 $appearanceTransition: all 0.5s ease;
 $changeTransition:all 0.3s ease;
+
+/*Header variables*/
+$burgerHeight__HeaderPaddingTop:1.7rem; 
+$headerVerticalPadding:1.5rem;
+
+$headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
 
 @mixin contentWrapper(){
     margin: 0 auto;
@@ -77,9 +86,7 @@ $changeTransition:all 0.3s ease;
 
 %deleteButton{}
 
-%addButton{
-    background-color: $buttonBg;
-}
+
 
 
 
