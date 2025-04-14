@@ -20,7 +20,7 @@ class PupilsTable{
             return a._name.localeCompare(b._name);
         })
         
-        let tbody = this.table.querySelector("tbody");
+        let tbody = this.table.querySelector("#table__body");
     
         for(let i in this.startPupils){
             tbody.insertAdjacentHTML("beforeend",this.createTableRow(this.startPupils[i],i))
@@ -32,16 +32,20 @@ class PupilsTable{
 
     createTableRow(pupil,index){
         return `
-            <tr data-id="${pupil.user_id}">
-                <td>${Number(index)+1}</td>
-                <td><label for="${pupil.user_id}">${pupil._name}</label></td>
-                <td><input data-name="OrderForOne" type="checkbox" id="${pupil.user_id}" class="orders_checkbox" value="true" ${pupil.ordered ? "checked" : ""}></td>
-            </tr>
+            <div class="table__row" data-id="${pupil.user_id}" data-name="SimulateOrder">
+                <div class="table__cell cell__number" data-name="SimulateOrder">${Number(index)+1}</div>
+                <div class="table__cell cell__name" data-name="SimulateOrder"><label for="${pupil.user_id}">${pupil._name}</label></div>
+                <div class="table__cell cell__checkbox" data-name="SimulateOrder">
+                <input  type="checkbox" id="${pupil.user_id}" class="orders__checkbox" value="true" ${pupil.ordered ? "checked" : ""} data-name="OrderForOne">
+                </div>
+            </div>
         `
     }
 
     changeCheckBox(target){
-        let parentId = target.closest("tr").getAttribute("data-id")
+
+        let parent = target.closest(".table__row");
+        let parentId = parent.getAttribute("data-id");
 
         let startIndex = this.startOrders.findIndex((elem)=>elem==parentId);
         let insertIndex = this.insertOrders.findIndex((elem)=>elem==parentId);
@@ -67,6 +71,24 @@ class PupilsTable{
 
     }   
 
+    /**
+     * Function made for convenience. Triggers checkbox click when other row elements with appropriate data attribute are clicked
+     */
+
+    simulateCheckBoxClick(target){
+        let parent;
+
+        if(target.classList.contains("table__row")){
+            parent = target;
+        }else{
+            parent = target.closest(".table__row");
+        }
+
+        let nestedCheckbox = parent.querySelector(`input[type="checkbox"]`);
+        nestedCheckbox.click()
+    }
+
+
     changeAllCheckBoxes(target){
         let checkBoxes = this.table.querySelectorAll("input[type='checkbox']");
         if(target.getAttribute("data-checkedAll") == "Y"){
@@ -89,8 +111,13 @@ class PupilsTable{
 
         let target = event.target;
         let dataName = target.getAttribute("data-name")
+        
         if(dataName == "OrderForOne"){
+
             this.changeCheckBox(target);
+        }
+        if(dataName == "SimulateOrder"){
+            this.simulateCheckBoxClick(target);
         }
         if(dataName == "OrderForAll"){
             event.preventDefault()
@@ -144,7 +171,7 @@ class PupilsTable{
 
 const {pupils,menu} = window.serverData;
 
-const table = document.querySelector("#orders_table");
+const table = document.querySelector("#orders__table");
 
 
 

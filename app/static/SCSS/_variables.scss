@@ -156,6 +156,13 @@ $changeTransition:all 0.3s ease;
     }
 }
 
+@mixin sectionDividers(){
+    border-bottom: 3px solid $elemBorders;
+    border-top: 3px solid $elemBorders;
+    padding: 1.5rem 0.5rem;
+}
+
+
 %normalForm{
     background-color: $blocksBg;
     border: 2px $elemBorders solid ;

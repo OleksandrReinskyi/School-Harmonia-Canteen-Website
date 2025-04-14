@@ -16,15 +16,13 @@ main{
             width: 100%;
             #menu__info{
                 color: $textColor;
-                border-bottom: 3px solid $elemBorders;
-                border-top: 3px solid $elemBorders;
                 display: grid;
                 grid-template-columns: 1fr 1fr ;
                 grid-template-rows: 1fr auto; 
                 text-align: center;
-                padding: 1.5rem 0.5rem ;
                 grid-gap: 1rem;
                 background-color: $blocksBg;
+                @include sectionDividers();
                 #menu__name,#menu__warning{
 
                     grid-column: span 2;

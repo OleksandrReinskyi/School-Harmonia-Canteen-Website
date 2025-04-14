@@ -5,9 +5,9 @@ main{
         display: flex;
         flex-direction: column;
         align-items: center;
-        border-bottom: 3px solid $elemBorders;
-        border-top: 3px solid $elemBorders;
-        padding: 1.5rem 0.5rem;
+
+        @include sectionDividers();
+
         >*:not(:last-child){
             margin-bottom: 1rem;
         }

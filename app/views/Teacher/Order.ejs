@@ -7,27 +7,25 @@
     <%- include("../partials/Menu.ejs")%>
 
     <form id="orders" >
-        <table id="orders_table">
-            <thead>
-                <tr>
-                    <th>Номер</th>
-                    <th>Учень</th>
-                    <th>Замовлення</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div id="orders__table">
+            <div id="table__header">
+                <div class="table__row">
+                    <div class="table__cell cell__number">№</div>
+                    <div class="table__cell cell__name">Учень</div>
+                    <div class="table__cell cell__checkbox">Замовлення</div>
+                </div>
+            </div>
+            <div id="table__body"></div>
+            <div id="table__footer">
+                <div class="table__row">
+                    <button data-checkedAll="N" data-name="OrderForAll">Вибрати всіх</button>
+                </div>
+                <div class="table__row">
+                    <button  data-name="SubmitRequest">Замовити</button>
+                </div>
 
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="3"> <button data-checkedAll="N" data-name="OrderForAll">Вибрати всіх</button></th>
-                </tr>
-                <tr>
-                    <th colspan="3"><button  data-name="SubmitRequest">Замовити</button></th>
-                </tr>
-            </tfoot>
-        </table>
-
+            </div>
+        </div>
     </form>
 
     <%- include("../partials/ServerData.ejs")%>
