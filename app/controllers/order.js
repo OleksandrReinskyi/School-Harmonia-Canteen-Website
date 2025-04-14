@@ -1,6 +1,7 @@
 import { SQLaccessTypes} from "../helpers/data.js";
 import { successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
 import { timeCheck, weekEndCheck } from "../helpers/Helpers.js";
+import { checkOrderByParams } from "../models/sqlmodels.js";
 import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
 import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherAdminRequest } from "../services/order.js";
 
@@ -54,6 +55,7 @@ export async function requestFromUser(req,res){
     let info = res.locals.info;
     let body = req.body;
     let query;
+    let checkFunction;
 
     if(weekEndCheck(body.day,body.month,body.year)){
         res.status(weekendForbiddenError.code).send(weekendForbiddenError.message);
@@ -62,8 +64,10 @@ export async function requestFromUser(req,res){
 
     if(req.method == "DELETE"){
         query = deleteOrder;
+        checkFunction = (day,month,year,id)=>{!checkOrderByParams(day,month,year,id)}
     }else if(req.method == "POST"){
         query = insertOrder;
+        checkFunction = checkOrderByParams;
     }
 
 
@@ -72,9 +76,9 @@ export async function requestFromUser(req,res){
         return;
     }
     if(info.access[SQLaccessTypes.orderForClass] || info.access[SQLaccessTypes.orderForAll]){
-        handleTeacherAdminRequest(body,query);
+        handleTeacherAdminRequest(body,query,checkFunction);
     }else if(info.access[SQLaccessTypes.orderForSelf]){
-        handleStudentRequest(info.id,body,query)
+        handleStudentRequest(info.id,body,query,checkFunction)
     }
 
     res.status(successMessage.code).send(successMessage.message)

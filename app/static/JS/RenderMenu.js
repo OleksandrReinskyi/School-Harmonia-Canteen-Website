@@ -49,11 +49,11 @@ function renderMenuBody(ingridients){
 function createMenuItem(item){
     return `
         <div class="menu__item">
-            <div class="item__info">
-                <p class="item__name">Назва: ${item.ingridient_name}</p>
-                <p class="item__price">Ціна: ${item.ingridient_price}</p>
-                <p class="item__weight">Вага: ${item.ingridient_weight}</p>
-            </div>
+            <ul class="item__info">
+                <li class="info__field"><span class="item__standOut">Назва:</span> ${item.ingridient_name}</li>
+                <li class="info__field"><span class="item__standOut">Ціна:</span>  ${item.ingridient_price} (грн)</li>
+                <li class="info__field"><span class="item__standOut">Вага:</span>  ${item.ingridient_weight} (гр)</li>
+            </ul>
         </div>
     `
 }

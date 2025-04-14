@@ -1,4 +1,7 @@
-<%- include("../partials/Header.ejs")%>
+<%- include("../partials/head.ejs",{title:"Замовити", stylesheets:["CSS/teacher/order.css","CSS/global/globals.css","CSS/global/menu.css"]})%>
+
+<body>
+    <%- include("../partials/Header.ejs")%>
 
 <main>
     <%- include("../partials/Menu.ejs")%>
@@ -30,5 +33,7 @@
     <%- include("../partials/ServerData.ejs")%>
 
 </main> 
- <script defer type="module" src="JS/RenderMenu.js"></script>
- <script defer type="module" src="JS/Teacher/RenderOrder.js"></script>
+<%- include("../partials/Footer.ejs")%>
+</body>
+<script defer type="module" src="JS/RenderMenu.js"></script>
+<script defer type="module" src="JS/Teacher/RenderOrder.js"></script>

@@ -6,20 +6,20 @@ const orderStatus =  document.getElementById("order__status");
 const orderSubmit = document.getElementById("order__submit");
 
 let orderedStatusMessage = "Замовлено!";
-let orderedSubmitMessage = "Відмінити замовлення"
+let orderedSubmitMessage = `<span class="item__standOut">Відмінити</span> замовлення`
 let notOrderedSubmitMessage = "Замовити"
-let notOrderedMessage = "НЕ замовлено!";
+let notOrderedMessage = `<span class="item__standOut">НЕ</span> замовлено!`;
 
 function changeOrderInfo(ordered){
     if(ordered == true){
-        orderStatus.innerText = orderedStatusMessage;
+        orderStatus.innerHTML = orderedStatusMessage;
         orderStatus.classList.add(".status__ordered");
-        orderSubmit.innerText = orderedSubmitMessage;
+        orderSubmit.innerHTML = orderedSubmitMessage;
         orderStatus.classList.add(".submit__ordered");
     }else if(ordered == false){
-        orderStatus.innerText = notOrderedMessage;
+        orderStatus.innerHTML = notOrderedMessage;
         orderStatus.classList.remove(".status__ordered");
-        orderSubmit.innerText = notOrderedSubmitMessage;
+        orderSubmit.innerHTML = notOrderedSubmitMessage;
         orderStatus.classList.remove(".submit__ordered");
     }
 }

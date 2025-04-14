@@ -64,6 +64,25 @@ export async function checkPupilById(id){
     return false;
 }
 
+
+/**
+ * Checks if there's already an order in database with following parameters:
+ * @param {Number} day 
+ * @param {Number} month 
+ * @param {Number} year 
+ * @param {Number} user_id 
+ * @returns {boolean}
+ */
+
+export async function checkOrderByParams(day,month,year,user_id) {
+    let order = (await pool.query("SELECT * FROM `order` WHERE _day = ? AND _month = ? AND _year = ? AND user_id = ?",[day,month,year,user_id]))[0][0];
+
+    if(order){
+        return true;
+    }
+    return false;
+}
+
 /**
  * Generates hashed password.
  * @param {String} password 

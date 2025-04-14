@@ -1,0 +1,34 @@
+main #order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 3px solid #00a8e8;
+  border-top: 3px solid #00a8e8;
+  padding: 1.5rem 0.5rem;
+}
+main #order > *:not(:last-child) {
+  margin-bottom: 1rem;
+}
+main #order .item__standOut {
+  color: #f56262;
+}
+main #order #order__status {
+  color: #003459;
+  font-size: 2rem;
+}
+main #order #order__submit {
+  padding: 0.5rem 0.5rem;
+  border: 1.5px solid #00a8e8;
+  text-align: center;
+  background-color: #003459;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.5s ease;
+  font-size: 1.2rem;
+}
+@media (hover: hover) {
+  main #order #order__submit:hover {
+    background-color: #fff;
+    color: #003459;
+  }
+}

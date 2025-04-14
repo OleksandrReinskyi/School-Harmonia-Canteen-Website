@@ -6,10 +6,12 @@ main{
     flex-grow: 1;
     @include contentWrapper();   
 
+    >*{
+        margin-bottom: 3rem;
+    }
     #menu{
+        margin-top: 3rem;
         width: 100%;
-        margin: 4rem 0;
-
         #menu__wrapper{
             width: 100%;
             #menu__info{
@@ -20,7 +22,7 @@ main{
                 grid-template-columns: 1fr 1fr ;
                 grid-template-rows: 1fr auto; 
                 text-align: center;
-                padding: 1rem 0.5rem ;
+                padding: 1.5rem 0.5rem ;
                 grid-gap: 1rem;
                 background-color: $blocksBg;
                 #menu__name,#menu__warning{
@@ -38,22 +40,50 @@ main{
                 margin-bottom: 2rem;
             }
             #menu__body{
-                display: flex;
-                flex-direction: column;
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+                grid-template-rows: auto;
+                grid-gap: 0.5rem;
+                align-items: stretch;
+                justify-content: center;
                 .menu__item{
-                    margin-bottom: 1rem;
                     background-color: $blocksBg;
-                    padding: 1rem 0.5rem;
-                    border: 1px solid $elemBorders;
+                    padding: 1rem 1.5rem ;
+                    border: 2px solid $elemBorders;
+
+
+                    .item__info{
+                        .item__standOut{
+                            color: $elemBorders;
+
+                        }
+                        .info__field{
+                            font-size: 1.2rem;
+                            @include listItemDecor($textColor);
+                            overflow-wrap: break-word;
+                        }
+
+
+                        >.info__field:not(:last-child){
+                            margin-bottom: 0.8rem;
+
+                        }
+
+                    }
+
+
                 }
             }
         }
+
     }
+
+    
+
     @media screen and (max-width:($tabletScreenSize - 1px)){
         max-width: 100vw;
         width: 100vw;
-        padding-left: 0;
-        padding-right: 0;
-
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
     }
 }

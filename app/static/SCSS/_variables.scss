@@ -59,17 +59,17 @@ $changeTransition:all 0.3s ease;
     
 }
 
-%normalButton{
+@mixin normalButton($bgColor,$bgHoverColor,$textColor,$textHoverColor){
     padding: 0.5rem 0.5rem;
     border: 1.5px solid $elemBorders;
     text-align: center;
-    background-color: $textColor;
-    color: $blocksBg;
+    background-color: $bgColor;
+    color:$textColor;
     font-size: 1rem;
     @media (hover: hover) {
         &:hover{
-            background-color: $blocksBg;
-            color:$textColor
+            background-color: $bgHoverColor;
+            color:$textHoverColor
         }
     }
     transition: $appearanceTransition;
@@ -96,8 +96,21 @@ $changeTransition:all 0.3s ease;
 
 %passwordInput{
     @extend %normalInput;
+}
 
 
+@mixin listItemDecor($color){
+    position:relative;
+        &:before{
+            content: "";
+            position: absolute;
+            left: -0.8rem;
+            top: 0.34em;
+            width: 6px;
+            height:6px;
+            border-radius: 100%;
+            background-color: $color;
+        }
 }
 
 @mixin hover__underline($bgColor, $defaultOpacity:0){
@@ -172,7 +185,7 @@ $changeTransition:all 0.3s ease;
         }
         .form__button{
             width: 100%;
-            @extend %normalButton
+            @include normalButton($textColor,$blocksBg,$blocksBg,$textColor);
         }
         .form__input{
             height:100%;
@@ -239,3 +252,4 @@ $changeTransition:all 0.3s ease;
         }
     }
 }
+

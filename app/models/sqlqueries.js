@@ -112,3 +112,4 @@ export let classInsertQuery = "INSERT INTO class (_name,shift_id,id) VALUES(?,?,
 export let shiftDeleteQuery = "DELETE FROM shift WHERE id = ?;"
 export let shiftUpdateQuery = "UPDATE shift SET _name = ? WHERE id=?;"
 export let shiftInsertQuery = "INSERT INTO shift (_name,id) VALUES(?,?)";
+

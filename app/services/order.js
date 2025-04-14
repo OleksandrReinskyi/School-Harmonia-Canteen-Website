@@ -74,9 +74,11 @@ export async function getViewTeacherAdmin(req,res,day,month,year,className,clien
  * @param {String} query // the query
  */
 
-export async function handleTeacherAdminRequest(body,query) { 
+export async function handleTeacherAdminRequest(body,query,checkFunction) { 
     for await(let item of body.pupils){
-        await pool.query(query,[item,body.day,body.month,body.year]);
+        if(!(await checkFunction(body.day,body.month,body.year,item))){
+            await pool.query(query,[item,body.day,body.month,body.year]);
+        }
     } 
 }
  
@@ -87,6 +89,9 @@ export async function handleTeacherAdminRequest(body,query) {
  * @param {Object} body // object from user
  * @param {String} query // the query
  */
-export async function handleStudentRequest(id,body,query) {
-    await pool.query(query,[id,body.day,body.month,body.year]);
+export async function handleStudentRequest(id,body,query,checkFunction) {
+    if(!(await checkFunction(body.day,body.month,body.year,id))){ // if student orders simultaneously with teacher, redundant orders (max - 1) should be ignored 
+        await pool.query(query,[id,body.day,body.month,body.year]);
+    }
+
 }

@@ -51,7 +51,7 @@ main{
                 width: 100%;
                 justify-content: space-between;
                 .prompt__button{
-                    @extend %normalButton;
+                    @include normalButton($textColor,$blocksBg,$blocksBg,$textColor);
                     color:$blocksBg;
                     font-size: 1.1rem;
                     &:not(:last-child){

@@ -471,10 +471,10 @@ footer #info__contact #contact__items .contact__item {
 footer #info__contact #contact__items .contact__item:before {
   content: "";
   position: absolute;
-  left: -0.7rem;
-  top: 35%;
-  width: 0.4rem;
-  height: 0.4rem;
+  left: -0.8rem;
+  top: 0.34em;
+  width: 6px;
+  height: 6px;
   border-radius: 100%;
   background-color: #00a8e8;
 }

@@ -20,9 +20,12 @@ main {
     max-width: 500px;
   }
 }
+main > * {
+  margin-bottom: 3rem;
+}
 main #menu {
+  margin-top: 3rem;
   width: 100%;
-  margin: 4rem 0;
 }
 main #menu #menu__wrapper {
   width: 100%;
@@ -35,7 +38,7 @@ main #menu #menu__wrapper #menu__info {
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr auto;
   text-align: center;
-  padding: 1rem 0.5rem;
+  padding: 1.5rem 0.5rem;
   grid-gap: 1rem;
   background-color: #003459;
   margin-bottom: 2rem;
@@ -52,20 +55,44 @@ main #menu #menu__wrapper #menu__info #menu__price.warning, main #menu #menu__wr
   grid-column: span 2;
 }
 main #menu #menu__wrapper #menu__body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-rows: auto;
+  grid-gap: 0.5rem;
+  align-items: stretch;
+  justify-content: center;
 }
 main #menu #menu__wrapper #menu__body .menu__item {
-  margin-bottom: 1rem;
   background-color: #003459;
-  padding: 1rem 0.5rem;
-  border: 1px solid #00a8e8;
+  padding: 1rem 1.5rem;
+  border: 2px solid #00a8e8;
+}
+main #menu #menu__wrapper #menu__body .menu__item .item__info .item__standOut {
+  color: #00a8e8;
+}
+main #menu #menu__wrapper #menu__body .menu__item .item__info .info__field {
+  font-size: 1.2rem;
+  position: relative;
+  overflow-wrap: break-word;
+}
+main #menu #menu__wrapper #menu__body .menu__item .item__info .info__field:before {
+  content: "";
+  position: absolute;
+  left: -0.8rem;
+  top: 0.34em;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background-color: #fff;
+}
+main #menu #menu__wrapper #menu__body .menu__item .item__info > .info__field:not(:last-child) {
+  margin-bottom: 0.8rem;
 }
 @media screen and (max-width: 767px) {
   main {
     max-width: 100vw;
     width: 100vw;
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
   }
 }
