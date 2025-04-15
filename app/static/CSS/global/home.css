@@ -86,9 +86,11 @@ main #calendar #calendar__table .table__row .table__cell {
   padding: 0.5rem;
 }
 main #calendar #calendar__table .table__row .table__cell a {
+  display: inline-block;
+  width: 100%;
   transition: all 0.3s ease;
   padding: 0.5rem;
-  border-radius: 50px;
+  border-radius: 10px;
   font-size: 1.3rem;
 }
 main #calendar #calendar__table #calendar__head {

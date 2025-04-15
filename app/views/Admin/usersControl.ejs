@@ -1,5 +1,9 @@
-<%- include("../partials/Header.ejs")%>
+
+<%- include("../partials/head.ejs",{title:"Керування користувачами", stylesheets:["../CSS/global/errorMessage.css","../CSS/global/globals.css"]})%>
+
+<body>
 <main>
+    <%- include("../partials/Header.ejs")%>
     <%- include("../partials/ServerData.ejs")%>
 <section id="teacher__forms">
     <h1 id="teacher__title">Керування вчителями</h1>
@@ -14,6 +18,12 @@
     <form id="teacher__delete">
         <label for="">Видалити вчителя: <input required type="file"></label>
         <button type="submit">Видалити</button>
+    </form>
+    <form id="teacher__password" data-name="teacher">
+        <h3>Відобразити пароль вчителя</h3>
+        <label for="">ID вчителя: <input name="teacherID" type="text" required></label>
+        <label for="">Пароль адміністратора: <input name="adminPass" type="password" required> </label>
+        <button type="submit">Відобразити</button>
     </form>
 </section>
 <section id="pupil__forms">
@@ -40,6 +50,12 @@
             <input type="number" required name="pupil_privilege" id="privilege__input">
         </label>
         <button type="submit">Змінити вид пільговика</button>
+    </form>
+    <form id="pupil__password" data-name="pupil">
+        <h3>Відобразити пароль учня</h3>
+        <label for="">ID учня: <input name="pupilID" type="text" required></label>
+        <label for="">Пароль адміністратора: <input name="adminPass" type="password" required> </label>
+        <button type="submit">Відобразити</button>
     </form>
 </section>
 <section id="privilege__forms">
@@ -115,7 +131,15 @@
     </table>
 </section>
 </main>
+<%- include("../partials/Footer.ejs")%>
+</body>
+<style>
+    body{
+        color: #000;
+    }
+</style>
 <script src="../../utils/xlsx.bundle.js" defer></script>
 <script defer type="module" src="../JS/Admin/Control/UsersControl.js"></script>  
 
 <script defer type="module" src="../JS/Admin/Control/TablesControl.js"></script>
+<script defer type="module" src="../JS/Admin/Control/PasswordView.js"></script>

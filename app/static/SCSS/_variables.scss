@@ -22,11 +22,11 @@ $elemBorders: #00a8e8;
 $textColor:#fff;
 
 
-$deleteBorder:#f56262;
-$deleteBg:#bd2020;
+$deleteBorder:#e63946;
+$deleteBg:#9b2226;
 
-$addBorder:#62f5a2;
-$addBg:#20bd61;
+$addBorder:#00b894;
+$addBg:#007f5f;
 
 
 $pcScreenSize:1024px;
@@ -83,28 +83,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
     }
     transition: $appearanceTransition;
 }
-
-%deleteButton{}
-
-
-
-
-
-%normalInput{
-    color: $textColor;
-    padding: 0.7rem 0.5rem ;
-    background-color: $blocksBg;
-    border: 2px solid $elemBorders;
-    &:focus{
-        border-color: $textColor;
-    }
-        transition: $appearanceTransition;
-}
-
-%passwordInput{
-    @extend %normalInput;
-}
-
 
 @mixin listItemDecor($color){
     position:relative;
@@ -168,6 +146,70 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
     border-top: 3px solid $elemBorders;
     padding: 1.5rem 0.5rem;
 }
+
+%deleteButton{}
+
+
+
+
+
+%normalInput{
+    color: $textColor;
+    padding: 0.7rem 0.5rem ;
+    background-color: $blocksBg;
+    border: 2px solid $elemBorders;
+    &:focus{
+        border-color: $textColor;
+    }
+        transition: $appearanceTransition;
+}
+
+%passwordInput{
+    @extend %normalInput;
+}
+
+@mixin globalPopup($bgColor,$borderColor,$textColor){
+
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: $zIndexPopUp;
+
+    opacity: 0%;
+    pointer-events: none;
+    transition: $changeTransition;
+    &.active{
+        opacity: 100%;
+        pointer-events: all;
+    }
+    >div{
+        position: relative;
+        padding: 1rem 2rem;
+        background-color: $bgColor;
+        border: 2px solid $borderColor;
+
+        margin: 1rem auto 0px auto;
+        width: 50%;
+
+
+        button{
+           @include closeWindow__button($textColor,$borderColor,$bgColor)
+        }
+        @media screen and (max-width:($tabletScreenSize - 1px) ) {
+            &{
+                width: 90%;
+            }
+
+        }
+
+
+    }
+}
+
+
+
 
 
 %normalForm{

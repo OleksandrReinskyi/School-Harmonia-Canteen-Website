@@ -3,8 +3,6 @@
 @use "errorMessage";
 
 
-/*------ Local Variables -------*/
-
 
 
 /*---------------- Global styles -------------*/
@@ -22,9 +20,6 @@ body{
     min-height: 100vh;
 }
 
-#errorMessage{
-    margin-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
-}
 
 /*Shadow effect when opening header*/
 #header__shadow{
@@ -45,6 +40,10 @@ body{
     }
 }
 
+
+#errorMessage,#successMessage{
+    margin-top: ($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
+}
 
 /*-------------- HEADER -------------*/
 header{

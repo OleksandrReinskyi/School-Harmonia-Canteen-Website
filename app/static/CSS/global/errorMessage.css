@@ -5,34 +5,86 @@
   left: 0;
   width: 100%;
   z-index: 3;
+  opacity: 0%;
+  pointer-events: none;
+  transition: all 0.3s ease;
 }
-#errorMessage #errorBody {
+#errorMessage.active {
+  opacity: 100%;
+  pointer-events: all;
+}
+#errorMessage > div {
   position: relative;
   padding: 1rem 2rem;
-  background-color: #bd2020;
-  border: 2px solid #f56262;
+  background-color: #9b2226;
+  border: 2px solid #e63946;
   margin: 1rem auto 0px auto;
   width: 50%;
 }
-#errorMessage #errorBody button {
+#errorMessage > div button {
   position: absolute;
   top: 5px;
   right: 5px;
   transition: all 0.3s ease;
   width: 2rem;
   height: 2rem;
-  color: #bd2020;
+  color: #9b2226;
   background-color: #fff;
   z-index: 3;
 }
 @media (hover: hover) {
-  #errorMessage #errorBody button:hover {
-    background-color: #f56262;
+  #errorMessage > div button:hover {
+    background-color: #e63946;
     color: #fff;
   }
 }
 @media screen and (max-width: 767px) {
-  #errorMessage #errorBody {
+  #errorMessage > div {
+    width: 90%;
+  }
+}
+
+#successMessage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  opacity: 0%;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+#successMessage.active {
+  opacity: 100%;
+  pointer-events: all;
+}
+#successMessage > div {
+  position: relative;
+  padding: 1rem 2rem;
+  background-color: #007f5f;
+  border: 2px solid #00b894;
+  margin: 1rem auto 0px auto;
+  width: 50%;
+}
+#successMessage > div button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  transition: all 0.3s ease;
+  width: 2rem;
+  height: 2rem;
+  color: #007f5f;
+  background-color: #fff;
+  z-index: 3;
+}
+@media (hover: hover) {
+  #successMessage > div button:hover {
+    background-color: #00b894;
+    color: #fff;
+  }
+}
+@media screen and (max-width: 767px) {
+  #successMessage > div {
     width: 90%;
   }
 }

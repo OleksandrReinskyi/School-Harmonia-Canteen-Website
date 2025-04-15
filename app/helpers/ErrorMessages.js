@@ -69,26 +69,24 @@ export function handleErrors(err,document){
         console.error(err);
         error = scriptError(err);
     }
-    document.querySelector("#errorMessage")?.remove();
+    let errMsg = document.querySelector("#errorMessage");
 
-    let placeWrapper = document.createElement("div");
-    placeWrapper.setAttribute("id","errorMessage")
+    errMsg.querySelector("#error__text").innerHTML = error.replace(/\n/g,"<br>");;
+    errMsg.classList.add("active");
+}
 
-    let body = document.createElement("div");
-    body.setAttribute("id","errorBody")
 
-    let text = document.createElement("p");
-    text.innerHTML = error.replace(/\n/g,"<br>");;
-    body.appendChild(text);
+/**
+ * Displays success messages on frontend.
+ * @param {String} msg 
+ * @param {Node} document 
+ */
 
-    let button = document.createElement("button");
-    button.innerText = "X";
-    button.addEventListener("click",(event)=>{
-        placeWrapper.remove()
-    })
-    body.appendChild(button)
-    placeWrapper.appendChild(body);
-    document.querySelector("main").insertAdjacentElement("beforebegin",placeWrapper)
+export function displaySuccess(msg,document){
+    let sucMsg = document.querySelector("#successMessage");
+
+    sucMsg.querySelector("#success__text").innerHTML = msg.replace(/\n/g,"<br>");;
+    sucMsg.classList.add("active");
 }
 
 

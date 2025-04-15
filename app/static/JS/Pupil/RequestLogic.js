@@ -1,4 +1,4 @@
-import {formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js"
+import {displaySuccess, formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js"
 let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");
@@ -40,7 +40,7 @@ async function sendRequest(type) {
     if(!response.ok){
         throw await formatErrors(response)
     }else{
-        alert(await response.text())
+        displaySuccess(await response.text(),document)
     }
 
 }

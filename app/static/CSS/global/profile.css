@@ -134,6 +134,7 @@ main #reset #greeting {
   font-size: 1.5rem;
   text-align: center;
   margin: 0 0.2rem;
+  line-height: 1.3em;
 }
 main #reset #reset__form {
   margin: 2rem 1rem;

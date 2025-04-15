@@ -89,7 +89,7 @@ main #orders #orders__table #table__body .table__row .table__cell .orders__check
   position: absolute;
   width: 1rem;
   height: 3px;
-  background-color: #20bd61;
+  background-color: #007f5f;
   opacity: 0;
   background-color: #fff;
   transition: all 0.3s ease;

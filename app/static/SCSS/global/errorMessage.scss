@@ -1,29 +1,9 @@
 @use "../variables" as *;
 
 #errorMessage{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: $zIndexPopUp;
+    @include globalPopup($deleteBg,$deleteBorder,$textColor);
+}
 
-    #errorBody{
-        position: relative;
-        padding: 1rem 2rem;
-        background-color: $deleteBg;
-        border: 2px solid $deleteBorder;
-
-        margin: 1rem auto 0px auto;
-        width: 50%;
-
-        button{
-           @include closeWindow__button($textColor,$deleteBorder,$deleteBg)
-        }
-        @media screen and (max-width:($tabletScreenSize - 1px) ) {
-            &{
-                width: 90%;
-            }
-
-        }
-    }
+#successMessage{
+    @include globalPopup($addBg,$addBorder,$textColor)
 }

@@ -11,7 +11,7 @@ main #order > *:not(:last-child) {
   margin-bottom: 1rem;
 }
 main #order .item__standOut {
-  color: #f56262;
+  color: #e63946;
 }
 main #order #order__status {
   color: #003459;

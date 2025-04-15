@@ -95,3 +95,12 @@ export async function generateHashedPassword(password){
 } 
 
 
+export async function findUserById(id,password,table) {
+    let rows = (await pool.query(`SELECT * FROM ${table} WHERE id = ?`,[id]))[0];
+
+    if (rows.length > 0 && bcrypt.compareSync(password, rows[0]._password)) {
+        return rows[0];
+    }
+    return null;
+}
+

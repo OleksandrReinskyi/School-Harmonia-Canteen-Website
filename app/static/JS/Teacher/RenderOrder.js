@@ -1,4 +1,4 @@
-import { setUpErrorHandling,formatErrors } from "../../../helpers/ErrorMessages.js";
+import { setUpErrorHandling,formatErrors, displaySuccess } from "../../../helpers/ErrorMessages.js";
 
 
 
@@ -144,7 +144,7 @@ class PupilsTable{
         if(!response.ok){
             throw await formatErrors(response);
         }
-        alert(await response.text())
+        displaySuccess(await response.text(),document)
     }
     
     async sendAllRequests(){

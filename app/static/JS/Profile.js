@@ -1,4 +1,4 @@
-import { formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
+import { displaySuccess, formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
 
 const formReset = document.getElementById("reset__form");
 const oldInput = document.getElementById("oldPassword");
@@ -26,7 +26,7 @@ formReset.addEventListener("submit",async (event)=>{
     if(!response.ok){
         throw await formatErrors(response);
     }
-    alert(await response.text())
+    displaySuccess(await response.text(),document)
 
 })
 

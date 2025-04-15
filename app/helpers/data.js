@@ -5,6 +5,8 @@ export const SQLTables = { // must have the same values as SQL tables
 }
 
 
+
+
 export let backupsPath = "db";  //folder where backups of database are stored
 
 export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`
@@ -34,7 +36,8 @@ export const SQLaccessTypes = {
     db:"canControlDB",
     menu:"canControlMenu",
     export: "canExport",
-    exportAll: "canExportForAll"
+    exportAll: "canExportForAll",
+    viewPassword:"canViewPassword"
 }
 
 export let idOfNotPrivileged = 5;
