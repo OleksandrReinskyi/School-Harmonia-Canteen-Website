@@ -26,6 +26,7 @@ formReset.addEventListener("submit",async (event)=>{
     if(!response.ok){
         throw await formatErrors(response);
     }
+
     displaySuccess(await response.text(),document)
 
 })

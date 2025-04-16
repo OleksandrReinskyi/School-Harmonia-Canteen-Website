@@ -1,4 +1,4 @@
-import { formatErrors, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 
 /**
@@ -8,8 +8,7 @@ import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders} = window.docx; // webpack assigns this one to window only if the .bundle.js file is included into html through <script>  
 
-
-let {ingridients,menu,allIngridients} = window.serverData;
+let {ingridients,menu} = window.serverData;
 
 class Helpers{
     /**
@@ -117,7 +116,7 @@ class Helpers{
  */
 
 class MenuData{
-    constructor(info,startIngridients){
+    constructor(info){
         this.info = info;
         this.view = new MenuView(document.querySelector("#menu__info"),document.querySelector("#menu__body"),this)
 
@@ -133,7 +132,7 @@ class MenuData{
         let newPrice = 0;
         for(let i of this.currentIngridients){
             newPrice = (newPrice*100 + i.price*100)/100; // avoid floating number error
-        } 
+        }
         this.info.price = newPrice;
         this.view.renderMenuInfo();
     }
@@ -177,6 +176,8 @@ class MenuData{
      * Sends all requests to servers;
      */
     async sendAllRequests(){ 
+        if(this.info.price != this.info.maxPrice) throw formatSciptWarning("Сукупна ціна блюд відрізняється від ціни, яку сплачують учні, що не є пільговиками! <br> (Колонка 'Ціна замовлення' в таблиці 'Керування пільгами' для рядка 'Без пільги')")
+
         let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
         let currentFormatted = Helpers.normalizeData(this.currentIngridients)
         await Helpers.sendIngridientRequest(currentFormatted,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");

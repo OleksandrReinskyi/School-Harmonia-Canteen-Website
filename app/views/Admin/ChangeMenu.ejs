@@ -1,3 +1,6 @@
+<%- include("../partials/head.ejs",{title:"Зміна меню", stylesheets:["CSS/Admin/menu.css","CSS/global/globals.css"]})%>
+<body>
+
 <%- include("../partials/Header.ejs")%>
 
 <main>
@@ -22,8 +25,12 @@
     <a href="" id="export__link"></a>
 </main>
 <%- include("../partials/ServerData.ejs")%> 
+<%- include("../partials/Footer.ejs")%> 
+
 <script src="utils/docx.bundle.js"></script>
 <script type="module" src="JS/Admin/ChangeMenu.js"></script>
+</body>
+
 
 
 

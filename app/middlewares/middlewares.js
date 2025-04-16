@@ -3,6 +3,7 @@ import { verifyJWT, redirectJWT } from "../services/jwtservice.js";
 import path from 'path'
 import { accessError, unforseenError } from "../helpers/ErrorMessages.js";
 import pool from "../api/connectDB.js"
+import { getPermissions } from "../api/userPermissions.js";
 
 
 /**
@@ -35,6 +36,7 @@ export async function redirectMiddleware(req,res,next){
         let info = await redirectJWT(req,res,"/login");
         if(info != null){
             res.locals.info = info;
+            res.locals.info.access = await getPermissions(res.locals.info.id);
             next()
         }else{
             return;
@@ -48,15 +50,22 @@ export async function redirectMiddleware(req,res,next){
 
 
 
-
+/**
+ * Checks if current user has the permission to do something
+ */
 export async function checkAccess(req,res,next,accessName) {
-    if(res.locals.info.access[accessName]){
+    let permissions = await getPermissions(res.locals.info.id);
+    if(permissions[accessName]){
         next();
     }else{ 
         res.redirect("/login");
     }
 }
   
+
+/**
+ * Makes previous function mountable as a middleware.
+ */
 export function checkAccessWrapper(accessName){
     return (req,res,next)=>{
         checkAccess(req,res,next,accessName);

@@ -1,6 +1,6 @@
 import { SQLTables } from "../helpers/data.js";
 import { loginError, successMessage, unforseenError } from "../helpers/ErrorMessages.js";
-import { findUser } from "../models/sqlmodels.js";
+import { checkPasswordByLogin } from "../models/sqlmodels.js";
 import jwt from "jsonwebtoken"
 import { verifyJWT } from "../services/jwtservice.js";
 import pool from "../api/connectDB.js"
@@ -31,17 +31,15 @@ export async function getView(req,res,next) {
 
 export async function login(req,res) {
     let {userName,userPassword} = req.body;
-    let user = (await findUser(userName,userPassword));
+    let user = (await checkPasswordByLogin(userName,userPassword));
     
-    let userTypeQuery = "SELECT * FROM user_type WHERE id = ?";
+
     if(user){
         let type = user.user_type
         let jwtObject = {
             id:user.id,
             name:user._name,
-            login:user._login,
-            user_type: type,
-            access: (await pool.query(userTypeQuery,[user.user_type]))[0][0]
+            login:user._login
         };
 
         if(type==SQLTables.teacher){
@@ -49,8 +47,10 @@ export async function login(req,res) {
         }else if(type==SQLTables.pupil){
             jwtObject._class = user._class;
         }
-
-        jwt.sign(jwtObject,process.env.JWT_SECRET,{expiresIn:"30m"},(err,token)=>{
+        jwt.sign(jwtObject,process.env.JWT_SECRET,{
+            algorithm: "HS256",
+            expiresIn: "15m"  
+        },(err,token)=>{
                 if(err) throw err;
                 res.cookie("token",token,{
                     httpOnly:true,

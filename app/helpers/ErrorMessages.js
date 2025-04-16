@@ -48,7 +48,7 @@ export async function formatErrors(response){
 }
 
 /**
- * Indicates that a message is not an error, but a warning that should not be displayed with an andvice to report it to admin
+ * Indicates that a message is not an error, but a warning that should not be displayed with an advice to report it to admin
  */
 
 export function formatSciptWarning(message){

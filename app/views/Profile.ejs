@@ -4,13 +4,13 @@
     <%- include("partials/Header.ejs")%>
 <main>
     <section id="reset">
-         <h1 id="greeting">Привіт, <%- name %>! <br> (Ваш ID - <%- id%>)</h1>
+         <h1 id="greeting">Привіт, <%- name %>!</h1>
         <form id="reset__form">
-            <h2 id="form__title">Зміна паролю</h2>
+            <h2 class="form__title">Зміна вашого паролю</h2>
             <div class="form__block">
                 <label class="form__label" for="#oldPassword">Cтарий пароль</label>
                 <div class="password__container ">
-                    <input class="form__input" name="oldPassword" id="oldPassword" type="password" placeholder="Введіть старий пароль...">
+                    <input class="form__input" name="oldPassword" id="oldPassword" type="password" placeholder="Введіть старий пароль..." required>
                     <span data-passwordShow="#oldPassword" class="form__show-password">Показати</span>
                 </div>
 
@@ -18,7 +18,7 @@
             <div class="form__block">
                 <label class="form__label" for="#newPassowrd" >Новий пароль</label>
                 <div class="password__container">
-                    <input class="form__input" name="newPassword" id="newPassword" placeholder="Введіть новий пароль..." type="password">
+                    <input class="form__input" name="newPassword" id="newPassword" placeholder="Введіть новий пароль..." type="password" required>
                     <span data-passwordShow="#newPassword" class="form__show-password">Показати</span>
                 </div>
 
@@ -29,7 +29,35 @@
         </form>
 
     </section>
-   
+   <% if(info.access["canChangePasswordForClass"]){ %>
+        <section id="reset-pupils">
+            <form id="reset-pupils__form">
+                <h2 class="form__title">Зміна паролю для учнів</h2>
+                <div class="form__block">
+                    <label class="form__label" for="">Логін учня</label>
+                    <input class="form__input" name="login" required id="pupilLogin" type="text" placeholder="Введіть логін учня...">
+                </div>
+                <div class="form__block">
+                    <label class="form__label" for="#newPassowrd" >Ваш пароль</label>
+                    <div class="password__container">
+                        <input class="form__input" name="teacherPassword" id="oldTeacherPassword" placeholder="Введіть ваш пароль..." type="password" required>
+                        <span data-passwordShow="#oldTeacherPassword" class="form__show-password">Показати</span>
+                    </div>
+                </div>
+                <div class="form__block">
+                    <label class="form__label" for="#newPassowrd" >Новий пароль учня</label>
+                    <div class="password__container">
+                        <input class="form__input" name="newPupilPassword" id="newPupilPassword" placeholder="Введіть новий пароль..." type="password" required>
+                        <span data-passwordShow="#newPupilPassword" class="form__show-password">Показати</span>
+                    </div>
+                </div>
+                <div class="form__block">
+                    <button class="form__button" type="submit">Змінити</button>
+                </div>
+            </form>
+        </section>
+        <script src="../JS/Teacher/PasswordView.js" type="module"></script>
+   <%}%>
 </main> 
 <%- include("partials/Footer.ejs")%>
 <script src="JS/Profile.js" type="module"></script>

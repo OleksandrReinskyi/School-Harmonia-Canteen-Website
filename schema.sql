@@ -27,7 +27,7 @@ CREATE TABLE user_type(
     canControlMenu BOOLEAN NOT NULL DEFAULT FALSE,
     canExport BOOLEAN NOT NULL DEFAULT FALSE,
     canExportForAll BOOLEAN NOT NULL DEFAULT FALSE,
-    canViewPassword BOOLEAN NOT NULL DEFAULT FALSE
+    canChangePasswordForClass BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE privilege(
@@ -51,7 +51,7 @@ CREATE TABLE teacher(
 
 CREATE TABLE pupil(
     id varchar(20) PRIMARY KEY NOT NULL,
-    _name varchar(255) NOT NULL UNIQUE,
+    _name varchar(255) NOT NULL,
     _login varchar(255) NOT NULL UNIQUE,
     _password text NOT NULL,
     class integer NOT NULL,
@@ -161,8 +161,8 @@ INSERT INTO menu_ingridients VALUES(2,"Gowno",10,200);
 INSERT INTO menu_ingridients VALUES(3,"123",50,10);
 
 INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
-INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false,false);
-INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,true);
+INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false,true);
+INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,false);
 
 INSERT INTO privilege VALUES(1,"ст.10","#F3E447",5);
 INSERT INTO privilege VALUES(2,"ВПО ","#F78688",0);

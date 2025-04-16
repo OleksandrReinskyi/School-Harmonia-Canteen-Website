@@ -22,7 +22,9 @@ export async function redirectJWT(req,res,location){
 
 export function verifyJWT(token){ 
     return new Promise((res,rej)=>{
-        jwt.verify(token,process.env.JWT_SECRET,{},(err,info)=>{
+        jwt.verify(token,process.env.JWT_SECRET,{
+            algorithms:["HS256"]
+        },(err,info)=>{
             if(err){
                 rej(err);
             }else{

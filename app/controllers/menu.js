@@ -1,6 +1,7 @@
 import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
 import { successMessage } from "../helpers/ErrorMessages.js";
+import { idOfNotPrivileged } from "../helpers/data.js";
 
 /**
  * Gets all of the necessary data to load on page where admin can update certain menu on certain day.
@@ -20,6 +21,9 @@ export async function getMenuUpdatePage(req,res){
         ingridients = (await pool.query(ingridientsInMenu,[menu.id]))[0]
     } 
     menu.date = date;
+
+    menu.maxPrice = (await pool.query("SELECT price FROM privilege WHERE id = ?",[idOfNotPrivileged]))[0][0].price; // the price that all non-privileged must pay for the order
+
     res.render("Admin/ChangeMenu.ejs",{
         data:{
             ingridients:ingridients,

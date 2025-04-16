@@ -2032,3 +2032,135 @@ Could not find the include file "partials/head.ejs"
     at findUserById (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:101:35)
     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
     at async getPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/control/passwordView.js:11:26)
+
+
+ 0: Wed Apr 16 2025 18:59 
+ METHOD: GET, URL: http://localhost:3000/home  
+ TypeError: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Home.ejs:1
+ >> 1| <%- include("partials/head.ejs",{title:"Головна", stylesheets:["CSS/global/home.css","CSS/global/globals.css", (info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ? "CSS/admin/prompt.css" : "")]})%>
+    2| 
+    3| <body>
+    4| <%- include("partials/Header.ejs")%>
+
+Cannot read properties of undefined (reading 'canControlMenu')
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:136)
+    at Home (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
+    at ServerResponse.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\response.js:1049:7)
+    at res.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express-ejs-layouts\lib\express-layouts.js:77:18)
+    at getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/home.js:9:21)
+
+
+ 0: Wed Apr 16 2025 20:13 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ ReferenceError: body is not defined
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:52:17)
+    at file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/helpers/Helpers.js:53:26
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\layer.js:95:5)
+    at E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\index.js:284:15
+    at Function.process_params (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\index.js:280:10)
+    at Function.handle (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\router\index.js:175:3)
+
+
+ 0: Wed Apr 16 2025 20:13 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: data and hash arguments required
+    at Object.compareSync (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\bcrypt\bcrypt.js:166:15)
+    at checkPasswordByLogin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:28:35)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:53:10)
+
+
+ 0: Wed Apr 16 2025 20:18 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id='O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:20 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:21 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE ppl.id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 1: Wed Apr 16 2025 20:21 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE ppl.id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:22 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE ppl.id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:23 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE ppl._login = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:23 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE ppl.id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:25 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:26 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id = 'O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:26 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ Error: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE id =  SET _password='O#123'' at line 1
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:68:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+ 0: Wed Apr 16 2025 20:26 
+ METHOD: POST, URL: http://localhost:3000/profile/pupilsPass  
+ TypeError: res.code is not a function
+    at changePupilsPassword (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/profile.js:70:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)

@@ -12,7 +12,7 @@ import { SQLTables } from "../helpers/data.js";
  
 */
 
-export async function findUser(login,password){ 
+export async function checkPasswordByLogin(login,password){ 
 
     let rows;
     for await(let i of Object.keys(SQLTables)){
@@ -31,6 +31,17 @@ export async function findUser(login,password){
         return null;
     }
 
+}
+
+
+export async function findUserById(id) {
+    for await(let i of Object.keys(SQLTables)){
+        let rows = (await pool.query(`SELECT * FROM ${i} WHERE id = ?`,[id]))[0];
+        if (rows.length > 0){
+            return rows[0];
+        }
+    }
+    return null;
 }
 
 /**
@@ -95,12 +106,4 @@ export async function generateHashedPassword(password){
 } 
 
 
-export async function findUserById(id,password,table) {
-    let rows = (await pool.query(`SELECT * FROM ${table} WHERE id = ?`,[id]))[0];
-
-    if (rows.length > 0 && bcrypt.compareSync(password, rows[0]._password)) {
-        return rows[0];
-    }
-    return null;
-}
 

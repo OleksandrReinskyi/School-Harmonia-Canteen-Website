@@ -37,7 +37,7 @@ export const SQLaccessTypes = {
     menu:"canControlMenu",
     export: "canExport",
     exportAll: "canExportForAll",
-    viewPassword:"canViewPassword"
+    changePasswordClass:"canChangePasswordForClass"
 }
 
 export let idOfNotPrivileged = 5;

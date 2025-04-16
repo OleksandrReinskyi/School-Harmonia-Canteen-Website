@@ -20,7 +20,6 @@ import controlUsersRouter from "./app/routers/control/users.js"
 import dashboardRouter from "./app/routers/dashboard.js"
 import profileRouter from "./app/routers/profile.js"
 import databaseRouter from "./app/routers/control/database.js"
-import viewPasswordRouter from "./app/routers/control/passwordView.js"
 import exportRouter from "./app/routers/export.js"
 
 import { errorHandler } from "./app/helpers/Helpers.js";
@@ -56,8 +55,6 @@ app.use("/menu",menuRouter)
 app.use("/control/users",controlUsersRouter)
 
 app.use("/control/database",databaseRouter);
-
-app.use("/control/viewPass",viewPasswordRouter)
 
 app.use("/dashboard", dashboardRouter)
  
