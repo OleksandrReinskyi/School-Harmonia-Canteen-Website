@@ -65,13 +65,32 @@ header{
         .header__item:not(:last-child){
             margin: 0 2rem 0 0;
         }
-        .header__item{
-            font-size: 1.2rem;
+        .header__link,#title__text,#title__icon{
+            font-size: 1.1rem;
         }
         #logout__item{
             margin-left: auto;
             background-color: $deleteBorder;
-            padding: 0.3rem 0.3rem;
+
+            border-radius: 10px;
+            transition: $changeTransition;
+            @media (hover:hover){
+                &:hover{
+                    background-color: $elemBorders;
+                    #logout{
+                        color: $footHeadBg;
+                    }
+                }
+
+            }
+            #logout{
+                padding: 0.5rem;
+                display: inline-block;
+                transition: $changeTransition;
+                &::before{
+                    display: none;
+                }
+            }
         }
         .header__link{
             color: $textColor;
@@ -83,44 +102,22 @@ header{
         #header__list{
             position: relative;
             
-            // For pc's - this list shows on hover
-            @media(hover:hover){ 
-                #list__links{
-                    max-height: auto;
-                    opacity: 0;
-                    pointer-events: none;
-                }
-                &:hover {
-                    #list__links{
-                        opacity: 100%;
-                        pointer-events: all;
-                    }
-                }
-                #title__icon{
-                    display: none;
-                }
-                #list__title{
-                    cursor: pointer;
-                }
+            #list__links{
+                max-height: 0;
+                overflow: hidden;
+                opacity: 100%;
+                pointer-events: all;
             }
-
-            // for wide tablets or touch screens this list shows on click
-            @media (hover:none){  
-                #list__links{
-                    max-height: 0;
-                    overflow: hidden;
-                    opacity: 100%;
-                    pointer-events: all;
-                }
-                #title__icon{
-                    display: inline;
-                    margin-left: 0.5rem;
-                }
-                #list__title{
-                    display: flex;
-                    flex-direction: row;
-                }
+            #title__icon{
+                display: inline;
+                margin-left: 0.5rem;
             }
+            #list__title{
+                display: flex;
+                flex-direction: row;
+                cursor: pointer;
+            }
+            
 
             #title__icon{
                 transition: $changeTransition;
@@ -134,7 +131,7 @@ header{
                 @media screen and (min-width:$pcScreenSize) {
                     &{
                         position: absolute;
-                        top:1.2rem;
+                        top:1.5rem;
                         left: 0;
                     }
 
@@ -143,7 +140,6 @@ header{
                 inline-size: max-content;
                
                 transition: $changeTransition;
-                transition-delay: 0.1s;
 
                 align-items: start;
                 display: flex;
@@ -155,8 +151,8 @@ header{
 
                 li{
                     display: inline-block;
-                    min-height: 2.5rem;
-                    padding: 0  0.4rem;
+                    min-height: 2.7rem;
+                    padding: 0  0.5rem;
 
                     display: flex;
                     align-items: center;
@@ -176,7 +172,6 @@ header{
         display: none;
         width: 40px;
         height: $burgerHeight__HeaderPaddingTop;
-
         &::before,&::after,span{
             content: "";
             width: 100%;
@@ -184,13 +179,13 @@ header{
             background-color: $textColor;
             position: absolute;
             left: 0;
-            transition: all 0.3s ease ;
+            transition: $appearanceTransition ;
         }
         &::before{
             top: 0;
         }
         &::after{
-            bottom: 0;
+            top: calc(100% - 3px);
         }
         span{
             top: 45%;
@@ -204,7 +199,8 @@ header{
             ul{left: 0;}
             #header__burger{
                 &::before{
-                    opacity: 0;
+                    top: 50%;
+                    transform: rotate(-45deg);
                 }
 
                 &::after{
@@ -212,8 +208,7 @@ header{
                     transform: rotate(45deg);
                 }
                 span{
-                    top: 50%;
-                    transform: rotate(-45deg);
+                    opacity: 0;
                 }
             }
         }
@@ -229,7 +224,6 @@ header{
             padding: ($burgerHeight__HeaderPaddingTop+2*$headerVerticalPadding) 0 0 0;
             background-color: $footHeadBg;
             .header__link{
-                display: inline-block;
                 font-size: $h1FontSize;
                 width: 100%;
                 height: 100%;
@@ -245,6 +239,14 @@ header{
                 border-top:1px solid $textColor; 
                 width: 100%;
                 height: 4rem;
+            }
+
+            #logout__item{
+                border-radius: 0px;
+                #logout{
+                    display: flex;
+                    
+                }
             }
 
             #header__list{

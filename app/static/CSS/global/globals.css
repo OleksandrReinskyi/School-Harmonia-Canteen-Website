@@ -256,13 +256,30 @@ header ul {
 header ul .header__item:not(:last-child) {
   margin: 0 2rem 0 0;
 }
-header ul .header__item {
-  font-size: 1.2rem;
+header ul .header__link, header ul #title__text, header ul #title__icon {
+  font-size: 1.1rem;
 }
 header ul #logout__item {
   margin-left: auto;
   background-color: #e63946;
-  padding: 0.3rem 0.3rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+@media (hover: hover) {
+  header ul #logout__item:hover {
+    background-color: #00a8e8;
+  }
+  header ul #logout__item:hover #logout {
+    color: #003459;
+  }
+}
+header ul #logout__item #logout {
+  padding: 0.5rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+header ul #logout__item #logout::before {
+  display: none;
 }
 header ul .header__link {
   color: #fff;
@@ -272,53 +289,34 @@ header ul .header__link::before {
   transition: all 0.3s ease;
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  bottom: -1px;
+  left: 1px;
+  width: 0;
   height: 2px;
-  opacity: 0;
   background-color: #fff;
 }
 @media (hover: hover) {
   header ul .header__link:hover::before {
-    opacity: 100%;
+    width: 100%;
   }
 }
 header ul #header__list {
   position: relative;
 }
-@media (hover: hover) {
-  header ul #header__list #list__links {
-    max-height: auto;
-    opacity: 0;
-    pointer-events: none;
-  }
-  header ul #header__list:hover #list__links {
-    opacity: 100%;
-    pointer-events: all;
-  }
-  header ul #header__list #title__icon {
-    display: none;
-  }
-  header ul #header__list #list__title {
-    cursor: pointer;
-  }
+header ul #header__list #list__links {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 100%;
+  pointer-events: all;
 }
-@media (hover: none) {
-  header ul #header__list #list__links {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 100%;
-    pointer-events: all;
-  }
-  header ul #header__list #title__icon {
-    display: inline;
-    margin-left: 0.5rem;
-  }
-  header ul #header__list #list__title {
-    display: flex;
-    flex-direction: row;
-  }
+header ul #header__list #title__icon {
+  display: inline;
+  margin-left: 0.5rem;
+}
+header ul #header__list #list__title {
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
 }
 header ul #header__list #title__icon {
   transition: all 0.3s ease;
@@ -329,7 +327,6 @@ header ul #header__list #title__icon.active {
 header ul #header__list #list__links {
   inline-size: max-content;
   transition: all 0.3s ease;
-  transition-delay: 0.1s;
   align-items: start;
   display: flex;
   flex-direction: column;
@@ -339,14 +336,14 @@ header ul #header__list #list__links {
 @media screen and (min-width: 1024px) {
   header ul #header__list #list__links {
     position: absolute;
-    top: 1.2rem;
+    top: 1.5rem;
     left: 0;
   }
 }
 header ul #header__list #list__links li {
   display: inline-block;
-  min-height: 2.5rem;
-  padding: 0 0.4rem;
+  min-height: 2.7rem;
+  padding: 0 0.5rem;
   display: flex;
   align-items: center;
 }
@@ -359,16 +356,15 @@ header ul #header__list #list__links li a::before {
   transition: all 0.3s ease;
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  bottom: -1px;
+  left: 1px;
+  width: 0;
   height: 2px;
-  opacity: 0;
   background-color: #003459;
 }
 @media (hover: hover) {
   header ul #header__list #list__links li a:hover::before {
-    opacity: 100%;
+    width: 100%;
   }
 }
 header #header__burger {
@@ -384,13 +380,13 @@ header #header__burger::before, header #header__burger::after, header #header__b
   background-color: #fff;
   position: absolute;
   left: 0;
-  transition: all 0.3s ease;
+  transition: all 0.5s ease;
 }
 header #header__burger::before {
   top: 0;
 }
 header #header__burger::after {
-  bottom: 0;
+  top: calc(100% - 3px);
 }
 header #header__burger span {
   top: 45%;
@@ -400,15 +396,15 @@ header #header__burger span {
     left: 0;
   }
   header.active #header__burger::before {
-    opacity: 0;
+    top: 50%;
+    transform: rotate(-45deg);
   }
   header.active #header__burger::after {
     top: 50%;
     transform: rotate(45deg);
   }
   header.active #header__burger span {
-    top: 50%;
-    transform: rotate(-45deg);
+    opacity: 0;
   }
   header ul {
     flex-direction: column;
@@ -423,7 +419,6 @@ header #header__burger span {
     background-color: #003459;
   }
   header ul .header__link {
-    display: inline-block;
     font-size: 1.7rem;
     width: 100%;
     height: 100%;
@@ -439,6 +434,12 @@ header #header__burger span {
     border-top: 1px solid #fff;
     width: 100%;
     height: 4rem;
+  }
+  header ul #logout__item {
+    border-radius: 0px;
+  }
+  header ul #logout__item #logout {
+    display: flex;
   }
   header ul #header__list {
     height: auto;

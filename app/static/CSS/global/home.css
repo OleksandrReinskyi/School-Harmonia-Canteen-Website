@@ -110,6 +110,7 @@ main #calendar #calendar__table #calendar__body .table__row .table__cell a:hover
 }
 @media screen and (max-width: 1023px) {
   main {
+    max-width: 100%;
     width: 100%;
     padding-left: 1rem;
     padding-right: 1rem;

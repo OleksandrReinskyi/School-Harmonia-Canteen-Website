@@ -2,9 +2,17 @@ import path  from "path";
 import fs from "fs";
 import schedule from "node-schedule"
 import {exec} from "child_process"
+import pool from "../../api/connectDB.js"
 
 import { backupsPath } from "../../helpers/data.js";
 import { myIniFileUse } from "../../helpers/data.js";
+
+const backupLifespanDays = 7;
+const regularBackupingDate = "20 9 * * 1-5";
+
+const regularClearDateFirstSemester = "0 0 2 1 *";
+const regularClearDateSecondSemester = "0 0 2 6 *";
+
 /**
  * Logs info about backup and retrieval operations into logs/backupLog
  */
@@ -37,10 +45,30 @@ export function formatBackupDate(timestapm){
  * Sets up regular backuping of database;
  */
 export function setUpDBBackuping(){
-    const time = "15 9 * * *"; // min hour day month weekday
-    schedule.scheduleJob(time,backupDBOnce)
+    schedule.scheduleJob(regularBackupingDate,backupDBOnce)
 }
 
+/**
+ * Sets up regular deletion of all rows in tables
+ */
+
+export function setUpDBClearing(){
+    schedule.scheduleJob(regularClearDateFirstSemester,clearDatabase)
+    schedule.scheduleJob(regularClearDateSecondSemester,clearDatabase)
+
+}
+
+/**
+ * Deletes all rows in tables and logs result
+ */
+
+export async function clearDatabase(){
+    const tables = ["order","menu"];
+    for await(let table of tables){
+       await pool.query(`DELETE FROM \`${table}\` WHERE 1 = 1;`,[]);
+    }
+    logBackup(null,"",null,"CLEAR");
+}
 
 /**
  * Backups database once using mysqldump and gzip for compression
@@ -68,7 +96,7 @@ export function deleteOldBackups(){
         let now = Date.now();
         let differenceInDays = Math.floor((now - stringDate)/(1000*60*60*24))
 
-        if(differenceInDays>=7){
+        if(differenceInDays>=backupLifespanDays){
             fs.unlink(path.join(backupsPath,i),(err)=>{
                 logBackup(err,null,null,`DELETE ${i}`)
             })

@@ -106,8 +106,9 @@ main{
         }
     }
 
-    @media screen and (max-width:($pcScreenSize - 1px)) {
+    @media screen and (max-width:($pcScreenSize - 1px))  {
         &{
+            max-width: 100% ;
             width: 100%;
             padding-left: 1rem;
             padding-right: 1rem;

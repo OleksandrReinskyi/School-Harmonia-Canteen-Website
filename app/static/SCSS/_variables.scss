@@ -98,22 +98,21 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding);
         }
 }
 
-@mixin hover__underline($bgColor, $defaultOpacity:0){
+@mixin hover__underline($bgColor){
     &::before{
         transition: $changeTransition;
         content: "";
         position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
+        bottom: -1px;
+        left: 1px;
+        width: 0;
         height: 2px;
-        opacity: $defaultOpacity;
         background-color:$bgColor;
     }
     @media (hover: hover) {
         &:hover{
             &::before{
-               opacity: 100%; 
+               width: 100%;
             }
         }
     }

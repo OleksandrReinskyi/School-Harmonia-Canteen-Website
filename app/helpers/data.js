@@ -4,9 +4,6 @@ export const SQLTables = { // must have the same values as SQL tables
     admin:3
 }
 
-
-
-
 export let backupsPath = "db";  //folder where backups of database are stored
 
 export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`

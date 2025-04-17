@@ -1,6 +1,6 @@
 import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
-import { successMessage } from "../helpers/ErrorMessages.js";
+import { menuPriceError, successMessage } from "../helpers/ErrorMessages.js";
 import { idOfNotPrivileged } from "../helpers/data.js";
 
 /**
@@ -64,6 +64,13 @@ export async function updateMenuInfo(req,res){
     const date = req.body.date;
     const menuId = req.body.id;
     let message = {};
+
+    let maxPrice = (await pool.query("SELECT price FROM privilege WHERE id = ?",[idOfNotPrivileged]))[0][0].price;
+
+    if(price!=maxPrice){
+        res.status(menuPriceError.code).send(menuPriceError.message);
+        return;
+    }
 
     if(menuId==null){ // create a menu and send its id as response
         let result = (await pool.query(insertMenu,[_name,date.day,date.month,date.year,price]));

@@ -4,7 +4,6 @@
 
 import express from "express";
 import dotenv from "dotenv"
-import schedule from "node-schedule"
 
 import connectServer from "./app/api/connectServer.js";
 
@@ -23,7 +22,7 @@ import databaseRouter from "./app/routers/control/database.js"
 import exportRouter from "./app/routers/export.js"
 
 import { errorHandler } from "./app/helpers/Helpers.js";
-import { setUpDBBackuping } from "./app/services/control/database.js";
+import { setUpDBClearing, setUpDBBackuping } from "./app/services/control/database.js";
 
 dotenv.config();
 
@@ -63,5 +62,6 @@ app.use("/profile",profileRouter)
 app.use("/export",exportRouter)
 
 setUpDBBackuping()
+setUpDBClearing()
 
 app.use(errorLogger)
