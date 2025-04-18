@@ -23,7 +23,7 @@ main #order #order__submit {
   text-align: center;
   background-color: #003459;
   color: #fff;
-  font-size: 1rem;
+  font-size: 1.1rem;
   transition: all 0.5s ease;
   font-size: 1.2rem;
 }

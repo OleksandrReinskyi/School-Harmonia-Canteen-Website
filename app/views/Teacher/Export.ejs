@@ -1,6 +1,12 @@
-<%- include("../partials/Header.ejs")%>
-<main>
-    <%- include("../partials/Export.ejs")%>
-</main>
+<%- include("../partials/head.ejs",{title:"Експорт", stylesheets:["CSS/global/globals.css", "CSS/partials/export.css"]})%>
 
-<script src="../JS/Teacher/Export.js" defer type="module"></script>
+<body>
+    <%- include("../partials/Header.ejs")%>
+    <main>
+        <%- include("../partials/Export.ejs")%>
+    </main>
+    <%- include("../partials/Footer.ejs") %>
+    <script src="../JS/Teacher/Export.js" defer type="module"></script>
+</body>
+
+

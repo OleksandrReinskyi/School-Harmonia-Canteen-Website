@@ -1,4 +1,4 @@
-<%- include("partials/head.ejs",{title:"Профіль", stylesheets:["CSS/global/profile.css","CSS/global/globals.css"]})%>
+<%- include("partials/head.ejs",{title:"Профіль", stylesheets:["CSS/global/profile.css","CSS/global/globals.css",info.access["canChangePasswordForClass"] ? "CSS/teacher/profile.css" : ""]})%>
 
 <body>
     <%- include("partials/Header.ejs")%>

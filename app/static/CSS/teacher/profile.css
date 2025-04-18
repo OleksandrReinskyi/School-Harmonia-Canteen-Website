@@ -1,0 +1,155 @@
+/*Header variables*/
+main #reset-pupils #reset-pupils__form .form__block .form__input {
+  color: #fff;
+  padding: 0.7rem 0.5rem;
+  background-color: #003459;
+  border: 2px solid #00a8e8;
+  transition: all 0.5s ease;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__input:focus {
+  border-color: #fff;
+}
+
+main #reset-pupils #reset-pupils__form {
+  background-color: #003459;
+  border: 2px #00a8e8 solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  width: 80%;
+  margin: 0 auto;
+  padding: 2.5rem 0;
+}
+main #reset-pupils #reset-pupils__form .form__block {
+  position: relative;
+  min-width: 70%;
+  max-width: 90%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0px 0px 1.5rem 0px;
+  font-size: 1rem;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__label {
+  font-size: 1.2rem;
+  max-width: 30%;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__button {
+  width: 100%;
+  padding: 0.5rem 0.5rem;
+  border: 1.5px solid #00a8e8;
+  text-align: center;
+  background-color: #fff;
+  color: #003459;
+  font-size: 1.1rem;
+  transition: all 0.5s ease;
+}
+@media (hover: hover) {
+  main #reset-pupils #reset-pupils__form .form__block .form__button:hover {
+    background-color: #003459;
+    color: #fff;
+  }
+}
+main #reset-pupils #reset-pupils__form .form__block .form__input {
+  height: 100%;
+  width: 70%;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__password {
+  width: 100%;
+}
+main #reset-pupils #reset-pupils__form .form__block .password__container {
+  height: 100%;
+  width: 70%;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+}
+main #reset-pupils #reset-pupils__form .form__block .password__container .form__show-password {
+  position: absolute;
+  background-color: #003459;
+  display: flex;
+  align-items: center;
+  height: 90%;
+  margin-right: 0.1rem;
+  padding: 0 0.5rem;
+  border-left: 2px #00a8e8 solid;
+  cursor: pointer;
+}
+main #reset-pupils #reset-pupils__form #form__title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #fff;
+  font-weight: bolder;
+  letter-spacing: 0.05em;
+  line-height: 1.5em;
+}
+@media screen and (max-width: 767px) {
+  main #reset-pupils #reset-pupils__form {
+    width: 100%;
+  }
+  main #reset-pupils #reset-pupils__form .form__block {
+    min-width: 80%;
+    flex-direction: column;
+  }
+  main #reset-pupils #reset-pupils__form .form__block .form__label {
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
+  }
+  main #reset-pupils #reset-pupils__form .form__block .form__input, main #reset-pupils #reset-pupils__form .form__block .password__container {
+    width: 100%;
+  }
+  main #reset-pupils #reset-pupils__form .form__block .form__button {
+    width: 100%;
+  }
+  main #reset-pupils #reset-pupils__form #form__title {
+    color: #fff;
+    line-height: 1.2em;
+  }
+}
+
+main #reset-pupils #reset-pupils__form {
+  margin: 2rem 0;
+}
+main #reset-pupils #reset-pupils__form .form__block {
+  flex-direction: column;
+  width: 100%;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__label {
+  max-width: 100%;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+}
+main #reset-pupils #reset-pupils__form .form__block .form__input {
+  width: 100%;
+}
+main #reset-pupils #reset-pupils__form .form__block .password__container {
+  min-width: 100%;
+}
+main #reset-pupils #reset-pupils__form .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
+}
+@media screen and (max-width: 767px) {
+  main #reset-pupils #reset-pupils__form {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+main #reset-pupils {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 2rem 0;
+}

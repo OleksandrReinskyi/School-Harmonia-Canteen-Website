@@ -76,42 +76,8 @@ main{
                         }
 
                         .orders__checkbox{
-                            position: relative;
-                            appearance: none;
-                            border: 3px $blocksBg solid;
-                            transition: $changeTransition;
-                            width: 1.8rem;
-                            height: 1.8rem;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            margin-left: auto;
-
-                            &::before{
-                                transform: rotate(-45deg);
-                            }
-
-                            &::after{
-                                transform: rotate(45deg);
-                                
-                            }
-
-                            &::after,&::before{
-                                content: "";
-                                position: absolute;
-                                width: 1rem;
-                                height: 3px;
-                                background-color: $addBg; 
-                                opacity: 0;
-                                background-color: $textColor;
-                                transition: $changeTransition;
-                            }
-                            &:checked{
-                                background-color: $blocksBg;
-                                &::before,&::after{
-                                    opacity: 100%;
-                                }
-                            }
+                           @include checkbox($blocksBg,$textColor,1.8rem);
+                           margin-left: auto;
                         }
                     }
                 }

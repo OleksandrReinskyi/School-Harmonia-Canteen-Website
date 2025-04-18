@@ -3,7 +3,7 @@
 
 main{
     @include contentWrapper();
-    width: 65%;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -107,12 +107,7 @@ main{
     }
 
     @media screen and (max-width:($pcScreenSize - 1px))  {
-        &{
-            max-width: 100% ;
-            width: 100%;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
+
         .controls__button{
             font-size: 2rem;
         }

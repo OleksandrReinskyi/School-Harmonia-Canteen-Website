@@ -1,0 +1,15 @@
+@use "../variables" as *;
+
+main{
+    #reset-pupils{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 2rem 0;
+        #reset-pupils__form{
+            @extend %resetPasswordForm;
+        }
+    }
+}

@@ -1,0 +1,62 @@
+@use "../variables" as *;
+
+main{
+    @include contentWrapper();
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    #export__forms{
+        font-size: 1.2rem;
+        @extend %resetPasswordForm;
+        #form__file-type{
+            align-items: start;
+            flex-direction: column;
+            align-items: center;
+            >*:not(:last-child){
+                margin-bottom: 1rem;
+            }
+            .form__subBlock{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-items: center;
+                
+                
+                input{
+
+                    @include radioButton($textColor,$blocksBg,1.4rem);
+                    background-color: $textColor;
+                }
+                label{
+
+                    margin:  0 0 0 0.4rem ;
+                    font-size: 1.4rem;
+                }
+            }
+        }
+        .form__block{
+
+            >*:not(:last-child){
+                margin-bottom: 0.5rem;
+            }
+            .block__hint{
+                font-style: italic;
+            }
+            .form__input{
+                font-size: 1.1rem;
+            }
+        }
+        input,select,label,option{
+            cursor: pointer;
+        }
+
+    }
+    @media screen and (max-width: ($pcScreenSize - 1px)) {
+
+        #export__forms{
+            width: 100%;
+        }
+    }
+
+}
