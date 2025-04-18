@@ -3,14 +3,8 @@
 
 main{
     @include contentWrapper();
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    height: auto;
     #calendar{
-        margin: 4rem 0;
+        margin: 2rem 0;
         width: 100%;
         #controls{
             display: flex;
@@ -107,7 +101,8 @@ main{
     }
 
     @media screen and (max-width:($pcScreenSize - 1px))  {
-
+        padding-left:  0.5rem ;
+        padding-right: 0.5rem;
         .controls__button{
             font-size: 2rem;
         }

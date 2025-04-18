@@ -7,8 +7,9 @@ main{
     justify-content: center;
     align-items: center;
     #export__forms{
+
         font-size: 1.2rem;
-        @extend %resetPasswordForm;
+        @extend %normalForm;
         #form__file-type{
             align-items: start;
             flex-direction: column;
@@ -36,7 +37,7 @@ main{
             }
         }
         .form__block{
-
+            
             >*:not(:last-child){
                 margin-bottom: 0.5rem;
             }
@@ -49,6 +50,10 @@ main{
         }
         input,select,label,option{
             cursor: pointer;
+        }
+
+        >*:not(:last-child()){
+            margin-bottom: 1.8rem ;
         }
 
     }

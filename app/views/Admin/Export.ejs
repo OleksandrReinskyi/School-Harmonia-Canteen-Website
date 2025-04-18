@@ -1,29 +1,33 @@
-<%- include("../partials/Header.ejs")%>
-<link rel="stylesheet" href="../CSS/export.css">
-<main>
-    <section id="form__classes">
-        <p id="classes__title">
-            Оберіть класи, для яких хочете експортувати дані
-        </p>
-        <div id="classes__all">
-            Вибрати всі класи
-        </div>
-        <div id="classes__body">
-            <% for(let par in data){ %>
-                <div class="classes__par">
-                    <p class="par__header">
-                        <%=par%> паралель
-                    </p>
-                    <div class="par__body">
-                        <% for(let cls of data[par]){%>
-                            <div class="classes__item" data-classId="<%=cls.id%>"><%=cls._name%></div>
-                        <%}%>
-                    </div>
-                </div>
-            <%}%>
-        </div>
-    </section>
-    <%- include("../partials/Export.ejs")%>
-</main>
+<%- include("../partials/head.ejs",{title:"Експорт", stylesheets:["CSS/global/globals.css", "CSS/partials/export.css", "CSS/admin/export.css"]})%>
 
-<script src="../JS/Admin/Export.js" type="module"></script>
+<body>
+    <%- include("../partials/Header.ejs")%>
+    <main>
+        <div id="export__forms">
+            <h2 class="form__title">Експорт даних</h2>
+            <section id="form__classes" class="form__block">
+                <button id="classes__all" class="form__button">
+                    Вибрати всі класи
+                </button>
+                <div id="classes__body">
+                    <% for(let par in data){ %>
+                        <div class="classes__row">
+                            <% for(let cls of data[par]){%>
+                                <div class="classes__item" data-classId="<%=cls.id%>"><%=cls._name%></div>
+                            <%}%>
+                        </div>
+                    <%}%>
+                </div>
+            </section>
+            <%- include("../partials/Export.ejs")%>
+        </div>
+    </main>
+    <%- include("../partials/Footer.ejs")%>
+    
+    <script defer src="../../utils/xlsx.bundle.js"></script>
+    <script defer src="../../utils/docx.bundle.js"></script>
+    <script defer type="module" src="../JS/RenderExport.js"></script>
+    <script src="../JS/Admin/Export.js" type="module"></script>
+</body>
+
+

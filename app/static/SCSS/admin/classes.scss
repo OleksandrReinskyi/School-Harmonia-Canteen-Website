@@ -1,0 +1,19 @@
+@use "../variables" as *;
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    @include contentWrapper();
+    #classes{
+        @extend %normalForm;
+
+        #classes__body{
+            max-width: 90%;
+            @extend %classesGrid;
+        } 
+    }
+
+}

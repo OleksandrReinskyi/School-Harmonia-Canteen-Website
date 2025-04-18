@@ -7,9 +7,8 @@ main{
         align-items: center;
         justify-content: center;
         width: 100%;
-        margin: 2rem 0;
         #reset-pupils__form{
-            @extend %resetPasswordForm;
+            @extend %normalForm;
         }
     }
 }

@@ -1,13 +1,27 @@
-<%- include("../partials/Header.ejs")%>
+<%- include("../partials/head.ejs",{title:"Клас", stylesheets:["CSS/global/globals.css", "CSS/admin/classes.css"]})%>
 
-<main>
-    <section id="classes">
-        <% classes.forEach(element => {%>
 
-            <div class="classes_item">
-                <a href="/order?day=<%=date.day%>&month=<%=date.month%>&year=<%=date.year%>&class=<%=element.id%>" class="classes_item-link"><%=element._name%></a>
+
+<body>
+    <%- include("../partials/Header.ejs")%>
+    <main>
+        <section id="classes">
+            <h2 class="form__title">Оберіть клас</h2>
+            <div id="classes__body">
+                <% for(let par in classes){ %>
+                    <div class="classes__row">
+                        <% for(let cls of classes[par]){%>
+                            <div class="">
+                                <a href="/order?day=<%=date.day%>&month=<%=date.month%>&year=<%=date.year%>&class=<%=cls.id%>" class="classes__item"><%=cls._name%></a>
+                            </div>
+                            <%};%>
+                    </div>
+                    
+                <%}; %>
             </div>
-        <%}); %>
-    </section>
-</main>
+           
+        </section>
+    </main>
+    <%- include("../partials/Footer.ejs")%>
+</body>
 

@@ -8,6 +8,7 @@ const monthExportButton = document.querySelector("#month__export");
 const classesItems = document.querySelectorAll(".classes__item");
 const allClassesButton = document.querySelector("#classes__all");
 
+let allChosen = false;
 
 function handleClassClick(event){
     let target = event.target;
@@ -16,11 +17,23 @@ function handleClassClick(event){
 
 function handleAllClassesClick(event){
     classesItems.forEach(item=>{
-        if(item.classList.contains("chosen")){
+        if(item.classList.contains("chosen") ){
+            if(allChosen){
+                item.classList.remove("chosen");
+            }else{
+                
+            }
+
         }else{
-            item.classList.add("chosen");
+            if(allChosen){
+
+            }else{
+                item.classList.add("chosen");
+            }
+
         }
     })
+    allChosen = !allChosen
 }
 
 function collectChosenClasses(){

@@ -1,5 +1,9 @@
 @charset "UTF-8";
-/*Header variables*/
+/*----------Global Variables-------------*/
+/*----------Header variables-------------*/
+/*--------Elements------------*/
+/*--------Minor elements--------*/
+/*--------Blocks-----------*/
 /*Обнуление*/
 * {
   padding: 0;
@@ -201,7 +205,6 @@ h2 {
 /*---------------- Global styles -------------*/
 main {
   padding-top: 5.15rem;
-  flex-grow: 1;
 }
 
 /*Footer always at the bottom*/
@@ -245,6 +248,7 @@ header {
   display: flex;
   justify-content: end;
   z-index: 4;
+  border-bottom: 2px #00a8e8 solid;
 }
 header ul {
   transition: all 0.5s ease;
@@ -496,6 +500,7 @@ footer {
   width: 100%;
   background-color: #003459;
   padding: 1.5rem 1.5rem 0 1.5rem;
+  border-top: 2px #00a8e8 solid;
 }
 footer #info__contact {
   margin-bottom: 2rem;

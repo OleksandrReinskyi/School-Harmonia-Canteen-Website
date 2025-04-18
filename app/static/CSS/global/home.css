@@ -1,11 +1,14 @@
-/*Header variables*/
+/*----------Global Variables-------------*/
+/*----------Header variables-------------*/
+/*--------Elements------------*/
+/*--------Minor elements--------*/
+/*--------Blocks-----------*/
 main {
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  height: auto;
 }
 @media screen and (min-width: 1024px) {
   main {
@@ -33,7 +36,7 @@ main {
   }
 }
 main #calendar {
-  margin: 4rem 0;
+  margin: 2rem 0;
   width: 100%;
 }
 main #calendar #controls {
@@ -116,6 +119,10 @@ main #calendar #calendar__table #calendar__body .table__row .table__cell a:hover
   color: #fff;
 }
 @media screen and (max-width: 1023px) {
+  main {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
   main .controls__button {
     font-size: 2rem;
   }

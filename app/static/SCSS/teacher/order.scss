@@ -4,13 +4,15 @@ main{
 
     #orders{
         color: #000;
+        width: 100%;
         #orders__table{
-            width: 100%;
-
 
             .table__row{
                 display: flex;
                 flex-direction: row;
+                .table__cell,.table__cell>*{
+                    font-size: 1.2rem !important;
+                }
                 >*:not(:last-child){
                     margin-right: 1rem;
                 }

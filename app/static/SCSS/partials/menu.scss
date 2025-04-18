@@ -7,10 +7,10 @@ main{
     @include contentWrapper();   
 
     >*{
-        margin-bottom: 3rem;
+        margin-bottom: 2rem;
     }
     #menu{
-        margin-top: 3rem;
+        margin-top: 2rem;
         width: 100%;
         #menu__wrapper{
             width: 100%;
@@ -26,7 +26,7 @@ main{
                 #menu__name,#menu__warning{
 
                     grid-column: span 2;
-                    font-size: 2.5rem;
+                    font-size: 2rem;
                     font-weight: bold;
                 }
                 #menu__price,#menu__date{
@@ -35,7 +35,7 @@ main{
                         grid-column: span 2;
                     }
                 }
-                margin-bottom: 2rem;
+
             }
             #menu__body{
                 display: grid;
@@ -75,13 +75,8 @@ main{
         }
 
     }
-
-    
-
-    @media screen and (max-width:($tabletScreenSize - 1px)){
-        max-width: 100vw;
-        width: 100vw;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
+    @media screen and (max-width: ($tabletScreenSize - 1px)) {
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
     }
 }

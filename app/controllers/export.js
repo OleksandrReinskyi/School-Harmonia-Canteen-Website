@@ -1,15 +1,12 @@
 import { allClasses, getPrivilegedInfo } from "../models/sqlqueries.js";
 import { exportForMultipleCLasses, exportForSingleClass } from "../services/export.js";
 import pool from "../api/connectDB.js"
+import { formatClassesByParallel } from "../helpers/Helpers.js";
 
 export async function getView(req,res){
     if(res.locals.info.access["canExportForAll"]){ // renders view and passes data with this structure {"parallelName:[classes]"}
         let allClasses = (await pool.query("SELECT id,_name FROM class;"))[0]; 
-        let data = {};
-        for(let item of allClasses){
-            let par = item._name.replace(/\-.+/g,"");
-            data[par] ? data[par].push(item) : data[par] = [item];
-        }
+        let data = formatClassesByParallel(allClasses);
         res.render("Admin/Export.ejs",{data:data})
         return;
     }else if(res.locals.info.access["canExport"]){

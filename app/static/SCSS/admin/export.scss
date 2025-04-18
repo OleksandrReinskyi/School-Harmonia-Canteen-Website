@@ -1,0 +1,14 @@
+@use "../variables" as *;
+
+main{
+
+    #form__classes{
+    
+        >*:not(:last-child){
+            margin-bottom: 1.2rem !important;
+        }
+        #classes__body{
+           @extend %classesGrid;
+        }
+    }
+}

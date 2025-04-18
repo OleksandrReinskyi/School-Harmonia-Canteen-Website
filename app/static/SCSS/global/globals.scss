@@ -9,7 +9,6 @@
 
 main{
     padding-top: $headerHeight  ;
-    flex-grow: 1;
 }
 
 /*Footer always at the bottom*/
@@ -56,6 +55,7 @@ header{
     display: flex;
     justify-content: end;
     z-index: $zindexVeryImp;
+    border-bottom: 2px $elemBorders solid;
     ul{
         transition: $appearanceTransition;
         display: flex;
@@ -314,6 +314,7 @@ footer{
     width: 100%;
     background-color: $footHeadBg;
     padding: $headerVerticalPadding $headerVerticalPadding 0 $headerVerticalPadding;
+    border-top: 2px $elemBorders solid;
     #info__contact{
         #contact__title{
             margin-bottom: 1.5rem;

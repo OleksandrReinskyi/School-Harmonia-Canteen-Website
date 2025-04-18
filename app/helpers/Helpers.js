@@ -102,3 +102,13 @@ export function formatDecimalInput(value){
     }
     return val;
 }
+
+
+export function formatClassesByParallel(allClasses){
+    let data = {};
+    for(let item of allClasses){
+        let par = item._name.replace(/\-.+/g,"");
+        data[par] ? data[par].push(item) : data[par] = [item];
+    }
+    return data;
+}

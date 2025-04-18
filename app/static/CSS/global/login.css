@@ -1,14 +1,33 @@
 @charset "UTF-8";
-/*Header variables*/
+/*----------Global Variables-------------*/
+/*----------Header variables-------------*/
+/*--------Elements------------*/
 main #login__form .form__block .form__input {
   color: #fff;
   padding: 0.7rem 0.5rem;
   background-color: #003459;
+  font-size: 1.2rem;
   border: 2px solid #00a8e8;
   transition: all 0.5s ease;
 }
 main #login__form .form__block .form__input:focus {
   border-color: #fff;
+}
+
+/*--------Minor elements--------*/
+/*--------Blocks-----------*/
+main #login__form {
+  height: auto;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2.5rem 1.5rem;
+}
+@media screen and (max-width: 767px) {
+  main #login__form {
+    width: 100%;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
 }
 
 main #login__form {
@@ -18,25 +37,21 @@ main #login__form {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: auto;
-  width: 80%;
-  margin: 0 auto;
-  padding: 2.5rem 0;
+}
+main #login__form > *:not(:last-child) {
+  margin: 0px 0px 1.5rem 0px;
 }
 main #login__form .form__block {
   position: relative;
-  min-width: 70%;
-  max-width: 90%;
+  width: 100%;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0px 0px 1.5rem 0px;
-  font-size: 1rem;
+  flex-direction: column;
 }
 main #login__form .form__block .form__label {
+  max-width: 100%;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
   font-size: 1.2rem;
-  max-width: 30%;
 }
 main #login__form .form__block .form__button {
   width: 100%;
@@ -45,7 +60,7 @@ main #login__form .form__block .form__button {
   text-align: center;
   background-color: #fff;
   color: #003459;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   transition: all 0.5s ease;
 }
 @media (hover: hover) {
@@ -56,14 +71,14 @@ main #login__form .form__block .form__button {
 }
 main #login__form .form__block .form__input {
   height: 100%;
-  width: 70%;
+  width: 100%;
 }
 main #login__form .form__block .form__password {
   width: 100%;
 }
 main #login__form .form__block .password__container {
   height: 100%;
-  width: 70%;
+  min-width: 100%;
   position: relative;
   display: flex;
   flex-direction: row;
@@ -81,18 +96,17 @@ main #login__form .form__block .password__container .form__show-password {
   border-left: 2px #00a8e8 solid;
   cursor: pointer;
 }
-main #login__form #form__title {
-  font-size: 3rem;
+main #login__form .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
   text-align: center;
-  margin-bottom: 2.5rem;
-  color: #fff;
-  font-weight: bolder;
-  letter-spacing: 0.05em;
-  line-height: 1.5em;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
 }
 @media screen and (max-width: 767px) {
   main #login__form {
-    width: 100%;
+    border-left: none;
+    border-right: none;
   }
   main #login__form .form__block {
     min-width: 80%;
@@ -107,10 +121,6 @@ main #login__form #form__title {
   }
   main #login__form .form__block .form__button {
     width: 100%;
-  }
-  main #login__form #form__title {
-    color: #fff;
-    line-height: 1.2em;
   }
 }
 
@@ -229,13 +239,15 @@ main {
   align-items: center;
   flex-direction: column;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 main #info__copyright {
   background-color: #003459;
   border: 2px #00a8e8 solid;
-}
-main #info__copyright {
-  width: 80%;
+  width: 90%;
   padding: 3rem 0;
   text-align: center;
   border-bottom-left-radius: 30px;
@@ -247,6 +259,16 @@ main #login__form {
   border-top-left-radius: 30px;
   border-top-right-radius: 30px;
   border-bottom: none;
+  margin: 0;
+}
+main #login__form #form__title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #fff;
+  font-weight: bolder;
+  letter-spacing: 0.05em;
+  line-height: 1.2em;
 }
 @media screen and (min-width: 1024px) {
   main {
@@ -282,7 +304,9 @@ main #login__form {
   }
   main #info__copyright {
     min-width: 80%;
-    padding: 0;
+    margin-top: 1rem;
+    padding-top: 0;
+    padding-bottom: 0;
   }
   main #login__form, main #info__copyright {
     border: none;
@@ -290,7 +314,8 @@ main #login__form {
     box-shadow: none;
   }
   main #login__form {
-    padding: 0;
+    padding-top: 0;
+    padding-bottom: 0;
     width: 100%;
   }
 }

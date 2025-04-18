@@ -1,13 +1,32 @@
-/*Header variables*/
+/*----------Global Variables-------------*/
+/*----------Header variables-------------*/
+/*--------Elements------------*/
 main #reset #reset__form .form__block .form__input {
   color: #fff;
   padding: 0.7rem 0.5rem;
   background-color: #003459;
+  font-size: 1.2rem;
   border: 2px solid #00a8e8;
   transition: all 0.5s ease;
 }
 main #reset #reset__form .form__block .form__input:focus {
   border-color: #fff;
+}
+
+/*--------Minor elements--------*/
+/*--------Blocks-----------*/
+main #reset #reset__form {
+  height: auto;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2.5rem 1.5rem;
+}
+@media screen and (max-width: 767px) {
+  main #reset #reset__form {
+    width: 100%;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
 }
 
 main #reset #reset__form {
@@ -17,25 +36,21 @@ main #reset #reset__form {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: auto;
-  width: 80%;
-  margin: 0 auto;
-  padding: 2.5rem 0;
+}
+main #reset #reset__form > *:not(:last-child) {
+  margin: 0px 0px 1.5rem 0px;
 }
 main #reset #reset__form .form__block {
   position: relative;
-  min-width: 70%;
-  max-width: 90%;
+  width: 100%;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0px 0px 1.5rem 0px;
-  font-size: 1rem;
+  flex-direction: column;
 }
 main #reset #reset__form .form__block .form__label {
+  max-width: 100%;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
   font-size: 1.2rem;
-  max-width: 30%;
 }
 main #reset #reset__form .form__block .form__button {
   width: 100%;
@@ -44,7 +59,7 @@ main #reset #reset__form .form__block .form__button {
   text-align: center;
   background-color: #fff;
   color: #003459;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   transition: all 0.5s ease;
 }
 @media (hover: hover) {
@@ -55,14 +70,14 @@ main #reset #reset__form .form__block .form__button {
 }
 main #reset #reset__form .form__block .form__input {
   height: 100%;
-  width: 70%;
+  width: 100%;
 }
 main #reset #reset__form .form__block .form__password {
   width: 100%;
 }
 main #reset #reset__form .form__block .password__container {
   height: 100%;
-  width: 70%;
+  min-width: 100%;
   position: relative;
   display: flex;
   flex-direction: row;
@@ -80,18 +95,17 @@ main #reset #reset__form .form__block .password__container .form__show-password 
   border-left: 2px #00a8e8 solid;
   cursor: pointer;
 }
-main #reset #reset__form #form__title {
-  font-size: 3rem;
+main #reset #reset__form .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
   text-align: center;
-  margin-bottom: 2.5rem;
-  color: #fff;
-  font-weight: bolder;
-  letter-spacing: 0.05em;
-  line-height: 1.5em;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
 }
 @media screen and (max-width: 767px) {
   main #reset #reset__form {
-    width: 100%;
+    border-left: none;
+    border-right: none;
   }
   main #reset #reset__form .form__block {
     min-width: 80%;
@@ -107,46 +121,14 @@ main #reset #reset__form #form__title {
   main #reset #reset__form .form__block .form__button {
     width: 100%;
   }
-  main #reset #reset__form #form__title {
-    color: #fff;
-    line-height: 1.2em;
-  }
-}
-
-main #reset #reset__form {
-  margin: 2rem 0;
-}
-main #reset #reset__form .form__block {
-  flex-direction: column;
-  width: 100%;
-}
-main #reset #reset__form .form__block .form__label {
-  max-width: 100%;
-  align-self: flex-start;
-  margin-bottom: 0.5rem;
-}
-main #reset #reset__form .form__block .form__input {
-  width: 100%;
-}
-main #reset #reset__form .form__block .password__container {
-  min-width: 100%;
-}
-main #reset #reset__form .form__title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-  margin-left: 0.4rem;
-  margin-right: 0.4rem;
-}
-@media screen and (max-width: 767px) {
-  main #reset #reset__form {
-    border-left: none;
-    border-right: none;
-  }
 }
 
 main {
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 main #reset {
   display: flex;
@@ -154,7 +136,7 @@ main #reset {
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin: 2rem 0;
+  margin-top: 2rem;
 }
 main #reset #greeting {
   color: #003459;
