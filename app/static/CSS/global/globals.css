@@ -105,11 +105,15 @@ button, input, a, li, div, label {
 }
 
 h1 {
-  font-size: 1.7rem;
+  font-size: 2.3rem;
 }
 
 h2 {
-  font-size: 1.2rem;
+  font-size: 1.8rem;
+}
+
+h3 {
+  font-size: 1.3rem;
 }
 
 #errorMessage {
@@ -423,12 +427,14 @@ header #header__burger span {
     background-color: #003459;
   }
   header ul .header__link {
-    font-size: 1.7rem;
     width: 100%;
     height: 100%;
     padding-left: 0.5rem;
     display: flex;
     align-items: center;
+  }
+  header ul .header__link, header ul #title__text {
+    font-size: 1.8rem;
   }
   header ul .header__item {
     margin: 0;
@@ -458,7 +464,6 @@ header #header__burger span {
   }
   header ul #header__list #list__title > * {
     margin-left: 0.5rem;
-    font-size: 1.7rem;
   }
   header ul #header__list #title__icon {
     display: inline-block;

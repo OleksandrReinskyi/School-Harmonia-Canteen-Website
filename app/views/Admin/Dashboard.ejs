@@ -1,20 +1,30 @@
-<%- include("../partials/Header.ejs")%>
+<%- include("../partials/head.ejs",{title:"Замовлення на день", stylesheets:["CSS/global/globals.css","CSS/admin/dashboard.css"]})%>
+
+<body>
+    <%- include("../partials/Header.ejs")%>
 <main>
-    <section id="classes">
-        <% for(let i in JSON.parse(data)){%>
-            <div class="shift">
-                <h1><%= i%></h1>
-                <svg data-name="<%=i%>"></svg>
-            </div>
-        <%}%>
-    </section>
-    <section id="info">
-        <p id="info__allsum"></p>
-        <button id="info__export">Експортувати</button>
-        <a href="" id="info__link"></a>
-    </section>
+    <div id="wrapper">
+        <section id="info">
+            <h2 id="info__allsum"></h2>
+            <button id="info__export">Експортувати</button>
+            <a href="" id="info__link"></a>
+        </section>
+        <section id="classes">
+            <% for(let i in JSON.parse(data)){%>
+                <div class="shift ">
+                    <h2><%= i%></h2>
+                    <svg data-name="<%=i%>"></svg>
+                </div>
+            <%}%>
+        </section>
+    </div>
+
+
 </main>
+<%- include("../partials/Footer.ejs")%>
 
 <%- include("../partials/ServerData.ejs")%>
 <script defer src="https://d3js.org/d3.v7.min.js"></script>
 <script defer type="module" src="JS/Admin/Dashboard.js"></script>
+</body>
+

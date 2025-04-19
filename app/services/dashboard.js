@@ -1,6 +1,7 @@
 export function dataSort(data,shifts){
     let sortedObj = {}
-    for(let i of data){
+    let sorted = data.sort((a,b) => a.shift - b.shift);
+    for(let i of sorted){
         let shift = (shifts.find((shift) => shift.id == i.shift))._name;
         if(!sortedObj[shift]){
             sortedObj[shift] = {}
@@ -9,6 +10,7 @@ export function dataSort(data,shifts){
             privileged: Number(i.privilegedOrders),
             normal: Number(i.allOrders - i.privilegedOrders),
         };
+
     }
     return sortedObj;
 }

@@ -1,0 +1,67 @@
+@use "../variables" as *;
+body{
+    overflow-x: scroll;
+}
+main{
+    color: #000;
+    @include contentWrapper();
+    #wrapper{
+        width: 100%;
+        margin: 3rem 0;
+        padding: 0 1rem;
+
+        .standout{
+            color: $deleteBorder;
+        }
+
+        #info{
+            >*:not(:last-child){
+                margin-bottom: 1rem;
+            }
+            width: 100%;
+            margin-bottom: 2rem;
+            #info__allsum{
+
+            }
+            #info__export{
+                @include normalButton($blocksBg,$bodyBg,$textColor,#000);
+            }   
+        }
+        #classes{
+            min-width: 700px;
+            >*:not(:last-child){
+                margin-bottom: 2.5rem;
+            }
+            width: 100%;
+            .shift{
+                h2{
+                    margin-bottom: 1rem;
+                }
+                svg{    
+                    margin: 0 auto;
+                    text{
+                        font-size: 1rem;
+                    }
+                    g{
+    
+                    }
+                    rect{
+                        color: #fff;
+                        &.normal{
+                            fill: $elemBorders;
+                        }
+                        &.privileged{
+                            fill: $privilegedColorForTeachers;
+                        }
+                    }
+                }
+                p{
+                    font-size: 1.2rem;
+                    margin-left: 30px ;
+                }
+
+            }
+        }
+    }
+
+}

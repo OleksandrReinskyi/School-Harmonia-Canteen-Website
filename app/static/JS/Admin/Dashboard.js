@@ -3,17 +3,23 @@ import {formatData} from "../../../helpers/Helpers.js"
 
 let data = window.serverData;
 
-let windowWidth = window.innerWidth;
+let classesContainer = document.querySelector("#classes");
+
+let windowWidth = classesContainer.clientWidth;
 let windowHeight = window.innerHeight;
 
-let svgWidth = windowWidth-50;
-let svgHeight = windowHeight/3;
+let yOffset = 30;
+let xOffset = 30;
 
-let maxOrders = 35 // assumed maxAmount of orders.
+let svgWidth = windowWidth*0.9;
+let svgWidhtForRectWidth = svgWidth+xOffset;
+
+let svgHeight = windowHeight/3 + 4*yOffset;
+
+let maxOrders = 40 // assumed maxAmount of orders.
 let scaleKoef = svgHeight/maxOrders; // the height of "one order"
 
-let privilegedColor = "rgb(255, 227, 71)";
-let normalColor = "rgb(94, 226, 243)";
+
 
 let barPadding = 5;
 
@@ -30,11 +36,10 @@ function renderRects(data){
     for(let i in data){
         let elem = Object.values(data[i]);
         let classes = Object.keys(data[i]);
-
+        console.log(elem.length)
         let barWidth = ((svgWidth)/elem.length);
 
-        let yOffset = 20;
-        let xOffset = 20;
+
 
         let itemSum = elem.reduce((prev,cur)=>{
             return {
@@ -44,7 +49,7 @@ function renderRects(data){
         },{normal:0,privileged:0});
 
         let svg = d3.select(`[data-name="${i}"]`)
-        .attr("width",svgWidth)
+        .attr("width",svgWidhtForRectWidth)
         .attr("height",svgHeight);
 
         //for normal orders
@@ -52,12 +57,12 @@ function renderRects(data){
         .data(elem)
         .enter()
         .append("rect")
-        .attr("fill",normalColor)
+        .attr("class","normal")
         .attr("y",function(d){
             return svgHeight - d.normal*scaleKoef - yOffset
         })
         .attr("height",function(d){
-            return d.normal*scaleKoef; 
+            return d.normal*scaleKoef ; 
         })
         .attr("width", function(d){
             return barWidth-barPadding
@@ -72,7 +77,7 @@ function renderRects(data){
         .data(elem)
         .enter()
         .append("rect")
-        .attr("fill",privilegedColor)
+        .attr("class","privileged")
         .attr("y",function(d){
 
             return svgHeight - d.privileged*scaleKoef - yOffset - d.normal * scaleKoef
@@ -99,7 +104,11 @@ function renderRects(data){
             return svgHeight - d.normal*scaleKoef/2 - yOffset +5 
         })
         .attr("x",function(d,i){
-            return barWidth * i + barWidth/2 + xOffset -5;
+            let x = barWidth * i + barWidth/2 + xOffset -7;
+            if(d.normal>9){
+                x -=7.5
+            }
+            return x ;
         })
         .attr("fill","#000")
 
@@ -116,7 +125,11 @@ function renderRects(data){
             return svgHeight - d.privileged*scaleKoef - d.normal*scaleKoef  - yOffset 
         })
         .attr("x",function(d,i){
-            return barWidth * i + barWidth/2 + xOffset -5;
+            let x = barWidth * i + barWidth/2 + xOffset -7;
+            if(d.privileged>9){
+                x -=7.5
+            }
+            return x;
         })
         .attr("fill","#000")
 
@@ -136,7 +149,7 @@ function renderRects(data){
         svg.append("g")
         .attr("transform",`translate(${xOffset},${svgHeight-yOffset})`).call(xAxis);
 
-        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на зміні: ${extractDetailedInfo(itemSum)} <br>  </p>`) // Adds  the number of orders for these classes after a diagram 
+        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на зміні: <span class="standout"> ${extractDetailedInfo(itemSum)}</span><br>  </p>`) // Adds  the number of orders for these classes after a diagram 
 
         allSum.normal+=itemSum.normal
         allSum.privileged += itemSum.privileged
@@ -148,12 +161,12 @@ function renderRects(data){
 
 
 function extractDetailedInfo(cls){
-    return `${cls.normal}+${cls.privileged}П (${cls.normal + cls.privileged})`
+    return `${cls.normal}&nbsp+&nbsp${cls.privileged}П&nbsp(${cls.normal + cls.privileged})`
 }
 
 function renderSVG(){
     let allSum = renderRects(data);
-    document.querySelector("#info__allsum").innerHTML = `Всього замовлень на день: ${extractDetailedInfo(allSum)}`;
+    document.querySelector("#info__allsum").innerHTML = `Замовлень на день: <span class="standout"> ${extractDetailedInfo(allSum)}</span>`;
     data.allSum = allSum;
 
 }
@@ -187,7 +200,8 @@ function extractText(data){
 
 function exportData(data){
     let fileName = `Замовлення на ${getDate()}`
-    const file = new File([extractText(data)], { type: 'text/plain' });
+    let UTFBOM = "\uFEFF";
+    const file = new File([UTFBOM+extractText(data)], { type: 'text/plain;charset=utf-8' });
     const link = document.querySelector("#info__link");
     link.href = URL.createObjectURL(file);
     link.download = `${fileName}.txt`;

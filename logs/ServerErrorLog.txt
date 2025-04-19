@@ -2255,3 +2255,64 @@ Or, if you meant to create an async function, pass `async: true` as an option.
     at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
     at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
     at ServerResponse.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\response.js:1049:7)
+
+
+ 0: Sat Apr 19 2025 20:23 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=16&month=3&year=2025  
+ SyntaxError: Unexpected token ')' in E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Admin\Dashboard.ejs while compiling ejs
+
+If the above error is not helpful, you may want to try EJS-Lint:
+https://github.com/RyanZim/EJS-Lint
+Or, if you meant to create an async function, pass `async: true` as an option.
+    at new Function (<anonymous>)
+    at Template.compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12)
+    at Object.compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:398:16)
+    at handleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:235:18)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:16)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
+    at ServerResponse.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\response.js:1049:7)
+
+
+ 1: Sat Apr 19 2025 20:24 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=16&month=3&year=2025  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Admin\Dashboard.ejs:1
+ >> 1| <%- include("partials/head.ejs",{title:"Замовлення на день", stylesheets:["CSS/global/globals.css","CSS/admin/dashboard.css"]})%>
+    2| 
+    3| <body>
+    4|     <%- include("../partials/Header.ejs")%>
+
+Could not find the include file "partials/head.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at Dashboard (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
+
+
+ 2: Sat Apr 19 2025 20:24 
+ METHOD: GET, URL: http://localhost:3000/dashboard?day=16&month=3&year=2025  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Admin\Dashboard.ejs:1
+ >> 1| <%- include("partials/head.ejs",{title:"Замовлення на день", stylesheets:["CSS/global/globals.css","CSS/admin/dashboard.css"]})%>
+    2| 
+    3| <body>
+    4|     <%- include("../partials/Header.ejs")%>
+
+Could not find the include file "partials/head.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at Dashboard (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)

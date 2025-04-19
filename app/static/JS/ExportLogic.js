@@ -11,7 +11,7 @@ const XLSX = window.xlsx;
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType, PageBreak} = window.docx;
 
 
-let privilegedColorForTeachers = "40f793";
+const privilegedColorForTeachers = "40f793";
 
 
 const weekSelect = document.querySelector("#week__select");
