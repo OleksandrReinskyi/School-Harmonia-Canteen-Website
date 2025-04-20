@@ -1,0 +1,92 @@
+@use "../variables" as *;
+
+
+
+main{
+    @include contentWrapper();
+    #menu{
+
+        width: 100%;
+        
+        
+        #menu__info{
+            @extend %normalForm;
+            margin-bottom: 0;
+            .form__block{
+                .form__input{
+                    width: 100%;
+                    text-align: center;
+                    align-self: center;
+                }
+            }
+            #info__data{
+                margin-top: 1rem;
+                display: flex;
+                width: 100%;
+                flex-direction: row;
+                >*{
+                    flex-grow: 1;
+                    text-align: center;
+                }
+                >*:not(:last-child){
+                    margin-right: 1rem;
+                }
+            }
+        }
+
+        #menu__wrapper{
+            @extend %formContainer;
+            padding: 0;
+            margin-top: 0;
+            #menu__buttons{
+
+                position: sticky;
+                top: $headerHeight;
+                left: 0;
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                padding: 10px 0px;
+                margin-bottom: 2rem;
+                background-color: $bodyBg;
+                >*{
+                    @include normalButton($blocksBg,$bodyBg,$textColor,$blocksBg);
+                    flex-grow: 1;
+                    flex-shrink: 1;
+                }
+                >*:not(:last-child){
+                    margin-right: 0.5rem;
+                }
+
+                @media screen and (max-width:($tabletScreenSize - 1px)) {
+                    flex-direction: column; 
+                    >*:not(:last-child){
+                        margin-right: 0;
+                        margin-bottom: 0.5rem;
+                    }  
+                    >*{width: 100%;}
+                }
+            }
+            #menu__body{
+                .menu__item{
+                    color:#000;
+                    width: 100%;
+                    margin-left: 0;
+                    margin-right: 0;
+                    @include sectionDividers();
+                    width: 100%;
+                    display: flex;
+                    flex-direction: row;
+                    .item__info{
+    
+                    }
+                }
+                
+            }
+        }
+
+        
+
+
+    }
+}

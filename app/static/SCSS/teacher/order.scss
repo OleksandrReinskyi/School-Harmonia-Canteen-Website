@@ -96,7 +96,6 @@ main{
                     justify-content: space-between;
                     .table__cell{
                         min-width: 45%;
-                        
                         button{
                             @include normalButton($blocksBg,$textColor,$textColor,$blocksBg);
                             width: 100%;

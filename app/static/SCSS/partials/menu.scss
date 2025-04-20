@@ -23,6 +23,7 @@ main{
                 grid-gap: 1rem;
                 background-color: $blocksBg;
                 @include sectionDividers();
+                margin-bottom: 1rem;
                 #menu__name,#menu__warning{
 
                     grid-column: span 2;

@@ -1,32 +1,34 @@
-<%- include("../partials/head.ejs",{title:"Зміна меню", stylesheets:["CSS/Admin/menu.css","CSS/global/globals.css"]})%>
+<%- include("../partials/head.ejs",{title:"Зміна меню", stylesheets:["CSS/Admin/changeMenu.css","CSS/global/globals.css",""]})%>
 <body>
 
 <%- include("../partials/Header.ejs")%>
-
 <main>
     <form id="menu">
-        <div id="menu__current">
-            <div id="menu__info">
-                
-            </div>
-            <div id="menu__body">
-
-            </div>
-
+        <div id="menu__info" class="form__block">
         </div>
-        <section id="menu__form">
-            <div id="form__container">
-                <button id="add-ingridient__button"> Додати елемент</button>
+        <div id="menu__wrapper">
+            <div id="menu__buttons">
+                <button id="add-ingridient__button" > Додати елемент</button>
+                <button type="submit"  id="form__submit">Оновити</button>
+                <button type="button"  id="menu__export">Експортувати</button>
             </div>
-        </section>
-        <button type="submit" id="form__submit">Оновити меню</button>
-        <button type="button" id="menu__export">Експортувати меню</button>
+            <div id="menu__body" class="form__block">
+
+            </div>
+        </div>
+
+
+
+
+
+
+
     </form>
     <a href="" id="export__link"></a>
 </main>
-<%- include("../partials/ServerData.ejs")%> 
 <%- include("../partials/Footer.ejs")%> 
 
+<%- include("../partials/ServerData.ejs")%> 
 <script src="utils/docx.bundle.js"></script>
 <script type="module" src="JS/Admin/ChangeMenu.js"></script>
 </body>

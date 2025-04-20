@@ -13,7 +13,9 @@
             <% for(let i in JSON.parse(data)){%>
                 <div class="shift ">
                     <h2><%= i%></h2>
-                    <svg data-name="<%=i%>"></svg>
+                    <div class="svg__container">
+                        <svg data-name="<%=i%>"></svg>
+                    </div>
                 </div>
             <%}%>
         </section>

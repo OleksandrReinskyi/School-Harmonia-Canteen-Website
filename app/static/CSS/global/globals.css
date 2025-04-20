@@ -253,6 +253,7 @@ header {
   justify-content: end;
   z-index: 4;
   border-bottom: 2px #00a8e8 solid;
+  min-height: 5.15rem;
 }
 header ul {
   transition: all 0.5s ease;

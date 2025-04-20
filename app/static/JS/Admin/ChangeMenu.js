@@ -1,4 +1,4 @@
-import { formatErrors, formatSciptWarning, menuPriceError, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { displaySuccess, formatErrors, formatSciptWarning, menuPriceError, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 
 /**
@@ -50,7 +50,8 @@ class Helpers{
         if(!response.ok){
             throw await formatErrors(response)
         }else{
-            alert(await response.text())
+            displaySuccess(await response.text(),document)
+            
         }
     }
 
@@ -328,11 +329,18 @@ class MenuView{
         let date = this.menuData.info.date;
         this.menuInfo.innerHTML = "";
         let contents = `
-                            <h1 id="info__date">Дата: ${formatData(date.day,date.month,date.year)}</h2>
-                            <label for="">
-                                Назва:<input type="text" required name="name" id="info__name" value="${this.menuData.info._name}"> 
-                            </label>
-                            <p id="info__price"> Ціна: ${this.menuData.info.price}</p>`
+            <h2 class="form__title">Зміна меню</h2>
+            <div class="form__block">
+                <input type="text" class="form__input" required name="name" id="info__name" value="${this.menuData.info._name}" placeholder="Введіть назву"> 
+            </div>
+            <div id="info__data">
+                <h3 id="info__price"> Ціна: ${this.menuData.info.price}</h3>
+                <h3 id="info__date"> ${formatData(date.day,date.month,date.year)}</h3>
+            </div>
+            
+            
+            `
+            
        this.menuInfo.insertAdjacentHTML("afterbegin",contents);
        this.menuInfo.querySelector("#info__name").addEventListener("input",(event)=>{this.inputName(event,this)})
     }
@@ -356,6 +364,8 @@ class IngridientView {
         this.dataClass = data;
         this.menuItem = document.createElement("div");
         this.menuItem.classList.add("menu__item")
+        this.menuItem.classList.add("form__block")
+
     }
 
     /**
@@ -365,14 +375,24 @@ class IngridientView {
     render(){
         this.menuItem.innerHTML = "";
         let contents = `
-            <div class="item__container">
-                <form class="item__info">
-                    <label> Ім'я: <input type="text" required name="name" required class="item__name" value="${this.dataClass._name}"></label>
-                    <label> Ціна: <input type="text" required name="price" required class="item__price" value="${this.dataClass.price}"></label>
-                    <label> Вага (у грамах): <input type="text" name="weight" required class="item__weight" value="${this.dataClass.weight}"></label>
-                </form>
-                <button class="item__delete" type="button">Видалити елемент з меню</button>
-            </div> `;
+
+            <form class="item__info">
+                <div class="form__sub-block">
+                    <label class="form__label"> Ім'я:</label>
+                    <input type="text" required name="name" required class="item__name form__input" value="${this.dataClass._name}">
+                </div>
+                <div class="form__sub-block">
+                    <label class="form__label"> Ціна: </label>
+                    <input type="text" required name="price" required class="item__price form__input" value="${this.dataClass.price}">
+                </div>
+
+                <div class="form__sub-block">
+                    <label class="form__label"> Вага (у грамах): </label>
+                    <input type="text" name="weight" required class="item__weight form__input" value="${this.dataClass.weight}">
+                </div>
+            </form>
+            <button class="item__delete" type="button">Видалити елемент з меню</button>`;
+
         this.menuItem.insertAdjacentHTML("beforeend",contents)
 
         this.menuItem.querySelector(".item__price").addEventListener("input",(event)=>{this.changePrice(event,this)});

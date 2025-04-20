@@ -1,6 +1,6 @@
 @use "../variables" as *;
 body{
-    overflow-x: scroll;
+    overflow-x: hidden;
 }
 main{
     color: #000;
@@ -28,7 +28,7 @@ main{
             }   
         }
         #classes{
-            min-width: 700px;
+
             >*:not(:last-child){
                 margin-bottom: 2.5rem;
             }
@@ -37,24 +37,36 @@ main{
                 h2{
                     margin-bottom: 1rem;
                 }
-                svg{    
-                    margin: 0 auto;
-                    text{
-                        font-size: 1rem;
-                    }
-                    g{
-    
-                    }
-                    rect{
-                        color: #fff;
-                        &.normal{
-                            fill: $elemBorders;
+                .svg__container{
+
+                    padding: 0.5rem 0;
+                    svg{    
+                        min-width: 700px;
+                        width: 100%;
+                        margin: 0 auto;
+                        text{
+                            font-size: 1rem;
                         }
-                        &.privileged{
-                            fill: $privilegedColorForTeachers;
+                        g{
+        
                         }
+                        rect{
+                            color: #fff;
+                            &.normal{
+                                fill: $elemBorders;
+                            }
+                            &.privileged{
+                                fill: $privilegedColorForTeachers;
+                            }
+                        }
+                    }
+
+                    @media screen and (max-width:700px) {
+                        overflow-x: scroll;
+                        overflow-y: hidden;
                     }
                 }
+               
                 p{
                     font-size: 1.2rem;
                     margin-left: 30px ;

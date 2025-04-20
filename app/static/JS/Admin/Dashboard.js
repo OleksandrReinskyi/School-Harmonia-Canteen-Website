@@ -3,21 +3,9 @@ import {formatData} from "../../../helpers/Helpers.js"
 
 let data = window.serverData;
 
-let classesContainer = document.querySelector("#classes");
 
-let windowWidth = classesContainer.clientWidth;
-let windowHeight = window.innerHeight;
-
-let yOffset = 30;
-let xOffset = 30;
-
-let svgWidth = windowWidth*0.9;
-let svgWidhtForRectWidth = svgWidth+xOffset;
-
-let svgHeight = windowHeight/3 + 4*yOffset;
 
 let maxOrders = 40 // assumed maxAmount of orders.
-let scaleKoef = svgHeight/maxOrders; // the height of "one order"
 
 
 
@@ -34,10 +22,23 @@ function renderRects(data){
         privileged: 0
     };
     for(let i in data){
+        let classesContainer = document.querySelector(`[data-name="${i}"]`);
+
+        let windowWidth = classesContainer.clientWidth;
+        let windowHeight = window.innerHeight;
+        
+        let yOffset = 30;
+        let xOffset = 30;
+        
+        let svgWidth = windowWidth*0.9;
+        let svgWidhtForRectWidth = svgWidth+xOffset;
+        
+        let svgHeight = windowHeight/3 + 4*yOffset;
+
         let elem = Object.values(data[i]);
         let classes = Object.keys(data[i]);
-        console.log(elem.length)
         let barWidth = ((svgWidth)/elem.length);
+        let scaleKoef = svgHeight/maxOrders; // the height of "one order"
 
 
 
@@ -149,7 +150,7 @@ function renderRects(data){
         svg.append("g")
         .attr("transform",`translate(${xOffset},${svgHeight-yOffset})`).call(xAxis);
 
-        svg._groups[0][0].insertAdjacentHTML("afterend",`<p class="class__sum">Всього на зміні: <span class="standout"> ${extractDetailedInfo(itemSum)}</span><br>  </p>`) // Adds  the number of orders for these classes after a diagram 
+        classesContainer.closest(".shift").insertAdjacentHTML("beforeend",`<p class="class__sum">Всього на зміні: <span class="standout"> ${extractDetailedInfo(itemSum,true)}</span><br>  </p>`) // Adds  the number of orders for these classes after a diagram 
 
         allSum.normal+=itemSum.normal
         allSum.privileged += itemSum.privileged
@@ -160,13 +161,18 @@ function renderRects(data){
 }
 
 
-function extractDetailedInfo(cls){
-    return `${cls.normal}&nbsp+&nbsp${cls.privileged}П&nbsp(${cls.normal + cls.privileged})`
+function extractDetailedInfo(cls,formatted){
+    //&nbsp to make the text stand in one line on small screens. Needs to be removed when extracting text for reports
+    let string =  `${cls.normal}&nbsp+&nbsp${cls.privileged}П&nbsp(${cls.normal + cls.privileged})`;
+
+    if(formatted) return string;
+    else return string.replace(/&nbsp/g," ");
+
 }
 
 function renderSVG(){
     let allSum = renderRects(data);
-    document.querySelector("#info__allsum").innerHTML = `Замовлень на день: <span class="standout"> ${extractDetailedInfo(allSum)}</span>`;
+    document.querySelector("#info__allsum").innerHTML = `Замовлень на день: <span class="standout"> ${extractDetailedInfo(allSum,true)}</span>`;
     data.allSum = allSum;
 
 }
@@ -182,12 +188,12 @@ function extractText(data){
     let string = "";
     for(let shift in data){
         if(shift == "allSum"){
-            string+= `Всього замовень на день: ${extractDetailedInfo(data[shift])}\n`
+            string+= `Всього замовень на день: ${extractDetailedInfo(data[shift],false)}\n`
             continue;
         }
         string+= `---------- ${shift} ----------\n`
         for(let cls in data[shift]){
-            string += `${cls}: ${extractDetailedInfo(data[shift][cls])}\n`
+            string += `${cls}: ${extractDetailedInfo(data[shift][cls],false)}\n`
         }
         string+="\n"
     }

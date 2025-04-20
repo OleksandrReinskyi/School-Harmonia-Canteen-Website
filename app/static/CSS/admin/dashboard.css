@@ -4,7 +4,7 @@
 /*--------Minor elements--------*/
 /*--------Blocks-----------*/
 body {
-  overflow-x: scroll;
+  overflow-x: hidden;
 }
 
 main {
@@ -71,7 +71,6 @@ main #wrapper #info #info__export {
   }
 }
 main #wrapper #classes {
-  min-width: 700px;
   width: 100%;
 }
 main #wrapper #classes > *:not(:last-child) {
@@ -80,20 +79,31 @@ main #wrapper #classes > *:not(:last-child) {
 main #wrapper #classes .shift h2 {
   margin-bottom: 1rem;
 }
-main #wrapper #classes .shift svg {
+main #wrapper #classes .shift .svg__container {
+  padding: 0.5rem 0;
+}
+main #wrapper #classes .shift .svg__container svg {
+  min-width: 700px;
+  width: 100%;
   margin: 0 auto;
 }
-main #wrapper #classes .shift svg text {
+main #wrapper #classes .shift .svg__container svg text {
   font-size: 1rem;
 }
-main #wrapper #classes .shift svg rect {
+main #wrapper #classes .shift .svg__container svg rect {
   color: #fff;
 }
-main #wrapper #classes .shift svg rect.normal {
+main #wrapper #classes .shift .svg__container svg rect.normal {
   fill: #00a8e8;
 }
-main #wrapper #classes .shift svg rect.privileged {
+main #wrapper #classes .shift .svg__container svg rect.privileged {
   fill: #40f793;
+}
+@media screen and (max-width: 700px) {
+  main #wrapper #classes .shift .svg__container {
+    overflow-x: scroll;
+    overflow-y: hidden;
+  }
 }
 main #wrapper #classes .shift p {
   font-size: 1.2rem;

@@ -56,6 +56,7 @@ header{
     justify-content: end;
     z-index: $zindexVeryImp;
     border-bottom: 2px $elemBorders solid;
+    min-height: $headerHeight;
     ul{
         transition: $appearanceTransition;
         display: flex;
