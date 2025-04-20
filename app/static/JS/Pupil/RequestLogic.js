@@ -1,4 +1,4 @@
-import {displaySuccess, formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js"
+import {checkForRedirect, displaySuccess, formatErrors, setUpErrorHandling} from "../../../helpers/ErrorMessages.js"
 let {ordered,menu} = window.serverData;
 
 const form = document.getElementById("order");
@@ -37,6 +37,8 @@ async function sendRequest(type) {
             "Content-Type":"application/json;charset=utf-8"
         }
     })
+    checkForRedirect(response,window);
+
     if(!response.ok){
         throw await formatErrors(response)
     }else{

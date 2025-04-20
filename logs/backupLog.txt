@@ -116,3 +116,13 @@ Error: -- Warning: column statistics not supported by the server.
 [17.04.2025, 21:50:00] - CLEAR 
 Result:  
 Error: 
+
+
+[20.04.2025, 18:06:05] - DELETE backup_1744006500019.sql.gz 
+Result: null 
+Error: 
+
+
+[20.04.2025, 18:06:05] - BACKUP db\backup_1745161565391.sql.gz 
+Result:  
+Error: -- Warning: column statistics not supported by the server.

@@ -1,4 +1,4 @@
-import { formatErrors, formatSciptWarning, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
+import { checkForRedirect, formatErrors, formatSciptWarning, scriptError, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
 import { formatData } from "../../helpers/Helpers.js";
 
 
@@ -367,6 +367,7 @@ async function request(data,type,url){
             "Content-Type":"application/json"
         }
     })
+    checkForRedirect(response,window);
     if(!response.ok){
         throw formatErrors(response)
     }else{

@@ -20,7 +20,7 @@ window.displayPrompt = function(event){
     let menuAdress = "menu";
     let dashboardAdress = "dashboard";
     let classesAdress = "classes";
-
+    
     menuButton.setAttribute("href",linkInfo.replace("order",menuAdress))
     dashboardButton.setAttribute("href",linkInfo.replace("order",dashboardAdress))
     classesButton.setAttribute("href",linkInfo.replace("order",classesAdress))

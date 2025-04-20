@@ -1,4 +1,4 @@
-import { displaySuccess, formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
+import { checkForRedirect, displaySuccess, formatErrors, setUpErrorHandling } from "../../helpers/ErrorMessages.js";
 
 const formReset = document.getElementById("reset__form");
 const oldInput = document.getElementById("oldPassword");
@@ -22,6 +22,7 @@ formReset.addEventListener("submit",async (event)=>{
         credentials:"include",
         headers:{"Content-Type":"application/json"}
     })
+    checkForRedirect(response,window);
 
     if(!response.ok){
         throw await formatErrors(response);

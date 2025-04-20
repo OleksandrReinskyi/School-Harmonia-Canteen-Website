@@ -112,3 +112,4 @@ export function formatClassesByParallel(allClasses){
     }
     return data;
 }
+

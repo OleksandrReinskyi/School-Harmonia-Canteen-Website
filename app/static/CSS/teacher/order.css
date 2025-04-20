@@ -1,6 +1,13 @@
 /*----------Global Variables-------------*/
 /*----------Header variables-------------*/
+/*---------Main variables------------------*/
 /*--------Elements------------*/
+main #orders #orders__table #table__footer .table__row .table__cell button {
+  transition: all 0.5s ease;
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+}
+
 /*--------Minor elements--------*/
 /*--------Blocks-----------*/
 main #orders {
@@ -122,13 +129,10 @@ main #orders #orders__table #table__footer .table__row .table__cell {
   min-width: 45%;
 }
 main #orders #orders__table #table__footer .table__row .table__cell button {
-  padding: 0.5rem 0.5rem;
   border: 1.5px solid #00a8e8;
-  text-align: center;
   background-color: #003459;
   color: #fff;
   font-size: 1.2rem;
-  transition: all 0.5s ease;
   width: 100%;
   font-size: 1.2rem;
 }

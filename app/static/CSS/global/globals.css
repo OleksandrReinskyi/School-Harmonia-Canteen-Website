@@ -1,6 +1,7 @@
 @charset "UTF-8";
 /*----------Global Variables-------------*/
 /*----------Header variables-------------*/
+/*---------Main variables------------------*/
 /*--------Elements------------*/
 /*--------Minor elements--------*/
 /*--------Blocks-----------*/
@@ -136,7 +137,7 @@ h3 {
   background-color: #9b2226;
   border: 2px solid #e63946;
   margin: 1rem auto 0px auto;
-  width: 50%;
+  width: 60%;
 }
 #errorMessage > div button {
   position: absolute;
@@ -155,9 +156,9 @@ h3 {
     color: #fff;
   }
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 1023px) {
   #errorMessage > div {
-    width: 90%;
+    width: 95%;
   }
 }
 
@@ -181,7 +182,7 @@ h3 {
   background-color: #007f5f;
   border: 2px solid #00b894;
   margin: 1rem auto 0px auto;
-  width: 50%;
+  width: 60%;
 }
 #successMessage > div button {
   position: absolute;
@@ -200,9 +201,9 @@ h3 {
     color: #fff;
   }
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 1023px) {
   #successMessage > div {
-    width: 90%;
+    width: 95%;
   }
 }
 
@@ -424,7 +425,7 @@ header #header__burger span {
     left: -100%;
     width: 100vw;
     min-height: 100vh;
-    padding: 4.7rem 0 0 0;
+    padding: 5.15rem 0 0 0;
     background-color: #003459;
   }
   header ul .header__link {

@@ -2325,3 +2325,45 @@ Could not find the include file "partials/head.ejs"
     at checkPasswordByLogin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:19:29)
     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
     at async login (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/login.js:34:17)
+
+
+ 0: Sun Apr 20 2025 17:23 
+ METHOD: GET, URL: http://localhost:3000/control/database  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Admin\DatabaseControl.ejs:1
+ >> 1| <%- include("partials/head.ejs",{title:"Контроль над базою даних", stylesheets:["CSS/admin/databaseControl.css","CSS/global/globals.css"]})%>
+    2| 
+    3| 
+    4| 
+
+Could not find the include file "partials/head.ejs"
+    at getIncludePath (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:185:13)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:311:19)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at DatabaseControl (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\view.js:135:8)
+    at tryRender (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:657:10)
+    at Function.render (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\express\lib\application.js:609:3)
+
+
+ 1: Sun Apr 20 2025 17:30 
+ METHOD: GET, URL: http://localhost:3000/control/database  
+ Error: E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\app\views\Admin\DatabaseControl.ejs:1
+ >> 1| <%- include("/partials/head.ejs",{title:"Контроль над базою даних", stylesheets:["/CSS/admin/databaseControl.css","/CSS/global/globals.css"]})%>
+    2| 
+    3| 
+    4| 
+
+ENOENT: no such file or directory, open 'E:\partials\head.ejs'
+    at Object.openSync (node:fs:563:18)
+    at Object.readFileSync [as fileLoader] (node:fs:447:35)
+    at fileLoader (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:293:18)
+    at handleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:233:16)
+    at includeFile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:323:10)
+    at include (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:701:16)
+    at eval (eval at compile (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:673:12), <anonymous>:10:17)
+    at DatabaseControl (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\ejs\lib\ejs.js:491:10)

@@ -1,6 +1,13 @@
 /*----------Global Variables-------------*/
 /*----------Header variables-------------*/
+/*---------Main variables------------------*/
 /*--------Elements------------*/
+main #wrapper #info #info__export {
+  transition: all 0.5s ease;
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+}
+
 /*--------Minor elements--------*/
 /*--------Blocks-----------*/
 body {
@@ -14,12 +21,12 @@ main {
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  flex-grow: 1;
 }
 @media screen and (min-width: 1024px) {
   main {
     max-width: 1000px;
     width: 80%;
-    flex-grow: 1;
     padding-left: 2rem;
     padding-right: 2rem;
   }
@@ -56,13 +63,10 @@ main #wrapper #info > *:not(:last-child) {
   margin-bottom: 1rem;
 }
 main #wrapper #info #info__export {
-  padding: 0.5rem 0.5rem;
   border: 1.5px solid #00a8e8;
-  text-align: center;
   background-color: #003459;
   color: #fff;
   font-size: 1.2rem;
-  transition: all 0.5s ease;
 }
 @media (hover: hover) {
   main #wrapper #info #info__export:hover {

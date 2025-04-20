@@ -50,15 +50,23 @@ $headerVerticalPadding:1.5rem;
 
 $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.45rem;
 
+/*---------Main variables------------------*/
 
 
 
 /*--------Elements------------*/
+%button{
+    transition: $appearanceTransition;
+    padding: 0.5rem 0.5rem;
+    text-align: center;
+}
+
+
 
 @mixin normalButton($bgColor,$bgHoverColor,$textColor,$textHoverColor){
-    padding: 0.5rem 0.5rem;
+    @extend %button;
+
     border: 1.5px solid $elemBorders;
-    text-align: center;
     background-color: $bgColor;
     color:$textColor;
     font-size: 1.2rem;
@@ -68,8 +76,24 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
             color:$textHoverColor
         }
     }
-    transition: $appearanceTransition;
 }
+
+@mixin deleteButton($bgHoverColor){
+    @extend %button;
+
+    background-color: $deleteBg;
+    border: 1.5px solid $deleteBorder;
+    font-size: 1.2rem;
+    color: $textColor;
+    @media (hover: hover) {
+        &:hover{
+            background-color: $bgHoverColor;
+            color:$deleteBg
+        }
+    }
+}
+
+
 @mixin closeWindow__button($bgColor,$bgHoverColor,$textColor){
     position: absolute;
     top: 5px;
@@ -105,8 +129,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
 }
 
 @mixin globalPopup($bgColor,$borderColor,$textColor){
-
-    
     position: fixed;
     top: 0;
     left: 0;
@@ -127,15 +149,15 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
         border: 2px solid $borderColor;
 
         margin: 1rem auto 0px auto;
-        width: 50%;
+        width: 60%;
 
 
         button{
            @include closeWindow__button($textColor,$borderColor,$bgColor)
         }
-        @media screen and (max-width:($tabletScreenSize - 1px) ) {
+        @media screen and (max-width:($pcScreenSize - 1px) ) {
             &{
-                width: 90%;
+                width: 95%;
             }
 
         }
@@ -143,6 +165,8 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
 
     }
 }
+
+
 
 
 /*--------Minor elements--------*/
@@ -400,10 +424,10 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    flex-grow: 1;
     @media screen and (min-width:$pcScreenSize){
         max-width: 1000px;
         width: 80%;
-        flex-grow: 1;
         padding-left: 2rem;
         padding-right: 2rem;
 

@@ -1,4 +1,4 @@
-import { displaySuccess, formatErrors, formatSciptWarning, menuPriceError, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
+import { checkForRedirect, displaySuccess, formatErrors, formatSciptWarning, menuPriceError, setUpErrorHandling } from "../../../helpers/ErrorMessages.js";
 import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 
 /**
@@ -47,6 +47,8 @@ class Helpers{
                 "Content-Type":"application/json;charset=utf-8"
             }
         })
+        checkForRedirect(response,window);
+
         if(!response.ok){
             throw await formatErrors(response)
         }else{
@@ -68,6 +70,8 @@ class Helpers{
                 "Content-Type":"application/json;charset=utf-8"
             }
         })
+        checkForRedirect(response,window);
+
         if(!response.ok){
             throw await formatErrors(response)
         }
@@ -378,7 +382,7 @@ class IngridientView {
 
             <form class="item__info">
                 <div class="form__sub-block">
-                    <label class="form__label"> Ім'я:</label>
+                    <label class="form__label">Назва:</label>
                     <input type="text" required name="name" required class="item__name form__input" value="${this.dataClass._name}">
                 </div>
                 <div class="form__sub-block">
@@ -391,7 +395,7 @@ class IngridientView {
                     <input type="text" name="weight" required class="item__weight form__input" value="${this.dataClass.weight}">
                 </div>
             </form>
-            <button class="item__delete" type="button">Видалити елемент з меню</button>`;
+            <button class="item__delete" type="button">Видалити</button>`;
 
         this.menuItem.insertAdjacentHTML("beforeend",contents)
 

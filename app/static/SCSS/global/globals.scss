@@ -222,7 +222,7 @@ header{
             left: -100%;
             width: 100vw;
             min-height: 100vh;
-            padding: ($burgerHeight__HeaderPaddingTop+2*$headerVerticalPadding) 0 0 0;
+            padding: $headerHeight 0 0 0;
             background-color: $footHeadBg;
             .header__link{
                 width: 100%;

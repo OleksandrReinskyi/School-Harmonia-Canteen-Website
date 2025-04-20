@@ -1,15 +1,29 @@
+<%- include("../partials/head.ejs",{title:"Контроль над базою даних", stylesheets:["/CSS/admin/databaseControl.css","/CSS/global/globals.css"]})%>
+
+
+
+<body>
+    
 <%- include("../partials/Header.ejs")%>
 <main>
     <form id="backup__form">
-        <p>Виберіть версію бази даних, яку ви хочете відновити:</p>
-        <select name="backup" id="restore__select">
-            <% JSON.parse(data).forEach((item,i)=>{%>
-                <option value="<%-i%>"><%-formatDate(item)%></option>
-            <%})%>
-        </select>
-        <button type="submit">Відновити</button>
+        <div class="form__block">
+            <p class="form__label">Виберіть версію бази даних, яку ви хочете відновити:</p>
+            <select name="backup" id="restore__select" class="form__input">
+                <% JSON.parse(data).forEach((item,i)=>{%>
+                    <option value="<%-i%>"><%-formatDate(item)%></option>
+                <%})%>
+            </select>
+            
+        </div>
+        <div class="form__block">
+            <button type="submit" class="form__button">Відновити</button>
+        </div>
+
     </form>
 </main>
+<%- include("../partials/Footer.ejs")%>
 <%- include("../partials/ServerData.ejs")%>
 
 <script src="../JS/Admin/Control/DatabaseControl.js" type="module"></script>
+</body>

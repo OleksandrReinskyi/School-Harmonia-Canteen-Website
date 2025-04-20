@@ -1,0 +1,8 @@
+@use "../variables" as *;
+
+main{
+    @include contentWrapper();
+    #backup__form{
+        @extend %normalForm;
+    }
+}

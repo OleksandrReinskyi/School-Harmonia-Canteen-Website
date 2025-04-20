@@ -1,3 +1,4 @@
+// 401 - unauthorized
 // 403 - forbidden resource
 // 409 - conflict with server state
 // 404 - not found
@@ -13,7 +14,7 @@ class DetailedError extends Error{
 export let idValidityError =  new DetailedError("У Вас немає доступу до користувачів, дані яких Ви намагаєтесь змінити!",403);
 export let timeError =  new DetailedError("Нажаль замовляти після 9 години не можна!",409);
 export let scriptError = function (e){
-    return `Сталася помилка на користувацькій частині, повідомте про неї адміністратора! \n Назва помилки: ${e.name}\n Текст помилки: ${e.message}\n Причина помилки: ${e.cause}`
+    return `Сталася помилка на користувацькій частині, повідомте про неї адміністратора! \n \n Назва помилки: ${e.name}\n Текст помилки: ${e.message}\n`
 }
 
 export let loginError = new DetailedError("Неправильний логін або пароль!",404)
@@ -54,6 +55,7 @@ export async function formatErrors(response){
  */
 
 export function formatSciptWarning(message){
+    
     return new ScriptWarning(message);
 }
 
@@ -63,7 +65,7 @@ export function formatSciptWarning(message){
  * @param {Document} document 
  */
 
-export function handleErrors(err,document){
+export function handleErrors(err,window){
     let error = "";
     if(err.serverError || err.ScriptWarning){
         error = err.message;
@@ -71,7 +73,7 @@ export function handleErrors(err,document){
         console.error(err);
         error = scriptError(err);
     }
-    let errMsg = document.querySelector("#errorMessage");
+    let errMsg = window.document.querySelector("#errorMessage");
 
     errMsg.querySelector("#error__text").innerHTML = error.replace(/\n/g,"<br>");;
     errMsg.classList.add("active");
@@ -98,10 +100,20 @@ export function displaySuccess(msg,document){
 
 export function setUpErrorHandling(window){
     window.addEventListener("error",function(e){
-        handleErrors(e.error,document)
+        handleErrors(e.error,window)
 
     })
     window.addEventListener("unhandledrejection",function(e){
-        handleErrors(e.reason,document)    
+        handleErrors(e.reason,window)    
     })
+}
+
+/**
+ * Checks if user was redirected. (For cases when jwt expires at the moment of a form request) 
+ */
+
+export function checkForRedirect(response,window){
+    if(response.redirected){
+        window.location.href = response.url;
+    }
 }

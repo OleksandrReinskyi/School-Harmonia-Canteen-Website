@@ -1,4 +1,4 @@
-import { displaySuccess,formatErrors } from "../../../helpers/ErrorMessages.js";
+import { checkForRedirect, displaySuccess,formatErrors } from "../../../helpers/ErrorMessages.js";
 
 const pupilsForm = document.querySelector("#reset-pupils__form");
 
@@ -15,6 +15,8 @@ async function prepareReq(event) {
             "Content-Type":"application/json"
         }
     })
+    checkForRedirect(response,window);
+
     if(!response.ok){
         throw await formatErrors(response);
     }else{

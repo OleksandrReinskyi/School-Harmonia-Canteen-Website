@@ -1,4 +1,4 @@
-import { formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
+import { checkForRedirect, formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
 import { formatDecimalInput } from "../../../../helpers/Helpers.js";
 
 class Helpers{
@@ -175,6 +175,7 @@ class Table{
                 "Content-Type":"application/json"
             }
         })
+        checkForRedirect(response,window);
 
         if(!response.ok){
             throw await formatErrors(response)

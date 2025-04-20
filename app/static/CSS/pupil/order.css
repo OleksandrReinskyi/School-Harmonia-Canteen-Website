@@ -1,6 +1,13 @@
 /*----------Global Variables-------------*/
 /*----------Header variables-------------*/
+/*---------Main variables------------------*/
 /*--------Elements------------*/
+main #order #order__submit {
+  transition: all 0.5s ease;
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+}
+
 /*--------Minor elements--------*/
 /*--------Blocks-----------*/
 main #order {
@@ -23,13 +30,10 @@ main #order #order__status {
   font-size: 2rem;
 }
 main #order #order__submit {
-  padding: 0.5rem 0.5rem;
   border: 1.5px solid #00a8e8;
-  text-align: center;
   background-color: #003459;
   color: #fff;
   font-size: 1.2rem;
-  transition: all 0.5s ease;
   font-size: 1.2rem;
 }
 @media (hover: hover) {

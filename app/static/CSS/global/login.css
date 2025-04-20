@@ -1,7 +1,14 @@
 @charset "UTF-8";
 /*----------Global Variables-------------*/
 /*----------Header variables-------------*/
+/*---------Main variables------------------*/
 /*--------Elements------------*/
+main #login__form .form__block .form__button {
+  transition: all 0.5s ease;
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+}
+
 main #login__form .form__block .form__input {
   color: #fff;
   padding: 0.7rem 0.5rem;
@@ -55,13 +62,10 @@ main #login__form .form__block .form__label {
 }
 main #login__form .form__block .form__button {
   width: 100%;
-  padding: 0.5rem 0.5rem;
   border: 1.5px solid #00a8e8;
-  text-align: center;
   background-color: #fff;
   color: #003459;
   font-size: 1.2rem;
-  transition: all 0.5s ease;
 }
 @media (hover: hover) {
   main #login__form .form__block .form__button:hover {
@@ -247,6 +251,7 @@ main {
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  flex-grow: 1;
 }
 main #info__copyright {
   background-color: #003459;
@@ -278,7 +283,6 @@ main #login__form #form__title {
   main {
     max-width: 1000px;
     width: 80%;
-    flex-grow: 1;
     padding-left: 2rem;
     padding-right: 2rem;
   }
