@@ -10,12 +10,15 @@ main #reset #reset__form .form__block .form__button, main #reset #reset__form .f
 }
 
 main #reset #reset__form .form__block .form__input {
-  color: #fff;
   padding: 0.7rem 0.5rem;
-  background-color: #003459;
   font-size: 1.2rem;
-  border: 2px solid #00a8e8;
   transition: all 0.5s ease;
+}
+
+main #reset #reset__form .form__block .form__input {
+  color: #fff;
+  background-color: #003459;
+  border: 2px solid #00a8e8;
 }
 main #reset #reset__form .form__block .form__input:focus {
   border-color: #fff;
@@ -53,6 +56,14 @@ main #reset #reset__form .form__block.file-input__block .file__label.label__dele
 }
 
 /*--------Minor elements--------*/
+main #reset #reset__form .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
+}
+
 /*--------Blocks-----------*/
 main #reset #reset__form {
   height: auto;
@@ -130,13 +141,6 @@ main #reset #reset__form .form__block .password__container .form__show-password 
   padding: 0 0.5rem;
   border-left: 2px #00a8e8 solid;
   cursor: pointer;
-}
-main #reset #reset__form .form__title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-  margin-left: 0.4rem;
-  margin-right: 0.4rem;
 }
 @media screen and (max-width: 767px) {
   main #reset #reset__form {

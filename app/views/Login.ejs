@@ -1,11 +1,11 @@
-<%- include("partials/head.ejs",{title:"Гармонія Food", stylesheets:["CSS/global/login.css","CSS/global/errorMessage.css"]})%>
+<%- include("partials/head.ejs",{title:"Гармонійна Їдальня", stylesheets:["CSS/global/login.css","CSS/global/errorMessage.css"]})%>
 
 
 <body>
     <%- include("partials/ErrSuccMessage.ejs")%>
     <main>
         <form id="login__form" action="/login" method="post">
-                    <div id="form__title">Гармонія Food</div>
+                    <div id="form__title">Гармонійна Їдальня</div>
                         <div class="form__block">
                             <label class="form__label" for="inputName">Логін: </label>
                             <input class="form__input" type="text" required name="userName" id="inputName" placeholder="Введіть логін...">

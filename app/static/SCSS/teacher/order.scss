@@ -8,7 +8,9 @@ main{
         #orders__table{
             @extend %normalTable;
             .table__row{
-                
+                .table__cell,.table__cell>*{
+                    font-size: 1.2rem !important;
+                }
                 .cell__name{
                     width:75%;
 
@@ -32,13 +34,6 @@ main{
                     .table__cell{
 
                         cursor: pointer;
-                        >*{
-                            cursor: pointer;
-                            display: inline-block;
-                            width: 100%;
-                            height: 100%;
-                        }
-
                         .orders__checkbox{
                            @include checkbox($blocksBg,$textColor,1.8rem);
                            margin-left: auto;

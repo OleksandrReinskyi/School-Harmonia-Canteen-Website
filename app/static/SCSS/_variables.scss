@@ -62,8 +62,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     cursor: pointer;
 }
 
-
-
 @mixin normalButton($bgColor,$bgHoverColor,$textColor,$textHoverColor){
     @extend %button;
 
@@ -117,16 +115,29 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
 }
 
-%normalInput{
-    color: $textColor;
+%inputContainer{
     padding: 0.7rem 0.5rem ;
-    background-color: $blocksBg;
     font-size: 1.2rem;
+    transition: $appearanceTransition;
+    
+}
+
+%normalInput{
+    @extend %inputContainer;
+    color: $textColor;
+    background-color: $blocksBg;
     border: 2px solid $elemBorders;
     &:focus{
         border-color: $textColor;
     }
-        transition: $appearanceTransition;
+}
+
+%tableInput{
+    @extend %inputContainer;
+    color: $textColor;
+    background-color: $blocksBg;
+    border: 2px solid $elemBorders;
+
 }
 
 @mixin globalPopup($bgColor,$borderColor,$textColor){
@@ -308,9 +319,18 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
 }
 
-
+%form__title{
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    
+}
 
 /*--------Blocks-----------*/
+
+
 
 %formContainer{
     height: auto;
@@ -388,11 +408,7 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
 
     .form__title{
-        font-size: 2rem;
-        margin-bottom: 2rem;
-        text-align: center;
-        margin-left: 0.4rem;
-        margin-right: 0.4rem;
+        @extend %form__title;
     }
 
     @media screen and (max-width:($tabletScreenSize - 1px)) {
@@ -468,9 +484,7 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     .table__row{
         display: flex;
         flex-direction: row;
-        .table__cell,.table__cell>*{
-            font-size: 1.2rem !important;
-        }
+
         >*:not(:last-child){
             margin-right: 1rem;
         }
@@ -485,6 +499,7 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
             text-overflow: ellipsis;
             overflow: hidden;
         }
+
     }
     .table__header{
         text-align: center;
@@ -495,19 +510,31 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
         @include sectionDividers();
         padding-left: 0;
         padding-right: 0;
+
+        .table__row{
+            .table__cell{
+                text-align: start;
+            }
+        }
     }
 
     .table__body{
         >.table__row:not(:last-child){
             margin-bottom: 1rem;
         }
-        .table__cell>*,.table__cell{
-            font-size: 1.1rem;
-        }
+
         
+
         .table__row{
             border-bottom: 1px solid $blocksBg;
             padding:1rem 0;
+            .table__cell{
+                display: flex;
+                align-items: center;
+                >*{
+                    width: 100%;
+                }
+            }
         }
     }
 

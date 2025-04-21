@@ -7,6 +7,8 @@ main{
         width: 100%;
     }
 
+
+
     #teacher__forms{
         @extend %normalForm;
 
@@ -23,34 +25,70 @@ main{
 
     #privilege__forms,#class__forms,#shift__forms{
         padding: 0 0.4rem;
-    }
-
-    #privilege__forms{
         @extend %normalTable;
+        margin-bottom: 2.5rem;
+        .form__title{
+            @extend %form__title;
+        }
+
+        .table__row{
+            .table__cell,.table__cell>*{
+                font-size: 1rem !important;
+            }
+        }
         >*{
             input{
                 width: 100%;
                 height: 100%;
             }
         }
-        .cell__name{
-            width: 55%;
-            vertical-align: middle;
-            >input{
-                @extend %normalInput;
+
+        .cell__button{
+            width: 15% !important;
+            button{
+                width: 100%;
+                height: 100%;
+                @extend %deleteButton;
+                color: $textColor;
             }
         }
-        .cell__price{
-            width: 10%;
+        .cell__name{
+            width: 50%;
             >input{
-                @extend %normalInput;
+                @extend %tableInput;
+            }
+        }
+
+    }
+
+
+
+    #privilege__forms{
+
+
+        .cell__price{
+            width: 15%;
+            >input{
+                @extend %tableInput;
             }
         }
         .cell__color{
-            width: 10%;
+            width: 15%;
 
         }
     }
-    #class__forms{}
-    #shift__forms{}
+    #class__forms{
+        .cell__shiftid{
+            width: 25%;
+            input{
+                @extend %tableInput;
+                
+            }
+        }
+    }
+    #shift__forms{
+        .cell__name{
+            width: 75%;
+        }
+    }
 }

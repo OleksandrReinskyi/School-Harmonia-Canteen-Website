@@ -1,4 +1,4 @@
-import { checkForRedirect, formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
+import { checkForRedirect, displaySuccess, formatErrors, formatSciptWarning } from "../../../../helpers/ErrorMessages.js";
 import { formatDecimalInput } from "../../../../helpers/Helpers.js";
 
 class Helpers{
@@ -181,7 +181,7 @@ class Table{
         if(!response.ok){
             throw await formatErrors(response)
         }else{
-            alert(await response.text())
+            displaySuccess(await response.text(),document);
         }
     }
 

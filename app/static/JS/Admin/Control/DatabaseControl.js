@@ -1,4 +1,4 @@
-import { checkForRedirect, formatErrors, setUpErrorHandling } from "../../../../helpers/ErrorMessages.js";
+import { checkForRedirect, displaySuccess, formatErrors, setUpErrorHandling } from "../../../../helpers/ErrorMessages.js";
 
 let dataDir = window.serverData;
 let backupForm = document.querySelector("#backup__form");
@@ -28,7 +28,7 @@ async function restoreBackup(event){
     if(!response.ok){
         throw formatErrors(response);
     }
-    alert(await response.text());
+    displaySuccess(await response.text(),document);
     
 }
 

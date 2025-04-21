@@ -2,23 +2,32 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #privilege__forms .table__footer .table__row .table__cell button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+main #privilege__forms .table__footer .table__row .table__cell button, main #class__forms .table__footer .table__row .table__cell button, main #shift__forms .table__footer .table__row .table__cell button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button, main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
   cursor: pointer;
 }
 
-main #privilege__forms .cell__name > input, main #privilege__forms .cell__price > input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
-  color: #fff;
+main #privilege__forms .cell__name > input, main #class__forms .cell__name > input, main #shift__forms .cell__name > input, main #privilege__forms .cell__price > input, main #class__forms .cell__shiftid input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
   padding: 0.7rem 0.5rem;
-  background-color: #003459;
   font-size: 1.2rem;
-  border: 2px solid #00a8e8;
   transition: all 0.5s ease;
 }
-main #privilege__forms .cell__name > input:focus, main #privilege__forms .cell__price > input:focus, main #teacher__forms .form__block .form__input:focus, main #pupil__forms .form__block .form__input:focus {
+
+main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+  color: #fff;
+  background-color: #003459;
+  border: 2px solid #00a8e8;
+}
+main #teacher__forms .form__block .form__input:focus, main #pupil__forms .form__block .form__input:focus {
   border-color: #fff;
+}
+
+main #privilege__forms .cell__name > input, main #class__forms .cell__name > input, main #shift__forms .cell__name > input, main #privilege__forms .cell__price > input, main #class__forms .cell__shiftid input {
+  color: #fff;
+  background-color: #003459;
+  border: 2px solid #00a8e8;
 }
 
 main #teacher__forms .form__block.file-input__block, main #pupil__forms .form__block.file-input__block {
@@ -47,12 +56,20 @@ main #teacher__forms .form__block.file-input__block .file__label, main #pupil__f
   border: 1.5px solid #00b894;
 }
 
-main #teacher__forms .form__block.file-input__block .file__label.label__delete, main #pupil__forms .form__block.file-input__block .file__label.label__delete {
+main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #teacher__forms .form__block.file-input__block .file__label.label__delete, main #pupil__forms .form__block.file-input__block .file__label.label__delete {
   background-color: #9b2226;
   border: 1.5px solid #e63946;
 }
 
 /*--------Minor elements--------*/
+main #privilege__forms .form__title, main #class__forms .form__title, main #shift__forms .form__title, main #teacher__forms .form__title, main #pupil__forms .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
+}
+
 /*--------Blocks-----------*/
 main #teacher__forms, main #pupil__forms {
   height: auto;
@@ -131,13 +148,6 @@ main #teacher__forms .form__block .password__container .form__show-password, mai
   border-left: 2px #00a8e8 solid;
   cursor: pointer;
 }
-main #teacher__forms .form__title, main #pupil__forms .form__title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  text-align: center;
-  margin-left: 0.4rem;
-  margin-right: 0.4rem;
-}
 @media screen and (max-width: 767px) {
   main #teacher__forms, main #pupil__forms {
     border-left: none;
@@ -159,36 +169,33 @@ main #teacher__forms .form__title, main #pupil__forms .form__title {
   }
 }
 
-main #privilege__forms {
+main #privilege__forms, main #class__forms, main #shift__forms {
   color: #000;
   width: 100%;
   position: relative;
 }
-main #privilege__forms > *:not(:last-child) {
+main #privilege__forms > *:not(:last-child), main #class__forms > *:not(:last-child), main #shift__forms > *:not(:last-child) {
   margin-bottom: 1.5rem;
 }
-main #privilege__forms .table__row {
+main #privilege__forms .table__row, main #class__forms .table__row, main #shift__forms .table__row {
   display: flex;
   flex-direction: row;
 }
-main #privilege__forms .table__row .table__cell, main #privilege__forms .table__row .table__cell > * {
-  font-size: 1.2rem !important;
-}
-main #privilege__forms .table__row > *:not(:last-child) {
+main #privilege__forms .table__row > *:not(:last-child), main #class__forms .table__row > *:not(:last-child), main #shift__forms .table__row > *:not(:last-child) {
   margin-right: 1rem;
 }
-main #privilege__forms .table__row .cell__number {
+main #privilege__forms .table__row .cell__number, main #class__forms .table__row .cell__number, main #shift__forms .table__row .cell__number {
   width: 5%;
   text-align: start;
   color: #003459;
 }
-main #privilege__forms .table__row .cell__button {
+main #privilege__forms .table__row .cell__button, main #class__forms .table__row .cell__button, main #shift__forms .table__row .cell__button {
   width: 20%;
   text-align: end;
   text-overflow: ellipsis;
   overflow: hidden;
 }
-main #privilege__forms .table__header {
+main #privilege__forms .table__header, main #class__forms .table__header, main #shift__forms .table__header {
   text-align: center;
   color: #003459;
   font-size: 1.5rem;
@@ -199,31 +206,38 @@ main #privilege__forms .table__header {
   padding-left: 0;
   padding-right: 0;
 }
-main #privilege__forms .table__body > .table__row:not(:last-child) {
+main #privilege__forms .table__header .table__row .table__cell, main #class__forms .table__header .table__row .table__cell, main #shift__forms .table__header .table__row .table__cell {
+  text-align: start;
+}
+main #privilege__forms .table__body > .table__row:not(:last-child), main #class__forms .table__body > .table__row:not(:last-child), main #shift__forms .table__body > .table__row:not(:last-child) {
   margin-bottom: 1rem;
 }
-main #privilege__forms .table__body .table__cell > *, main #privilege__forms .table__body .table__cell {
-  font-size: 1.1rem;
-}
-main #privilege__forms .table__body .table__row {
+main #privilege__forms .table__body .table__row, main #class__forms .table__body .table__row, main #shift__forms .table__body .table__row {
   border-bottom: 1px solid #003459;
   padding: 1rem 0;
 }
-main #privilege__forms .table__footer {
+main #privilege__forms .table__body .table__row .table__cell, main #class__forms .table__body .table__row .table__cell, main #shift__forms .table__body .table__row .table__cell {
+  display: flex;
+  align-items: center;
+}
+main #privilege__forms .table__body .table__row .table__cell > *, main #class__forms .table__body .table__row .table__cell > *, main #shift__forms .table__body .table__row .table__cell > * {
+  width: 100%;
+}
+main #privilege__forms .table__footer, main #class__forms .table__footer, main #shift__forms .table__footer {
   position: sticky;
   top: 5.15rem;
   left: 0;
   z-index: 1;
 }
-main #privilege__forms .table__footer .table__row {
+main #privilege__forms .table__footer .table__row, main #class__forms .table__footer .table__row, main #shift__forms .table__footer .table__row {
   background-color: #fff;
   padding: 10px 0;
   justify-content: space-between;
 }
-main #privilege__forms .table__footer .table__row .table__cell {
+main #privilege__forms .table__footer .table__row .table__cell, main #class__forms .table__footer .table__row .table__cell, main #shift__forms .table__footer .table__row .table__cell {
   min-width: 45%;
 }
-main #privilege__forms .table__footer .table__row .table__cell button {
+main #privilege__forms .table__footer .table__row .table__cell button, main #class__forms .table__footer .table__row .table__cell button, main #shift__forms .table__footer .table__row .table__cell button {
   border: 1.5px solid #00a8e8;
   background-color: #003459;
   color: #fff;
@@ -232,7 +246,7 @@ main #privilege__forms .table__footer .table__row .table__cell button {
   font-size: 1.2rem;
 }
 @media (hover: hover) {
-  main #privilege__forms .table__footer .table__row .table__cell button:hover {
+  main #privilege__forms .table__footer .table__row .table__cell button:hover, main #class__forms .table__footer .table__row .table__cell button:hover, main #shift__forms .table__footer .table__row .table__cell button:hover {
     background-color: #fff;
     color: #003459;
   }
@@ -278,18 +292,35 @@ main #pupil__forms #pupil__privilege .form__input {
 }
 main #privilege__forms, main #class__forms, main #shift__forms {
   padding: 0 0.4rem;
+  margin-bottom: 2.5rem;
 }
-main #privilege__forms > * input {
+main #privilege__forms .table__row .table__cell, main #privilege__forms .table__row .table__cell > *, main #class__forms .table__row .table__cell, main #class__forms .table__row .table__cell > *, main #shift__forms .table__row .table__cell, main #shift__forms .table__row .table__cell > * {
+  font-size: 1rem !important;
+}
+main #privilege__forms > * input, main #class__forms > * input, main #shift__forms > * input {
   width: 100%;
   height: 100%;
 }
-main #privilege__forms .cell__name {
-  width: 55%;
-  vertical-align: middle;
+main #privilege__forms .cell__button, main #class__forms .cell__button, main #shift__forms .cell__button {
+  width: 15% !important;
+}
+main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button {
+  width: 100%;
+  height: 100%;
+  color: #fff;
+}
+main #privilege__forms .cell__name, main #class__forms .cell__name, main #shift__forms .cell__name {
+  width: 50%;
 }
 main #privilege__forms .cell__price {
-  width: 10%;
+  width: 15%;
 }
 main #privilege__forms .cell__color {
-  width: 10%;
+  width: 15%;
+}
+main #class__forms .cell__shiftid {
+  width: 25%;
+}
+main #shift__forms .cell__name {
+  width: 75%;
 }
