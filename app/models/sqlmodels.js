@@ -44,6 +44,16 @@ export async function findUserById(id) {
     return null;
 }
 
+export async function findUserByLogin(login) {
+    for await(let i of Object.keys(SQLTables)){
+        let rows = (await pool.query(`SELECT * FROM ${i} WHERE _login = ?`,[login]))[0];
+        if (rows.length > 0){
+            return rows[0];
+        }
+    }
+    return null;
+}
+
 /**
  * Checks if the teacher is present in DB
  * @param {String} name - full name of the teacher

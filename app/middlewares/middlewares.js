@@ -35,10 +35,14 @@ export async function redirectMiddleware(req,res,next){
     if(req.originalUrl != "/login"){
         let info = await redirectJWT(req,res,"/login");
         if(info != null){
-            res.locals.info = info;
-            res.locals.info.access = await getPermissions(res.locals.info.id);
+            res.locals.info = {
+                id: info.id,
+                name: info.name,
+                login:info.login
+            };
+            res.locals.info.access = await getPermissions(res.locals.info.login);
             next()
-        }else{
+        }else{ 
             return;
         }
         
@@ -54,7 +58,7 @@ export async function redirectMiddleware(req,res,next){
  * Checks if current user has the permission to do something
  */
 export async function checkAccess(req,res,next,accessName) {
-    let permissions = await getPermissions(res.locals.info.id);
+    let permissions = await getPermissions(res.locals.info.login);
     if(permissions[accessName]){
         next();
     }else{ 

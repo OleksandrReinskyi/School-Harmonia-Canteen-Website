@@ -20,7 +20,7 @@ class PupilsTable{
             return a._name.localeCompare(b._name);
         })
         
-        let tbody = this.table.querySelector("#table__body");
+        let tbody = this.table.querySelector(".table__body");
     
         for(let i in this.startPupils){
             tbody.insertAdjacentHTML("beforeend",this.createTableRow(this.startPupils[i],i))
@@ -35,8 +35,8 @@ class PupilsTable{
             <div class="table__row" data-id="${pupil.user_id}" data-name="SimulateOrder">
                 <div class="table__cell cell__number" data-name="SimulateOrder">${Number(index)+1}</div>
                 <div class="table__cell cell__name" data-name="SimulateOrder"><label for="${pupil.user_id}">${pupil._name}</label></div>
-                <div class="table__cell cell__checkbox" data-name="SimulateOrder">
-                <input  type="checkbox" id="${pupil.user_id}" class="orders__checkbox" value="true" ${pupil.ordered ? "checked" : ""} data-name="OrderForOne">
+                <div class="table__cell cell__button" data-name="SimulateOrder">
+                <input  type="checkbox" id="${pupil.user_id}" class="orders__checkbox " value="true" ${pupil.ordered ? "checked" : ""} data-name="OrderForOne">
                 </div>
             </div>
         `

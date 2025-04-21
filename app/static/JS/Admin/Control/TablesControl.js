@@ -16,7 +16,8 @@ class Helpers{
 class View{
     constructor(data){
         this.data = data;
-        this.row = document.createElement("tr")
+        this.row = document.createElement("div")
+        this.row.classList.add("table__row")
     }
 
     /**
@@ -24,13 +25,13 @@ class View{
      */
     render(){
         this.row.innerHTML = "";
-        let elem = `<th>${this.data.id}</th>`;
+        let elem = `<div class="table__cell cell__number">${this.data.id}</div>`;
 
         for(let i in this.data){
             if(i == "view" || i == "id") continue
-            elem += `<th><input name="${i}" class="row_${i}" type="${i == "color" ? "color":"text"}" value="${this.data[i]}"></th>`
+            elem += `<div class="table__cell cell__${i.replace("_","")}" ><input name="${i}" type="${i == "color" ? "color":"text"}" value="${this.data[i]}"></div>`
         }
-        elem +=`<th><button data-type="deleteElem">Видалити</button></th>`;
+        elem +=`<div class="table__cell cell__button"><button data-type="deleteElem">X</button></div>`;
 
         this.row.insertAdjacentHTML("beforeend",elem)
         this.row.setAttribute("data-id",this.data.id)
@@ -43,7 +44,7 @@ class Table{
         this.url = reqUrl, // a url where requests should be submitted
         this.elementKeys = elementKeys, // blueprint of expected keys
 
-        this.privilegedBody = this.table.querySelector("tbody"),
+        this.privilegedBody = this.table.querySelector(".table__body"),
 
         this.table.addEventListener("input",this.handleChange.bind(this))
         this.table.addEventListener("click",this.handleClick.bind(this))
@@ -66,7 +67,7 @@ class Table{
             input.value = formatDecimalInput(input.value)
         }
 
-        let id = input.closest("tr").getAttribute("data-id");
+        let id = input.closest(".table__row").getAttribute("data-id");
         let updatedElem = this.currentElements.find((elem)=>elem.id == id);
         updatedElem[nameOfInput] = input.value;
 
@@ -115,7 +116,7 @@ class Table{
             return;
         }
 
-        let id = Number(elem.closest("tr").getAttribute("data-id"));
+        let id = Number(elem.closest(".table__row").getAttribute("data-id"));
 
         let deletedFromInsertArr = Helpers.deleteElementById(this.insertArr,id)
 
@@ -247,7 +248,6 @@ const privilegeTable = document.querySelector("#privilege__table");
 const classTable = document.querySelector("#class__table");
 const shiftTable = document.querySelector("#shift__table");
 
-
 /**
  * Must have the same structure and the same keys as data received from the server
  */
@@ -265,8 +265,8 @@ document.addEventListener("DOMContentLoaded",(event)=>{
     let shiftObj = new Table(shiftTable,"users/shifts",sampleShiftKeys);
     shiftObj.addElements(data.shifts)
 
-    if(confirm("Чи ви бажаєте зробити резервну копію бази даних?")){ // make backup if some major changes may occur
-        sendBackUpRequest()
-    }
+    // if(confirm("Чи ви бажаєте зробити резервну копію бази даних?")){ // make backup if some major changes may occur
+    //     sendBackUpRequest()
+    // }
 })
 

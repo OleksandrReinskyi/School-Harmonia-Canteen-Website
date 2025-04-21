@@ -2,10 +2,11 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #reset #reset__form .form__block .form__button {
+main #reset #reset__form .form__block .form__button, main #reset #reset__form .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
+  cursor: pointer;
 }
 
 main #reset #reset__form .form__block .form__input {
@@ -18,6 +19,37 @@ main #reset #reset__form .form__block .form__input {
 }
 main #reset #reset__form .form__block .form__input:focus {
   border-color: #fff;
+}
+
+main #reset #reset__form .form__block.file-input__block {
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 50%;
+}
+main #reset #reset__form .form__block.file-input__block > *:not(:last-child) {
+  margin-bottom: 0.3rem;
+}
+main #reset #reset__form .form__block.file-input__block .file__label {
+  flex-grow: 1;
+}
+main #reset #reset__form .form__block.file-input__block .form__button {
+  flex-grow: 1;
+}
+main #reset #reset__form .form__block.file-input__block .file__container .file__input {
+  display: none;
+}
+main #reset #reset__form .form__block.file-input__block .file__container .input__filename {
+  font-size: 1.1rem;
+}
+
+main #reset #reset__form .form__block.file-input__block .file__label {
+  background-color: #007f5f;
+  border: 1.5px solid #00b894;
+}
+
+main #reset #reset__form .form__block.file-input__block .file__label.label__delete {
+  background-color: #9b2226;
+  border: 1.5px solid #e63946;
 }
 
 /*--------Minor elements--------*/

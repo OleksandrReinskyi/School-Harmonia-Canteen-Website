@@ -6,27 +6,9 @@ main{
         color: #000;
         width: 100%;
         #orders__table{
-
+            @extend %normalTable;
             .table__row{
-                display: flex;
-                flex-direction: row;
-                .table__cell,.table__cell>*{
-                    font-size: 1.2rem !important;
-                }
-                >*:not(:last-child){
-                    margin-right: 1rem;
-                }
-                .cell__number{
-                    width: 5%;
-                    text-align: start;
-                    color: $blocksBg;
-                }
-                .cell__checkbox{
-                    width: 20%;
-                    text-align: end;
-                    text-overflow: ellipsis;
-                    overflow: hidden;
-                }
+                
                 .cell__name{
                     width:75%;
 
@@ -39,33 +21,13 @@ main{
                 }
             }
 
-            >*:not(:last-child){
-                margin-bottom: 1.5rem;
-            }
-
-            #table__header{
-                text-align: center;
-
-                color: $blocksBg;
-                font-size: 1.5rem;
-                font-weight: bold;
-                @include sectionDividers();
-                padding-left: 0;
-                padding-right: 0;
-            }
 
 
-            #table__body{
-                >.table__row:not(:last-child){
-                    margin-bottom: 1rem;
-                }
-                .table__cell>*,.table__cell{
-                    font-size: 1.1rem;
-                }
-                
+
+
+            .table__body{                
                 .table__row{
-                    border-bottom: 1px solid $blocksBg;
-                    padding:1rem 0;
+
                     cursor: pointer;
                     .table__cell{
 
@@ -85,26 +47,7 @@ main{
                 }
 
             }
-            #table__footer{
-                position: sticky;
-                top: $headerHeight;
-                left: 0;
-                z-index: $zIndexDefault;
-                .table__row{
-                    background-color: $bodyBg;
-                    padding:10px 0;
-                    justify-content: space-between;
-                    .table__cell{
-                        min-width: 45%;
-                        button{
-                            @include normalButton($blocksBg,$textColor,$textColor,$blocksBg);
-                            width: 100%;
-                            font-size: 1.2rem;
-                        }
-                    }
 
-                }
-            }
         }
     }
 }

@@ -6,6 +6,7 @@ main #wrapper #info #info__export {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
+  cursor: pointer;
 }
 
 /*--------Minor elements--------*/

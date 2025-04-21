@@ -1,0 +1,56 @@
+@use "../../variables" as *;
+
+main{
+
+    @include contentWrapper();
+    >*{
+        width: 100%;
+    }
+
+    #teacher__forms{
+        @extend %normalForm;
+
+    }
+
+    #pupil__forms{
+        @extend %normalForm;
+        #pupil__privilege{
+            .form__input{
+                margin-bottom: 1rem;
+            }
+        }
+    }
+
+    #privilege__forms,#class__forms,#shift__forms{
+        padding: 0 0.4rem;
+    }
+
+    #privilege__forms{
+        @extend %normalTable;
+        >*{
+            input{
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .cell__name{
+            width: 55%;
+            vertical-align: middle;
+            >input{
+                @extend %normalInput;
+            }
+        }
+        .cell__price{
+            width: 10%;
+            >input{
+                @extend %normalInput;
+            }
+        }
+        .cell__color{
+            width: 10%;
+
+        }
+    }
+    #class__forms{}
+    #shift__forms{}
+}

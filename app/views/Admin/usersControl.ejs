@@ -1,133 +1,151 @@
 
-<%- include("../partials/head.ejs",{title:"Керування користувачами", stylesheets:["../CSS/global/errorMessage.css","../CSS/global/globals.css"]})%>
+<%- include("../partials/head.ejs",{title:"Керування користувачами", stylesheets:["/CSS/global/errorMessage.css","/CSS/global/globals.css","/CSS/admin/Control/usersControl.css"]})%>
 
 <body>
+<%- include("../partials/Header.ejs")%>
+
 <main>
-    <%- include("../partials/Header.ejs")%>
     <%- include("../partials/ServerData.ejs")%>
 <section id="teacher__forms">
-    <h1 id="teacher__title">Керування вчителями</h1>
-    <form id="teacher__change">
-        <label for="">Змінити інформацію вчителя: <input required type="file"></label>
-        <button type="submit">Змінити</button>
+    <h1 id="teacher__title" class="form__title">Керування вчителями</h1>
+    <form id="teacher__change" class="form__block file-input__block">
+        <label class="form__label file__label" for="teacher__change-input">Додати файл</label>
+        <div class="file__container">
+            <input required id="teacher__change-input" type="file" class=" file__input">
+        </div>
+        <button type="submit" class="form__button">Змінити інформацію</button>
     </form>
-    <form id="teacher__add">
-        <label for="">Додати вчителя: <input required type="file"></label>
-        <button type="submit">Додати</button>
+    <form id="teacher__add" class="form__block file-input__block">
+        <label for="teacher__add-input" class="form__label  file__label">Додати файл</label>
+        <div class="file__container">
+            <input required type="file" id="teacher__add-input" class="file__input">
+        </div>
+
+        <button type="submit" class="form__button">Додати вчителів</button>
     </form>
-    <form id="teacher__delete">
-        <label for="">Видалити вчителя: <input required type="file"></label>
-        <button type="submit">Видалити</button>
+    <form id="teacher__delete" class="form__block file-input__block">
+        <label for="teacher__delete-input" class="form__label file__label label__delete">Додати файл</label>
+        <div class="file__container">
+            <input required id="teacher__delete-input" type="file" class="file__input">
+        </div>
+
+        <button type="submit" class="form__button">Видалити вчителів</button>
     </form>
 </section>
 <section id="pupil__forms">
-    <h1 id="pupil__title">Керування учнями</h1>
-    <form id="pupil__change">
-        <label for="">Змінити інформацію учня: <input required type="file"></label>
-        <button type="submit">Змінити</button>
+    <h1 id="pupil__title" class="form__title">Керування учнями</h1>
+    <form id="pupil__change" class="form__block file-input__block">
+        <label for="pupil__change-input" class="form__label file__label">Додати файл</label>
+        <div class="file__container">
+            <input required type="file" id="pupil__change-input" class="file__input">
+        </div>
+        <button type="submit" class="form__button">Змінити інформацію</button>
     </form>
-    <form id="pupil__add">
-        <label for="">Додати учня: <input  required type="file"></label>
-        <button type="submit">Додати</button>
+    <form id="pupil__add" class="form__block file-input__block">
+        <label for="pupil__add-input" class="file__label form__label">Додати файл</label>
+        <div class="file__container">
+            <input  required type="file" id="pupil__add-input" class="file__input">
+        </div>
+        <button type="submit" class="form__button">Додати учнів</button>
     </form>
-    <form id="pupil__delete">
-        <label for="">Видалити учня: <input required  type="file"></label>
-        <button type="submit">Видалити</button>
+    <form id="pupil__delete" class="form__block file-input__block">
+        <label for="pupil__delete-input" class="file__label form__label label__delete" >Додати файл</label>
+        <div class="file__container">
+            <input required  type="file" class="file__input" id="pupil__delete-input"> 
+        </div>
+        <button type="submit" class="form__button">Видалити учнів</button>
     </form>
-    <form id="pupil__privilege">
-        <label for="">
-            Введіть номер особової справи учня:
-            <input type="text" required name="pupil_id" id="privilege__input">
+    <form id="pupil__privilege" class="form__block">
+        <label for="pupil-id" class="form__label">
+            Номер особової справи учня:
         </label>
-        <label for="">
+        <input type="text" required name="pupil_id" id="pupil-id" class="form__input">
+        <label for="privilege-id" class="form__label">
             Введіть ID пільги:
-            <input type="number" required name="pupil_privilege" id="privilege__input">
         </label>
-        <button type="submit">Змінити вид пільговика</button>
+        <input type="number" required name="pupil_privilege" class="form__input" id="privilege-id">
+
+        <button type="submit" class="form__button">Змінити вид пільговика</button>
     </form>
 </section>
 <section id="privilege__forms">
-    <h1>Керування пільгами</h1>
-    <table id="privilege__table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Назва пільги</th>
-                <th>Колір пільги</th>
-                <th>Ціна замовлення за пільгою</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody id="privilege__body">
+    <h1 class="form__title">Керування пільгами</h1>
+    <div id="privilege__table">
+        <div class="table__footer">
+            <div class="table__row">
+                <div class="table__cell"><button data-type="addElem" >Додати пільгу</button></div>
+                <div class="table__cell"><button data-type="submitRequest" >Оновити дані</button></div>
+            </div>
+        </div>
+        <div class="table__header">
+            <div class="table__row">
+                <div class="table__cell cell__number">ID</div>
+                <div class="table__cell cell__name">Назва</div>
+                <div class="table__cell cell__color">Колір</div>
+                <div class="table__cell cell__price">Ціна</div>
+                <div class="table__cell cell__button"></div>
+            </div>
+        </div>
+        <div class="table__body">
 
-        </tbody>
-        <tfoot id="privilege__footer">
-            <tr>
-                <th colspan="5"><button data-type="addElem" >Додати пільгу</button></th>
-            </tr>
-            <tr>
-                <th colspan="5"><button data-type="submitRequest" >Оновити дані</button></th>
-            </tr>
-        </tfoot>
+        </div>
+        
 
-    </table>
+    </div>
 
 </section>
 <section id="class__forms">
-    <h1>Керування класами</h1>
-    <table id="class__table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Ім'я</th>
-                <th>ID зміни</th>
-            </tr>
-        </thead>
-        <tbody id="class__body">
+    <h1 class="form__title">Керування класами</h1>
+    <div id="class__table">
+        <div class="table__header">
+            <div class="table__row">
+                <div class="table__cell">ID</div>
+                <div class="table__cell">Ім'я</div>
+                <div class="table__cell">ID зміни</div>
+            </div>
+        </div>
+        <div class="table__body">
 
-        </tbody>
-        <tfoot id="class__footer">
-            <tr>
-                <th colspan="3"><button data-type="addElem" >Додати клас</button></th>
-            </tr>
-            <tr>
-                <th colspan="3"><button data-type="submitRequest" >Оновити дані</button></th>
-            </tr>
-        </tfoot>
-    </table>
+        </div>
+        <div class="table__footer">
+            <div class="table__row">
+                <div class="table__cell">
+                    <button data-type="addElem" >Додати клас</button>
+                </div>
+                <div class="table__cell"> 
+                    <button data-type="submitRequest" >Оновити дані</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 <section id="shift__forms">
-    <h1>Керування змінами</h1>
-    <table id="shift__table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Ім'я</th>
-            </tr>
-        </thead>
-        <tbody id="shift__body">
+    <h1 class="form__title">Керування змінами</h1>
+    <div id="shift__table">
+        <div class="table__header">
+            <div class="table__row">
+                <div class="table__cell">ID</div>
+                <div class="table__cell">Ім'я</div>
+            </div>
+        </div>
+        <div class="table__body">
 
-        </tbody>
-        <tfoot id="shift__footer">
-            <tr>
-                <th colspan="2"><button data-type="addElem" >Додати зміну</button></th>
-            </tr>
-            <tr>
-                <th colspan="2"><button data-type="submitRequest" >Оновити дані</button></th>
-            </tr>
+        </div>
+        <div class="table__footer">
+            <div class="table__row">
+                <div class="table__cell"><button data-type="addElem" >Додати зміну</button></div>
+                <div class="table__cell"><button data-type="submitRequest" >Оновити дані</button></div>
+            </div>
         </tfoot>
     </table>
 </section>
 </main>
+
 <%- include("../partials/Footer.ejs")%>
-</body>
-<style>
-    body{
-        color: #000;
-    }
-</style>
 <script src="../../utils/xlsx.bundle.js" defer></script>
 <script defer type="module" src="../JS/Admin/Control/UsersControl.js"></script>  
 
 <script defer type="module" src="../JS/Admin/Control/TablesControl.js"></script>
-<script defer type="module" src="../JS/Admin/Control/PasswordView.js"></script>
+
+</body>
+

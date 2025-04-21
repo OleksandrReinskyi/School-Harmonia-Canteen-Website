@@ -12,7 +12,7 @@ let promptText = document.querySelector("#prompt__text");
 
 window.displayPrompt = function(event){
     event.preventDefault()
-    let linkInfo = event.target.getAttribute("href");
+    let linkInfo = event.target.getAttribute("href"); 
 
     let linkUrl = new URL(window.location.href + linkInfo.replace("/",""));
     promptText.innerHTML = `Оберіть дію <br> ${formatData(linkUrl.searchParams.get("day"),linkUrl.searchParams.get("month"),linkUrl.searchParams.get("year"))}`

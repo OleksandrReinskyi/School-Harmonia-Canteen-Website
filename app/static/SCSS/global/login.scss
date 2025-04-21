@@ -1,6 +1,10 @@
 @use "../null";
 @use "../variables" as *; // can use variables without reference to _variables
 
+body{
+    overflow-y: hidden;
+}
+
 main{
     min-height: 100vh;
     display: flex;

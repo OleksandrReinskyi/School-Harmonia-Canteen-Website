@@ -1,0 +1,295 @@
+/*----------Global Variables-------------*/
+/*----------Header variables-------------*/
+/*---------Main variables------------------*/
+/*--------Elements------------*/
+main #privilege__forms .table__footer .table__row .table__cell button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+  transition: all 0.5s ease;
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+main #privilege__forms .cell__name > input, main #privilege__forms .cell__price > input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+  color: #fff;
+  padding: 0.7rem 0.5rem;
+  background-color: #003459;
+  font-size: 1.2rem;
+  border: 2px solid #00a8e8;
+  transition: all 0.5s ease;
+}
+main #privilege__forms .cell__name > input:focus, main #privilege__forms .cell__price > input:focus, main #teacher__forms .form__block .form__input:focus, main #pupil__forms .form__block .form__input:focus {
+  border-color: #fff;
+}
+
+main #teacher__forms .form__block.file-input__block, main #pupil__forms .form__block.file-input__block {
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 50%;
+}
+main #teacher__forms .form__block.file-input__block > *:not(:last-child), main #pupil__forms .form__block.file-input__block > *:not(:last-child) {
+  margin-bottom: 0.3rem;
+}
+main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+  flex-grow: 1;
+}
+main #teacher__forms .form__block.file-input__block .form__button, main #pupil__forms .form__block.file-input__block .form__button {
+  flex-grow: 1;
+}
+main #teacher__forms .form__block.file-input__block .file__container .file__input, main #pupil__forms .form__block.file-input__block .file__container .file__input {
+  display: none;
+}
+main #teacher__forms .form__block.file-input__block .file__container .input__filename, main #pupil__forms .form__block.file-input__block .file__container .input__filename {
+  font-size: 1.1rem;
+}
+
+main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+  background-color: #007f5f;
+  border: 1.5px solid #00b894;
+}
+
+main #teacher__forms .form__block.file-input__block .file__label.label__delete, main #pupil__forms .form__block.file-input__block .file__label.label__delete {
+  background-color: #9b2226;
+  border: 1.5px solid #e63946;
+}
+
+/*--------Minor elements--------*/
+/*--------Blocks-----------*/
+main #teacher__forms, main #pupil__forms {
+  height: auto;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 2.5rem 1.5rem;
+}
+@media screen and (max-width: 767px) {
+  main #teacher__forms, main #pupil__forms {
+    width: 100%;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+}
+
+main #teacher__forms, main #pupil__forms {
+  background-color: #003459;
+  border: 2px #00a8e8 solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+main #teacher__forms > *:not(:last-child), main #pupil__forms > *:not(:last-child) {
+  margin: 0px 0px 1.5rem 0px;
+}
+main #teacher__forms .form__block, main #pupil__forms .form__block {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
+  max-width: 100%;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
+  width: 100%;
+  border: 1.5px solid #00a8e8;
+  background-color: #fff;
+  color: #003459;
+  font-size: 1.2rem;
+}
+@media (hover: hover) {
+  main #teacher__forms .form__block .form__button:hover, main #pupil__forms .form__block .form__button:hover {
+    background-color: #003459;
+    color: #fff;
+  }
+}
+main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+  height: 100%;
+  width: 100%;
+}
+main #teacher__forms .form__block .form__password, main #pupil__forms .form__block .form__password {
+  width: 100%;
+}
+main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
+  height: 100%;
+  min-width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+}
+main #teacher__forms .form__block .password__container .form__show-password, main #pupil__forms .form__block .password__container .form__show-password {
+  position: absolute;
+  background-color: #003459;
+  display: flex;
+  align-items: center;
+  height: 90%;
+  margin-right: 0.1rem;
+  padding: 0 0.5rem;
+  border-left: 2px #00a8e8 solid;
+  cursor: pointer;
+}
+main #teacher__forms .form__title, main #pupil__forms .form__title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  margin-left: 0.4rem;
+  margin-right: 0.4rem;
+}
+@media screen and (max-width: 767px) {
+  main #teacher__forms, main #pupil__forms {
+    border-left: none;
+    border-right: none;
+  }
+  main #teacher__forms .form__block, main #pupil__forms .form__block {
+    min-width: 80%;
+    flex-direction: column;
+  }
+  main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
+  }
+  main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input, main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
+    width: 100%;
+  }
+  main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
+    width: 100%;
+  }
+}
+
+main #privilege__forms {
+  color: #000;
+  width: 100%;
+  position: relative;
+}
+main #privilege__forms > *:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+main #privilege__forms .table__row {
+  display: flex;
+  flex-direction: row;
+}
+main #privilege__forms .table__row .table__cell, main #privilege__forms .table__row .table__cell > * {
+  font-size: 1.2rem !important;
+}
+main #privilege__forms .table__row > *:not(:last-child) {
+  margin-right: 1rem;
+}
+main #privilege__forms .table__row .cell__number {
+  width: 5%;
+  text-align: start;
+  color: #003459;
+}
+main #privilege__forms .table__row .cell__button {
+  width: 20%;
+  text-align: end;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+main #privilege__forms .table__header {
+  text-align: center;
+  color: #003459;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-bottom: 3px solid #00a8e8;
+  border-top: 3px solid #00a8e8;
+  padding: 1.5rem 0.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+main #privilege__forms .table__body > .table__row:not(:last-child) {
+  margin-bottom: 1rem;
+}
+main #privilege__forms .table__body .table__cell > *, main #privilege__forms .table__body .table__cell {
+  font-size: 1.1rem;
+}
+main #privilege__forms .table__body .table__row {
+  border-bottom: 1px solid #003459;
+  padding: 1rem 0;
+}
+main #privilege__forms .table__footer {
+  position: sticky;
+  top: 5.15rem;
+  left: 0;
+  z-index: 1;
+}
+main #privilege__forms .table__footer .table__row {
+  background-color: #fff;
+  padding: 10px 0;
+  justify-content: space-between;
+}
+main #privilege__forms .table__footer .table__row .table__cell {
+  min-width: 45%;
+}
+main #privilege__forms .table__footer .table__row .table__cell button {
+  border: 1.5px solid #00a8e8;
+  background-color: #003459;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 100%;
+  font-size: 1.2rem;
+}
+@media (hover: hover) {
+  main #privilege__forms .table__footer .table__row .table__cell button:hover {
+    background-color: #fff;
+    color: #003459;
+  }
+}
+
+main {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex-grow: 1;
+}
+@media screen and (min-width: 1024px) {
+  main {
+    max-width: 1000px;
+    width: 80%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media screen and (max-width: 1023px) and (min-width: 768px) {
+  main {
+    max-width: 100vw;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  main {
+    max-width: 100vw;
+    width: 100%;
+    padding-left: 0rem;
+    padding-right: 0rem;
+  }
+}
+main > * {
+  width: 100%;
+}
+main #pupil__forms #pupil__privilege .form__input {
+  margin-bottom: 1rem;
+}
+main #privilege__forms, main #class__forms, main #shift__forms {
+  padding: 0 0.4rem;
+}
+main #privilege__forms > * input {
+  width: 100%;
+  height: 100%;
+}
+main #privilege__forms .cell__name {
+  width: 55%;
+  vertical-align: middle;
+}
+main #privilege__forms .cell__price {
+  width: 10%;
+}
+main #privilege__forms .cell__color {
+  width: 10%;
+}

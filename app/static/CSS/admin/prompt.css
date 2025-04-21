@@ -6,6 +6,7 @@ main #prompt #prompt__wrapper #prompt__buttons .prompt__button {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
+  cursor: pointer;
 }
 
 /*--------Minor elements--------*/

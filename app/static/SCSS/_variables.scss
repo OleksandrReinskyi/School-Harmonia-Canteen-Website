@@ -59,6 +59,7 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     transition: $appearanceTransition;
     padding: 0.5rem 0.5rem;
     text-align: center;
+    cursor: pointer;
 }
 
 
@@ -166,8 +167,47 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
 }
 
+%fileInputBlock{
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 50%;
+    >*:not(:last-child){
+        margin-bottom: 0.3rem;
+    }
+    .file__label{
+        @extend %addButton;
+        flex-grow: 1;
+    
+        &.label__delete{
+            @extend %deleteButton;
+        }
+    }
+    .form__button{
+        flex-grow: 1;
+    }
+    .file__container{
+        .file__input{
+            display: none;
+        }
+        .input__filename{
+            font-size: 1.1rem;
+        }
+    }
+
+}
 
 
+%addButton{
+    @extend %button;
+    background-color: $addBg;
+    border: 1.5px solid $addBorder;
+}
+
+%deleteButton{
+    @extend %button;
+    background-color: $deleteBg;
+    border: 1.5px solid $deleteBorder;
+}
 
 /*--------Minor elements--------*/
 
@@ -342,7 +382,9 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
                 cursor: pointer;
             }
         }
-
+        &.file-input__block{
+            @extend %fileInputBlock;
+        }
     }
 
     .form__title{
@@ -375,8 +417,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
         }
     }
 }
-
-
 
 %classesGrid{
     display: flex;
@@ -415,6 +455,83 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
             }
         }
     }
+}
+
+%normalTable{
+    color: #000;
+    width: 100%;
+    position: relative;
+    >*:not(:last-child){
+        margin-bottom: 1.5rem;
+    }
+
+    .table__row{
+        display: flex;
+        flex-direction: row;
+        .table__cell,.table__cell>*{
+            font-size: 1.2rem !important;
+        }
+        >*:not(:last-child){
+            margin-right: 1rem;
+        }
+        .cell__number{
+            width: 5%;
+            text-align: start; 
+            color: $blocksBg;
+        }
+        .cell__button{
+            width: 20%;
+            text-align: end;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+    }
+    .table__header{
+        text-align: center;
+
+        color: $blocksBg;
+        font-size: 1.5rem;
+        font-weight: bold;
+        @include sectionDividers();
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .table__body{
+        >.table__row:not(:last-child){
+            margin-bottom: 1rem;
+        }
+        .table__cell>*,.table__cell{
+            font-size: 1.1rem;
+        }
+        
+        .table__row{
+            border-bottom: 1px solid $blocksBg;
+            padding:1rem 0;
+        }
+    }
+
+    .table__footer{
+        position: sticky;
+        top: $headerHeight;
+        left: 0;
+        z-index: $zIndexDefault;
+        .table__row{
+            background-color: $bodyBg;
+            padding:10px 0;
+            justify-content: space-between;
+            .table__cell{
+                min-width: 45%;
+                button{
+                    @include normalButton($blocksBg,$textColor,$textColor,$blocksBg);
+                    width: 100%;
+                    font-size: 1.2rem;
+                }
+            }
+
+        }
+    }
+
 }
 
 
