@@ -25,7 +25,6 @@ main #classes .form__block .form__input:focus {
 }
 
 main #classes .form__block.file-input__block {
-  flex-direction: row;
   flex-wrap: wrap;
   width: 50%;
 }
@@ -35,8 +34,9 @@ main #classes .form__block.file-input__block > *:not(:last-child) {
 main #classes .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #classes .form__block.file-input__block .form__button {
+main #classes .form__block.file-input__block .form__button, main #classes .form__block.file-input__block .file__label {
   flex-grow: 1;
+  width: 100%;
 }
 main #classes .form__block.file-input__block .file__container .file__input {
   display: none;
@@ -149,7 +149,6 @@ main #classes .form__block .password__container .form__show-password {
   }
   main #classes .form__block {
     min-width: 80%;
-    flex-direction: column;
   }
   main #classes .form__block .form__label {
     margin-bottom: 0.5rem;

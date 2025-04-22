@@ -179,7 +179,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
 }
 
 %fileInputBlock{
-    flex-direction: row;
     flex-wrap: wrap;
     width: 50%;
     >*:not(:last-child){
@@ -193,8 +192,9 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
             @extend %deleteButton;
         }
     }
-    .form__button{
+    .form__button,.file__label{
         flex-grow: 1;
+        width: 100%;
     }
     .file__container{
         .file__input{
@@ -418,7 +418,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
 
             .form__block{
                 min-width: 80%;
-                flex-direction: column;
                 .form__label{
                     margin-bottom: 0.5rem;
                     align-self: flex-start;

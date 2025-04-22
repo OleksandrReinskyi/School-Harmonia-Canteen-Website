@@ -31,7 +31,6 @@ main #privilege__forms .cell__name > input, main #class__forms .cell__name > inp
 }
 
 main #teacher__forms .form__block.file-input__block, main #pupil__forms .form__block.file-input__block {
-  flex-direction: row;
   flex-wrap: wrap;
   width: 50%;
 }
@@ -41,8 +40,9 @@ main #teacher__forms .form__block.file-input__block > *:not(:last-child), main #
 main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #teacher__forms .form__block.file-input__block .form__button, main #pupil__forms .form__block.file-input__block .form__button {
+main #teacher__forms .form__block.file-input__block .form__button, main #pupil__forms .form__block.file-input__block .form__button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   flex-grow: 1;
+  width: 100%;
 }
 main #teacher__forms .form__block.file-input__block .file__container .file__input, main #pupil__forms .form__block.file-input__block .file__container .file__input {
   display: none;
@@ -155,7 +155,6 @@ main #teacher__forms .form__block .password__container .form__show-password, mai
   }
   main #teacher__forms .form__block, main #pupil__forms .form__block {
     min-width: 80%;
-    flex-direction: column;
   }
   main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
     margin-bottom: 0.5rem;

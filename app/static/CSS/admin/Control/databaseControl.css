@@ -25,7 +25,6 @@ main #backup__form .form__block .form__input:focus {
 }
 
 main #backup__form .form__block.file-input__block {
-  flex-direction: row;
   flex-wrap: wrap;
   width: 50%;
 }
@@ -35,8 +34,9 @@ main #backup__form .form__block.file-input__block > *:not(:last-child) {
 main #backup__form .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #backup__form .form__block.file-input__block .form__button {
+main #backup__form .form__block.file-input__block .form__button, main #backup__form .form__block.file-input__block .file__label {
   flex-grow: 1;
+  width: 100%;
 }
 main #backup__form .form__block.file-input__block .file__container .file__input {
   display: none;
@@ -149,7 +149,6 @@ main #backup__form .form__block .password__container .form__show-password {
   }
   main #backup__form .form__block {
     min-width: 80%;
-    flex-direction: column;
   }
   main #backup__form .form__block .form__label {
     margin-bottom: 0.5rem;

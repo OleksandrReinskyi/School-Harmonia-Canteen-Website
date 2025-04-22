@@ -1,6 +1,8 @@
 import { checkForRedirect, formatErrors, formatSciptWarning, setUpErrorHandling } from "../../../../helpers/ErrorMessages.js";
 
 
+const supportedFiles = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-excel"];
+
 /**
  * Gets the first file in form
  * @param {Element} form 
@@ -8,6 +10,7 @@ import { checkForRedirect, formatErrors, formatSciptWarning, setUpErrorHandling 
  */
 function getFile(form){
     let input = form.querySelector("input");
+    console.log(input.files[0])
     return input.files[0];
 }
 
@@ -18,10 +21,9 @@ function getFile(form){
  */
 
 function checkFile(file){
-    let supportedFile = "application/vnd.ms-excel";
     if (!file){
         throw formatSciptWarning("Для початку роботи завантажте файл!")
-    }else if(file.type != supportedFile){
+    }else if(!supportedFiles.includes(file.type)){
         throw formatSciptWarning("Вибачте, такий формат не підтримується. Завантажте файл у форматі excel!")
     }
     return true;

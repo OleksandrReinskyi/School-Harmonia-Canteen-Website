@@ -51,9 +51,10 @@ function handleDropDown(elem){
 
 
 function handleFileInputDisplayName(elem){
+    if(!elem.files[0]){return}
     let parent = elem.closest(".file__container");
     let filenameElement = parent.querySelector(".input__filename");
-    if(filenameElement) filenameElement.innerText = elem.files[0].name;
+    if(filenameElement) filenameElement.innerText = "Файл: " + elem.files[0].name;
     else{
         let namePlaceHolder = `<p class="input__filename">Файл: ${elem.files[0].name}</p>`
         elem.insertAdjacentHTML("beforebegin",namePlaceHolder);
@@ -89,6 +90,13 @@ document.addEventListener("DOMContentLoaded",(event)=>{
         if(target.type == "file"){
             handleFileInputDisplayName(target);
         }
+    })
+
+    /**
+     * If there is already a file in input display info about it
+     */
+    document.querySelectorAll("input[type='file']").forEach(elem=>{
+        handleFileInputDisplayName(elem);
     })
 })
 
