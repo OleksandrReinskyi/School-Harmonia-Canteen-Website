@@ -1,9 +1,8 @@
 import { SQLaccessTypes} from "../helpers/data.js";
 import { successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
-import { timeCheck, weekEndCheck } from "../helpers/Helpers.js";
+import {timeCheck, weekEndCheck } from "../helpers/Helpers.js";
 import { checkOrderByParams } from "../models/sqlmodels.js";
-import { deleteOrder, insertOrder } from "../models/sqlqueries.js";
-import { getViewPupil, getViewTeacherAdmin, handleStudentRequest, handleTeacherAdminRequest } from "../services/order.js";
+import { getViewPupil, getViewTeacherAdmin, handleStudentDelete, handleStudentInsert, handleTeacherAdminDelete, handleTeacherAdminInsert } from "../services/order.js";
 
 
 /**
@@ -20,10 +19,9 @@ export async function getView(req,res) {
     }
 
     let userId = info.id; 
-    let userType = info.user_type;
-
 
     let clientData = {};
+
 
     clientData.toString = function(){
         return JSON.stringify(this);
@@ -54,7 +52,6 @@ export async function getView(req,res) {
 export async function requestFromUser(req,res){ 
     let info = res.locals.info;
     let body = req.body;
-    let query;
     let checkFunction;
 
     if(weekEndCheck(body.day,body.month,body.year)){
@@ -62,24 +59,32 @@ export async function requestFromUser(req,res){
         return
     }
 
-    if(req.method == "DELETE"){
-        query = deleteOrder;
-        checkFunction = (day,month,year,id)=>{!checkOrderByParams(day,month,year,id)}
-    }else if(req.method == "POST"){
-        query = insertOrder;
-        checkFunction = checkOrderByParams;
-    }
-
-
     if(!timeCheck(body.day,body.month,body.year) && (!info.access[SQLaccessTypes.orderForAll])){
         res.status(timeError.code).send(timeError.message);
         return;
     }
-    if(info.access[SQLaccessTypes.orderForClass] || info.access[SQLaccessTypes.orderForAll]){
-        handleTeacherAdminRequest(body,query,checkFunction);
-    }else if(info.access[SQLaccessTypes.orderForSelf]){
-        handleStudentRequest(info.id,body,query,checkFunction)
+
+
+
+    if(req.method == "DELETE"){
+        checkFunction = (day,month,year,id)=>{!checkOrderByParams(day,month,year,id)}
+
+        if(info.access[SQLaccessTypes.orderForClass] || info.access[SQLaccessTypes.orderForAll]){
+            handleTeacherAdminDelete(body,checkFunction);
+        }else if(info.access[SQLaccessTypes.orderForSelf]){
+            handleStudentDelete(info.id,body,checkFunction)
+        }
+    }else if(req.method == "POST"){
+        checkFunction = checkOrderByParams;
+        if(info.access[SQLaccessTypes.orderForClass] || info.access[SQLaccessTypes.orderForAll]){
+            handleTeacherAdminInsert(body,checkFunction);
+        }else if(info.access[SQLaccessTypes.orderForSelf]){
+            handleStudentInsert(info.id,body,checkFunction)
+        }
     }
+
+
+
 
     res.status(successMessage.code).send(successMessage.message)
 }

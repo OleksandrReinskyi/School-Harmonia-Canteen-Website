@@ -425,8 +425,221 @@ export async function handleWeekExport(event,classes,isManager){
     }
 
     let data = await request(requestObj,"POST","/export/week");
+    console.log(data)
     let documentName = `Звіт від ${formatData(startDate.getUTCDate(),startDate.getUTCMonth(),null)}-${formatData(endDate.getUTCDate(),endDate.getUTCMonth(),null)}`
 
     formDocument(data, new Date(requestObj.start),documentName,"week",isManager)
 }
 
+
+
+/**
+ * Pseudocode:
+ * 
+ * class Range
+ * - startDate
+ * - endDate
+ * - tablesBody
+ * - CurrOrders [Row]
+ * - table 
+ *
+ * 
+ * - renderTable()
+ * - Export()
+ * -- Word
+ * 
+ * -- Excel
+ * - handleSelectChange
+ * -- Make request
+ * - MakeRequest()
+ * -- calculateHeaders (as 0 row in currOrders)
+ * 
+ * Row
+ * - userId
+ * - Name
+ * - daysInfo
+ * - privilegedId
+ * - privilegedColor
+ * - row = createElem
+ * 
+ * - calculatePrice();
+ * -- insertInto daysInfo price
+ * - calculateOrderedDays();
+ * -- insertInto daysInfo orderedDays
+ * - render()
+ * -- forLoop through daysInfo
+ * 
+ * tableFooter
+ * - element
+ * - fileType
+ * - showPrice
+ * - showNormalPeople
+ * 
+ * - handleExportClick
+ * - handleFileTypeChange
+ * - handleCheckBoxesChange
+ * 
+ * -render();
+ */
+
+class Range{
+
+    constructor(start,end,tablesBody,classes){
+        this.startDate = start;
+        this.endDate = end;
+
+        this.rows = [];
+        this.fileFormat = null;
+        this.possibleClasses = classes;
+        this.classes = [];
+
+        this.tablesBody = tablesBody
+        this.table = document.createElement("div")
+
+        this.table.addEventListener("change",this.handleChange.bind(this))
+        this.table.addEventListener("click",this.handleClick.bind(this))
+
+        this.table.classList.add("table");
+        
+        this.tableBody = document.createElement("div")
+        this.tableBody.classList.add("table__body")
+
+        this.tableControls = document.createElement("div")
+        this.tableControls.classList.add("table__controls")
+    }
+
+    handleChange(event){
+        let target = event.target;
+        let inputType = target.getAttribute("data-type");
+
+        switch(inputType){
+            case "date":
+                this.updateDate(target)
+                break;
+            case "fileFormat":
+                break;
+        }
+    }
+
+    
+
+    async handleClick(event){
+        let target = event.target;
+        let inputType = target.getAttribute("data-type");
+
+        switch(inputType){
+            case "export":
+                this.export()
+                break;
+            case "showInfo":
+                await this.request();
+                this.renderBody;
+                break;
+            case "chooseClass":
+                break;
+        }
+    }
+
+    renderControls(){
+        let controls = ``;
+        let dateControls = `
+        <div class="form__block">
+            <div class="form__subBlock">
+                <label for="end-date">Кінець: </label>
+                <input type="date" id="end-date" data-type="date">
+            </div>
+            <div class="form__subBlock">
+                <label for="start-date" class="form__label">Початок: </label>
+                <input type="date" id="start-date" data-type="date">
+            </div>
+            <div class="form__subBlock">
+                <button class="form__button" data-type="showInfo">Показати</button>
+            </div>
+
+        </div>
+
+        
+        `
+
+        let fileTypeControls = `
+        <div class="form__block">
+            <div class="form__subBlock">
+                <input type="radio" required id="radio-word" name="fileType"  value="Word" data-type="fileFormat"> 
+                <label for="radio-word" class="form__label">Word</label>     
+            </div>
+            <div class="form__subBlock">
+                <input type="radio" required id="radio-excel" name="fileType" value="Excel" data-type="fileFormat">
+                <label for="radio-excel" class="form__label">Excel</label>
+            </div>
+            <div class="form__subBlock">
+                <button class="form__button" data-type="export">Експортувати</button>
+            </div>
+        </div>`
+
+        let classes = `
+        <section id="form__classes" class="form__block">
+            <button id="classes__all" class="form__button">
+                Вибрати всі класи
+            </button>`
+
+        let classesBody = `<div id="classes__body">`;
+        for(let par in this.possibleClasses){
+            let parralel = `<div class="classes__row"> `
+            for(let cls of this.possibleClasses[par]){
+                parralel += `<div class="classes__item" data-classId=${cls.id} data-type="chooseClass">${cls._name}</div>`
+            }
+            parralel+= "</div>"
+            classesBody+=parralel;
+        }
+        classesBody+="</div>"
+        classes += classesBody;
+        classes += "</section>";
+
+
+        controls += classes;
+        controls += dateControls;
+        controls += fileTypeControls;
+
+        this.tableControls.innerHTML = controls;
+    }
+
+    updateDate(target){
+        let id = target.getAttribute("id");
+        if(id = "end-date"){
+            this.endDate = target.value;
+        }else{
+            this.startDate = target.value;
+        }
+    }
+
+    updateFileFormat(target){
+        this.fileFormat = target.value;
+    }
+
+    async request(){
+        let data = {
+            start:this.startDate,
+            end:this.endDate,
+
+        }
+
+        let response = await fetch(url,{
+            credentials:"include",
+            method:type,
+            body:JSON.stringify(data),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        })
+        checkForRedirect(response,window);
+        if(!response.ok){
+            throw formatErrors(response)
+        }else{
+            return await response.json()
+        }
+    }
+    renderBody(){}
+
+    export(){}
+
+}

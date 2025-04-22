@@ -90,6 +90,7 @@ CREATE TABLE `order`(
     _month integer NOT NULL,
     _year integer NOT NULL,
     user_id varchar(20) NOT NULL,
+    user_privilegeId INTEGER NOT NULL, 
 
     UNIQUE (user_id, _day,_month,_year),
     FOREIGN KEY (user_id) REFERENCES pupil(id) ON DELETE CASCADE
@@ -102,8 +103,21 @@ CREATE TABLE menu(
     _day INTEGER NOT NULL,
     _month INTEGER NOT NULL,       
     _year INTEGER NOT NULL,
-    price FLOAT(2) NOT NULL
+
+    UNIQUE (_day,_month,_year)
 );
+
+
+CREATE TABLE prices_snapshots(
+    id integer PRIMARY KEY AUTO_INCREMENT,
+    prices JSON NOT NULL,
+    _day INTEGER NOT NULL,
+    _month INTEGER NOT NULL,       
+    _year INTEGER NOT NULL,
+
+    UNIQUE (_day,_month,_year)
+);
+
 
 CREATE TABLE menu_ingridients(
     menu_id INTEGER NOT NULL,
@@ -150,16 +164,6 @@ INSERT INTO class VALUES(26,"11-Б",3);
 INSERT INTO class VALUES(27,"11-В",2);
 
 
-INSERT INTO menu VAlUES(1,"Full house",1,11,2024,60);
-INSERT INTO menu VAlUES(2,"Popej Govna",2,11,2024,10);
-INSERT INTO menu VAlUES(3,"Vegan",3,11,2024,50);
-
-INSERT INTO menu_ingridients VALUES(1,"Kotlet",15,100);
-INSERT INTO menu_ingridients VALUES(1,"Chaiok",10,25);
-INSERT INTO menu_ingridients VALUES(1,"Salatik",35,200);
-INSERT INTO menu_ingridients VALUES(2,"Gowno",10,200);
-INSERT INTO menu_ingridients VALUES(3,"123",50,10);
-
 INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
 INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false,true);
 INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,false);
@@ -180,13 +184,3 @@ INSERT INTO pupil VALUES("O#126","noname","noname","$2b$10$7s7EoATh5CUESAyWWRy96
 INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO",2); 
 
 INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi",3);
-
-
-
-INSERT INTO `order` (id, _day, _month, _year, user_id) VALUES (1,5,2,2025,'O#123');
-
-INSERT INTO `order`(id, _day, _month, _year, user_id) VALUES (2,5,2,2025,'O#125');
-
-INSERT INTO `order`(id, _day, _month, _year, user_id) VALUES (3,5,2,2025,'O#124');
-
-INSERT INTO `order`(id, _day, _month, _year, user_id) VALUES (4,5,2,2025,'O#126');

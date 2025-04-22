@@ -1,5 +1,7 @@
 import pool from "../api/connectDB.js"
-import { pupilOrder,menuOrder,ingridientsOrder,classOrders } from "../models/sqlqueries.js";
+import { idOfNotPrivileged } from "../helpers/data.js";
+import { getMenuPrice } from "../models/sqlmodels.js";
+import { pupilOrder,menuOrder,ingridientsOrder,classOrders, insertOrder, deleteOrder } from "../models/sqlqueries.js";
 /**
  * Modifies cliend data object, so it contais menu and boolean if pupil ordered for today
  */
@@ -28,6 +30,7 @@ async function getMenu(day,month,year){
 
     let thisDayIngridients;
     let thisDayMenu = (await pool.query(menuOrder,[day,month,year]))[0][0]; 
+    let notPrivilegePrice = await getMenuPrice(day,month,year);
     
     if(!thisDayMenu){
         menu = {
@@ -42,7 +45,7 @@ async function getMenu(day,month,year){
                 month:month,
                 year:year,
                 id:thisDayMenu.id,
-                price:thisDayMenu.price,
+                price: notPrivilegePrice,
                 name:thisDayMenu._name,
             },
             ingridients: thisDayIngridients
@@ -60,7 +63,6 @@ export async function getViewTeacherAdmin(req,res,day,month,year,className,clien
     clientData.menu = await getMenu(day,month,year);
 
     let pupils = (await pool.query(classOrders,[day,month,year,className]))[0]
-
     clientData.pupils = pupils
 
     res.render("Teacher/Order.ejs",{data:clientData});
@@ -74,14 +76,18 @@ export async function getViewTeacherAdmin(req,res,day,month,year,className,clien
  * @param {String} query // the query
  */
 
-export async function handleTeacherAdminRequest(body,query,checkFunction) { 
+export async function handleTeacherAdminInsert(body,checkFunction) { 
     for await(let item of body.pupils){
-        if(!(await checkFunction(body.day,body.month,body.year,item))){
-            await pool.query(query,[item,body.day,body.month,body.year]);
-        }
+        handleStudentInsert(item,body,checkFunction);
     } 
 }
  
+export async function handleTeacherAdminDelete(body,checkFunction) { 
+    for await(let item of body.pupils){
+        handleStudentDelete(item,body,checkFunction)
+    } 
+}
+
 
 /**
  * Executes either a delete or post query for order for one user
@@ -89,9 +95,17 @@ export async function handleTeacherAdminRequest(body,query,checkFunction) {
  * @param {Object} body // object from user
  * @param {String} query // the query
  */
-export async function handleStudentRequest(id,body,query,checkFunction) {
+export async function handleStudentInsert(id,body,checkFunction) {
     if(!(await checkFunction(body.day,body.month,body.year,id))){ // if student orders simultaneously with teacher, redundant orders (max - 1) should be ignored 
-        await pool.query(query,[id,body.day,body.month,body.year]);
+        let privilegeId = (await pool.query("SELECT privileged FROM pupil WHERE id = ?",[id]))[0][0].privileged;
+        await pool.query(insertOrder,[id,body.day,body.month,body.year,privilegeId]);
+    }
+
+}
+
+export async function handleStudentDelete(id,body,checkFunction) {
+    if(!(await checkFunction(body.day,body.month,body.year,id))){ // if student orders simultaneously with teacher, redundant orders (max - 1) should be ignored 
+        await pool.query(deleteOrder,[id,body.day,body.month,body.year]);
     }
 
 }

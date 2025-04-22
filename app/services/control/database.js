@@ -6,12 +6,15 @@ import pool from "../../api/connectDB.js"
 
 import { backupsPath } from "../../helpers/data.js";
 import { myIniFileUse } from "../../helpers/data.js";
+import { insertSnapshot } from "../../models/sqlqueries.js";
 
 const backupLifespanDays = 7;
 const regularBackupingDate = "20 9 * * 1-5";
 
 const regularClearDateFirstSemester = "0 0 2 1 *";
 const regularClearDateSecondSemester = "0 0 2 6 *";
+
+const regularSnapshottingDate = "0 23 * * *";
 
 /**
  * Logs info about backup and retrieval operations into logs/backupLog
@@ -53,17 +56,23 @@ export function setUpDBBackuping(){
  */
 
 export function setUpDBClearing(){
-    schedule.scheduleJob(regularClearDateFirstSemester,clearDatabase)
+    // schedule.scheduleJob(regularClearDateFirstSemester,clearDatabase)
     schedule.scheduleJob(regularClearDateSecondSemester,clearDatabase)
 
 }
+
+
+export async function setUpSnapshots(){
+    schedule.scheduleJob(regularSnapshottingDate,createPrivilegeSnapshots);
+}
+
 
 /**
  * Deletes all rows in tables and logs result
  */
 
 export async function clearDatabase(){
-    const tables = ["order","menu"];
+    const tables = ["order","menu","prices_snapshots"];
     for await(let table of tables){
        await pool.query(`DELETE FROM \`${table}\` WHERE 1 = 1;`,[]);
     }
@@ -102,4 +111,22 @@ export function deleteOldBackups(){
             })
         }
     }
+}
+
+
+/**
+ * Create a snapshot of privileges prices state.
+ */
+
+export async function createPrivilegeSnapshots(){
+    let currentPrivileges = (await pool.query("SELECT * FROM privilege"))[0];
+    let date = new Date();
+
+    let dbObject = {};
+    for(let privilege of currentPrivileges){
+        dbObject[privilege.id] = privilege.price;
+    }
+
+    await pool.query(insertSnapshot,[JSON.stringify(dbObject),date.getDate(),date.getMonth(),date.getFullYear()]);
+
 }

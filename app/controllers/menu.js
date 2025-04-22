@@ -1,7 +1,8 @@
-import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients } from "../models/sqlqueries.js";
+import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients, snapshotsQuery } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
 import { menuPriceError, successMessage } from "../helpers/ErrorMessages.js";
 import { idOfNotPrivileged } from "../helpers/data.js";
+import { getMenuPrice } from "../models/sqlmodels.js";
 
 /**
  * Gets all of the necessary data to load on page where admin can update certain menu on certain day.
@@ -11,18 +12,25 @@ export async function getMenuUpdatePage(req,res){
     let date = req.query;
 
 
-    let menu = (await pool.query(menuQuery,[date.day,date.month,date.year]))[0][0]  ||  {
-        id:null,
-        price: 0,
-        _name:""
-    };
+    let menu = (await pool.query(menuQuery,[date.day,date.month,date.year]))[0][0];
     let ingridients = [];
-    if(menu){
-        ingridients = (await pool.query(ingridientsInMenu,[menu.id]))[0]
-    } 
-    menu.date = date;
 
-    menu.maxPrice = (await pool.query("SELECT price FROM privilege WHERE id = ?",[idOfNotPrivileged]))[0][0].price; // the price that all non-privileged must pay for the order
+    let notPrivilegePrice = await getMenuPrice(date.day,date.month,date.year) ; 
+
+
+    if(menu){
+        ingridients = (await pool.query(ingridientsInMenu,[menu.id]))[0];
+        menu.price = notPrivilegePrice;
+    }else{
+        menu = {
+            id:null,
+            price: 0,
+            _name:""
+        };
+    }
+    menu.maxPrice = notPrivilegePrice;
+
+    menu.date = date;
 
     res.render("Admin/ChangeMenu.ejs",{
         data:{
@@ -65,15 +73,16 @@ export async function updateMenuInfo(req,res){
     const menuId = req.body.id;
     let message = {};
 
-    let maxPrice = (await pool.query("SELECT price FROM privilege WHERE id = ?",[idOfNotPrivileged]))[0][0].price;
+    let notPrivilegePrice = await getMenuPrice(date.day,date.month,date.year);
 
-    if(price!=maxPrice){
+    if(price!=notPrivilegePrice){
         res.status(menuPriceError.code).send(menuPriceError.message);
         return;
     }
 
     if(menuId==null){ // create a menu and send its id as response
-        let result = (await pool.query(insertMenu,[_name,date.day,date.month,date.year,price]));
+        let result = (await pool.query(insertMenu,[_name,date.day,date.month,date.year]));
+
         message.menuId = result[0].insertId;
     }else{
         await pool.query(updateMenu,[_name,price,menuId])

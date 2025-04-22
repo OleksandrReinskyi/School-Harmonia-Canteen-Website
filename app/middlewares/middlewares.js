@@ -35,11 +35,12 @@ export async function redirectMiddleware(req,res,next){
     if(req.originalUrl != "/login"){
         let info = await redirectJWT(req,res,"/login");
         if(info != null){
-            res.locals.info = {
-                id: info.id,
-                name: info.name,
-                login:info.login
-            };
+            res.locals.info = {};
+            for(let index of Object.keys(info)){ //exclude fields that give info about JWT token
+                if(index!="iat" && index!="exp"){
+                    res.locals.info[index] = info[index];
+                }
+            }
             res.locals.info.access = await getPermissions(res.locals.info.login);
             next()
         }else{ 

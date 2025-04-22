@@ -27,7 +27,7 @@ export let invalidPasswordError = new DetailedError("Неправильний п
 export let weekendForbiddenError = new DetailedError("Нажаль замовляти на вихідні не можна!", 409)
 export let userNotFoundError = new DetailedError("Такого користувача не знайдено!",404);
 
-export let menuPriceError = new DetailedError("Сукупна ціна блюд відрізняється від ціни, яку сплачують учні, що не є пільговиками! <br> (Колонка 'Ціна замовлення' в таблиці 'Керування пільгами' для рядка 'Без пільги')",409)
+export let menuPriceError = new DetailedError('Сукупна ціна блюд відріняється від ціни, яку сплачують не пільговики на момент створення меню!',409)
 
 class ServerError extends Error{
     constructor(message){

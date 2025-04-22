@@ -1,6 +1,7 @@
 import pool from "../api/connectDB.js"; 
 import bcrypt from "bcrypt"
-import { SQLTables } from "../helpers/data.js";
+import { idOfNotPrivileged, SQLTables } from "../helpers/data.js";
+import { snapshotsQuery } from "./sqlqueries.js";
 
 /**
  * Returns user data if it is present in database
@@ -116,4 +117,9 @@ export async function generateHashedPassword(password){
 } 
 
 
-
+/*
+select price that was snapshotted at the date of menu (for past menus) or the current price (for future menus)
+*/ 
+export async function getMenuPrice(day,month,year){
+    return (await pool.query(snapshotsQuery,[day,month,year]))[0][0]?.prices[idOfNotPrivileged] || (await pool.query(`SELECT price FROM privilege WHERE id = ?`,[idOfNotPrivileged]))[0][0].price ;
+}

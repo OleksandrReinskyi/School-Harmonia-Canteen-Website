@@ -31,7 +31,7 @@ export let classOrdersForDayWeekExport = `SELECT ppl.id,
             
 export let pupilOrder = `SELECT * FROM \`order\` WHERE _day=? AND _month=? AND _year=? AND user_id = ?;
         `
-export let menuOrder = `SELECT id,_name,price FROM menu WHERE _day = ? AND _month = ? AND _year = ?;`; 
+export let menuOrder = `SELECT id,_name FROM menu WHERE _day = ? AND _month = ? AND _year = ?;`; 
 
 export let ingridientsOrder = `SELECT * FROM menu_ingridients WHERE menu_id = ?; `;
 
@@ -54,22 +54,26 @@ export let deleteOrder = `DELETE FROM \`order\`
         WHERE user_id = ? 
         AND _day=? AND _month=? AND _year=?;`;
 
-export let insertOrder = `INSERT INTO \`order\` (user_id,_day,_month,_year) 
-        VALUES(?,?,?,?);`
+export let insertOrder = `INSERT INTO \`order\` (user_id,_day,_month,_year,user_privilegeId) 
+        VALUES(?,?,?,?,?);`
 
 export let allClasses = `SELECT * FROM class;`;
 
 export let ingridientsInMenu = `SELECT ingridient_name, ingridient_price, ingridient_weight FROM menu_ingridients WHERE menu_id = ?;`
 
-export let menuQuery = `SELECT id,_name,price FROM menu WHERE _day=? AND _month=? AND _year=?;`
+export let menuQuery = `SELECT id,_name FROM menu WHERE _day=? AND _month=? AND _year=?;`
+
+export let snapshotsQuery = `SELECT prices FROM prices_snapshots WHERE _day = ? AND _month = ? AND _year = ?;`
+
+export let insertSnapshot = "INSERT INTO prices_snapshots (prices,_day,_month,_year) VALUES (?,?,?,?);"
 
 export let insertIngridients = `INSERT INTO menu_ingridients (menu_id,ingridient_name,ingridient_price,ingridient_weight) VALUES (?,?,?,?)`;
 
 export let deleteAllIngridients = `DELETE FROM menu_ingridients WHERE menu_id = ?;`
 
-export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year,price) VALUES (?,?,?,?,?)`;
+export let insertMenu = `INSERT INTO menu (_name,_day,_month,_year) VALUES (?,?,?,?)`;
 
-export let updateMenu = `UPDATE menu SET _name = ?, price = ? WHERE id = ?;`;
+export let updateMenu = `UPDATE menu SET _name = ? WHERE id = ?;`;
 
 export let dashboardQuery = `SELECT SUM(CASE WHEN ppl.privileged != ${idOfNotPrivileged} THEN 1 ELSE 0 END) as "privilegedOrders", COUNT(ord.id) as "allOrders", cls._name as "class", cls.shift_id as shift FROM \`order\` as ord 
                 RIGHT JOIN pupil as ppl 

@@ -134,7 +134,9 @@ export async function pupilChangePrivilege(req,res,next) {
             Нова пільга: ${data.privilege}`
         
             await pool.query(updateStudentPrivilege,[data.privilege,data.id])
-    
+            
+            let date = new Date(); // clear orders that are older than today to reset users_privilegeId field in order table
+            await pool.query("DELETE FROM \`order\` WHERE user_id = ? AND _day > ? AND _month >= ? AND _year >= ?;",[data.id,date.getDate(),date.getMonth(),date.getFullYear()]);
         }
     }
 
