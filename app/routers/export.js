@@ -5,7 +5,7 @@ import express from "express";
 import { errorHandler } from "../helpers/Helpers.js";
 import {checkAccessWrapper } from "../middlewares/middlewares.js";
 import { SQLaccessTypes } from "../helpers/data.js";
-import { getView,exportMonth, exportWeek } from "../controllers/export.js";
+import { getView, exportData} from "../controllers/export.js";
 
 
 
@@ -14,13 +14,9 @@ router.use(checkAccessWrapper(SQLaccessTypes.export));
 router
 .route("/")
 .get(errorHandler(getView))
+.post(errorHandler(exportData))
 
-router
-.route("/month")
-.post(errorHandler(exportMonth))
 
-router
-.route("/week")
-.post(errorHandler(exportWeek))
+
 
 export default router;

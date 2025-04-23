@@ -1,6 +1,6 @@
 import pool from "../api/connectDB.js"
 import { idOfNotPrivileged } from "../helpers/data.js";
-import { classOrdersForDayMonthExport, classOrdersForDayWeekExport, getPrivilegedInfo, singleClassQuery } from "../models/sqlqueries.js";
+import { classOrdersForDayMonthExport, getPrivilegedInfo, singleClassQuery } from "../models/sqlqueries.js";
 
 /**
  * Makes a request to the database and creates an object with this structure {"pupil":{orders:[],info:[]}}

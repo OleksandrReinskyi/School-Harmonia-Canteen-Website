@@ -11,11 +11,6 @@ const XLSX = window.xlsx;
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders, ShadingType, PageBreak} = window.docx;
 
 
-const privilegedColorForTeachers = "40f793";
-
-
-const weekSelect = document.querySelector("#week__select");
-const monthInput = document.querySelector("#month__select");
 
 /**
  * Creates document containing orders for all of the classes requested 
@@ -242,318 +237,67 @@ function createSheetInExcel(wb,rows,cls){
 
 //--------------------------------------------------------------
 
-/**
- * Creates header for the table this way [Students, ...dates, summary]
- */
-
-function createHeader(date,length,exportType){
-    let header = ["Учні"];
-    let count = 0;
-    let tempDate = new Date(date.getTime())
-
-    while(count<length){
-        if(exportType=="month"){
-            header.push(formatData(tempDate.getUTCDate(),null,null))
-        }else{
-            header.push(formatData(tempDate.getUTCDate(),tempDate.getUTCMonth(),null))
-        }
-
-        tempDate.setUTCDate(tempDate.getUTCDate()+1);
-        count++;
-    }
-    if(exportType=="month"){
-        header.push("Пільговик не їв: ")
-    }else if (exportType=="week"){
-        header.push("Сума: ")
-    }
-    return header;
-}
-
-function findPrivilegeById(privilegedArr,id){
-    return (privilegedArr.find((elem)=>elem.id == id))
-}
-
-/**
- * Makes a sorted array of pupils with their names out of object with their ids 
- */
-function sortData(data){
-    let sorted = Object.values(data).sort((a,b) =>{
-        return a.info.name.localeCompare(b.info.name,"uk"); 
-    })
-    return sorted;
-}
 
 
-function createRows(privilegedInfo,pupils,date,type,isManager){
-    let rows = [];
-    rows.push([createHeader(date,pupils[0]["orders"].length,type),{color:"ffffff"}])
-
-    for(let pupil of pupils){
-
-        let row = [[],{}]
-        row[0].push(pupil.info.name)
-
-        let privilege = findPrivilegeById(privilegedInfo,pupil.info.privileged)
-
-        let sum = 0;
-        for(let order of pupil.orders){
-
-            if(order != "" && type == "week"){
-                sum+= privilege.price
-            }else if(order == "Н" && type == "month"){
-                sum++;
-            }
-        }
-        let privilegeColor = privilege.color.replace("#","");
-        row[1].color = isManager ? privilegeColor: (pupil.info.isNormal ? "ffffff" : privilegedColorForTeachers) ;
-        row[0].push(...pupil.orders,sum)
-
-
-        rows.push(row);
-    }
-    return rows;
-} 
-/**
- * Checks the chosen file type
- */
-
-function checkFiletype(){
-    let radios =  document.getElementsByName("fileType");
-    let fileType;
-
-    for(let item of radios){
-        if(item.checked){
-            fileType = item.value;
-            break;
-        }
-    }
-    return fileType;
-}
-
-function formDocument(data, date,documentName,type,isManager){
-    let classes = {}
-    for(let cls in data.pupils){
-
-        if(Object.keys(data.pupils[cls]).length==0){ // if , for some reason the class is empty
-            alert(`У класі ${cls} учні відсутні`)
-            continue;
-        }
-        let sortedPupils = sortData(data.pupils[cls]);
-        let rows = createRows(data.privilegedInfo,sortedPupils,date,type,isManager)
-        classes[cls] = rows;
-    }
-
-    switch(checkFiletype()){
-        case "Word":
-            createReportInWord(classes,documentName) 
-            break;
-        case "Excel":
-            createReportInExcel(classes,documentName)
-            break;
-    }
-}
-
-
-/**
- * A plain HTTP request to server 
- */
-
-async function request(data,type,url){
-    let response = await fetch(url,{
-        credentials:"include",
-        method:type,
-        body:JSON.stringify(data),
-        headers:{
-            "Content-Type":"application/json"
-        }
-    })
-    checkForRedirect(response,window);
-    if(!response.ok){
-        throw formatErrors(response)
-    }else{
-        return await response.json()
-    }
-}
-
-
-/**
- * Month export
- */
-
-export async function handleMonthExport(event,classes,isManager){
-    event.preventDefault()
-
-    if(!checkFiletype()){
-        throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
-    }
-
-    let requestObj = {
-        date:monthInput.value,
-        classes: classes
-    }
-    let data = await request(requestObj,"POST","export/month")
-
-    let selectedDate = new Date(monthInput.value);
-
-    let documentName = `Звіт за ${formatData(null,selectedDate.getMonth(),selectedDate.getFullYear())}`
-
-    formDocument(data,selectedDate,documentName,"month",isManager)
-}
-
-
-/**
- * Week export
- */
-export async function handleWeekExport(event,classes,isManager){
-    event.preventDefault()
-
-    if(!checkFiletype()){
-        throw formatSciptWarning("Виберіть, будь ласка, формат експорту.")
-    }
-
-    let selectedElem = weekSelect.value.split("__");
-
-    let endDate = new Date(Number(selectedElem[1]))
-
-    let startDate = new Date(Number(selectedElem[0]));
-
-
-    let requestObj = {
-        start:startDate.getTime(),
-        end:endDate.getTime(),
-        classes:classes
-    }
-
-    let data = await request(requestObj,"POST","/export/week");
-    console.log(data)
-    let documentName = `Звіт від ${formatData(startDate.getUTCDate(),startDate.getUTCMonth(),null)}-${formatData(endDate.getUTCDate(),endDate.getUTCMonth(),null)}`
-
-    formDocument(data, new Date(requestObj.start),documentName,"week",isManager)
-}
-
-
-
-/**
- * Pseudocode:
- * 
- * class Range
- * - startDate
- * - endDate
- * - tablesBody
- * - CurrOrders [Row]
- * - table 
- *
- * 
- * - renderTable()
- * - Export()
- * -- Word
- * 
- * -- Excel
- * - handleSelectChange
- * -- Make request
- * - MakeRequest()
- * -- calculateHeaders (as 0 row in currOrders)
- * 
- * Row
- * - userId
- * - Name
- * - daysInfo
- * - privilegedId
- * - privilegedColor
- * - row = createElem
- * 
- * - calculatePrice();
- * -- insertInto daysInfo price
- * - calculateOrderedDays();
- * -- insertInto daysInfo orderedDays
- * - render()
- * -- forLoop through daysInfo
- * 
- * tableFooter
- * - element
- * - fileType
- * - showPrice
- * - showNormalPeople
- * 
- * - handleExportClick
- * - handleFileTypeChange
- * - handleCheckBoxesChange
- * 
- * -render();
- */
 
 class Range{
 
-    constructor(start,end,tablesBody,classes){
-        this.startDate = start;
-        this.endDate = end;
-
-        this.rows = [];
+    constructor(tablesBody,tablesControls,classes){
+        this.startDate = null;
+        this.endDate = null;
+        this.classes = classes;
         this.fileFormat = null;
-        this.possibleClasses = classes;
-        this.classes = [];
-
-        this.tablesBody = tablesBody
-        this.table = document.createElement("div")
-
-        this.table.addEventListener("change",this.handleChange.bind(this))
-        this.table.addEventListener("click",this.handleClick.bind(this))
-
-        this.table.classList.add("table");
+        this.showPrice = false;
+        this.showNormal = false;
+        this.showPrivileged = false;
         
-        this.tableBody = document.createElement("div")
-        this.tableBody.classList.add("table__body")
+        this.tablesBody = tablesBody;
+        this.tableControls = tablesControls;
+        this.renderControls();
 
-        this.tableControls = document.createElement("div")
-        this.tableControls.classList.add("table__controls")
-    }
+        this.tableRows = {};
 
-    handleChange(event){
-        let target = event.target;
-        let inputType = target.getAttribute("data-type");
+        this.tableControls.addEventListener("change",this.handleChange.bind(this))
+        this.tableControls.addEventListener("click",this.handleClick.bind(this))
+        
 
-        switch(inputType){
-            case "date":
-                this.updateDate(target)
-                break;
-            case "fileFormat":
-                break;
-        }
-    }
+        this.tables = [];
 
-    
 
-    async handleClick(event){
-        let target = event.target;
-        let inputType = target.getAttribute("data-type");
-
-        switch(inputType){
-            case "export":
-                this.export()
-                break;
-            case "showInfo":
-                await this.request();
-                this.renderBody;
-                break;
-            case "chooseClass":
-                break;
-        }
     }
 
     renderControls(){
         let controls = ``;
-        let dateControls = `
+
+        let otherControls = `
         <div class="form__block">
             <div class="form__subBlock">
-                <label for="end-date">Кінець: </label>
-                <input type="date" id="end-date" data-type="date">
+                <input type="checkbox" id="price-checkbox" data-type="price"> 
+                <label for="price-checkbox" class="form__label"> Відобразити ціну</label>
             </div>
             <div class="form__subBlock">
-                <label for="start-date" class="form__label">Початок: </label>
-                <input type="date" id="start-date" data-type="date">
+                <input type="checkbox" id="normal-checkbox" data-type="normal"> 
+                <label for="normal-checkbox" class="form__label"> Відобразити не пільговиків</label>
+            </div>
+            <div class="form__subBlock">
+                <input type="checkbox" id="privileged-checkbox" data-type="privileged"> 
+                <label for="privileged-checkbox" class="form__label"> Відобразити пільговиків</label>
             </div>
             <div class="form__subBlock">
                 <button class="form__button" data-type="showInfo">Показати</button>
+            </div>
+        </div>
+        `
+
+        let dateControls = `
+        <div class="form__block" id="date-controls">
+            <div class="form__subBlock">
+                <label for="start-date" class="form__label">Початок: </label>
+                <input type="date" id="start-date" class="form__input" data-type="date">
+            </div>
+            <div class="form__subBlock">
+                <label for="end-date" class="form__label">Кінець: </label>
+                <input type="date" class="form__input" id="end-date" data-type="date">
             </div>
 
         </div>
@@ -576,9 +320,252 @@ class Range{
             </div>
         </div>`
 
+
+      
+        controls += dateControls;
+        controls += otherControls;
+        controls += fileTypeControls;
+
+        this.tableControls.insertAdjacentHTML("beforeend",controls);
+    }
+
+ 
+
+
+    handleChange(event){
+        let target = event.target;
+        let inputType = target.getAttribute("data-type");
+
+        switch(inputType){
+            case "date":
+                this.updateDate(target)
+                break;
+        }
+    }
+
+    async handleClick(event){
+        let target = event.target;
+        let inputType = target.getAttribute("data-type");
+
+        switch(inputType){
+            case "export":
+                this.export()
+                break;
+            case "showInfo":
+                let data = await this.request();
+                console.log(data)
+                this.createRows(data);
+                this.renderTables();
+                break;
+            case "fileFormat":
+                this.fileFormat = target.value;
+                break;
+            case "price":
+                this.showPrice = target.checked;
+                break;
+            case "normal":
+                this.showNormal = target.checked;
+                break;
+            case "privileged":
+                this.showPrivileged = target.checked;
+                break;
+        }
+    }
+
+    updateDate(target){
+        let id = target.getAttribute("id");
+        if(id == "end-date"){
+            this.endDate = target.value;
+        }else{
+            this.startDate = target.value;
+        }
+    }
+
+    async request(){
+        let data = {
+            start:this.startDate,
+            end:this.endDate,
+            classes: this.classes,
+            price : this.showPrice,
+            normal: this.showNormal,
+            privileged: this.showPrivileged
+        }
+
+        if(!data.start || !data.end || (!data.normal && !data.privileged) || data.classes.length == 0){
+            throw formatSciptWarning("Введіть більше даних!");
+        }
+
+        let response = await fetch("/export",{
+            credentials:"include",
+            method:"POST",
+            body:JSON.stringify(data),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        })
+
+        checkForRedirect(response,window);
+        if(!response.ok){
+            throw formatErrors(response)
+        }else{
+            //?????
+            return await response.json()
+        }
+    }
+
+    renderTables(){
+        this.tables.length = 0;
+        this.tablesBody.innerHTML = "";
+
+        for(let row in this.tableRows){
+            let table = new TableElement(this.tableRows[row],row);
+            this.tables.push(table);
+            this.tablesBody.insertAdjacentElement("beforeend",table.table);
+        }
+    }
+
+
+    createRows(data){
+        let {exportData,privileges,currentPrivileges,headers} = data;
+
+        let globalRows = {}
+        for(let cls in exportData){
+            let classRow = [headers];
+            let sortedPupilEntries = Helpers.sortPupils(exportData[cls])
+            
+            for(let ppl in sortedPupilEntries){
+                let pupil = sortedPupilEntries[ppl];
+                let color = currentPrivileges.find(elem => elem.id == pupil.info.privileged).color;
+                let row = [
+                    {
+                        value: pupil.info.name,
+                        color:color,
+                        price:0
+                    }
+                ]
+                let index = 0;
+                let generalPrice = 0;
+                let generalOrders = 0;
+                for(let order of pupil.orders){
+                    let price = order.privilege ? privileges[index][order.privilege] : 0;
+                    let rowValue = {
+                        value:order.ordered,
+                        color: color,
+                        price: price 
+                    }
+                    row.push(rowValue);
+                    generalPrice+=price;
+                    index++;
+                    generalOrders += order.ordered == "+" ? 1 : 0
+                }
+                row.push({
+                    value:generalOrders,
+                    color:color,
+                    price:0
+                },{
+                    value:generalPrice,
+                    color:color,
+                    price:generalPrice
+                })
+
+                classRow.push(row);
+            }
+            globalRows[cls] = classRow;
+        }
+        this.tableRows = globalRows;
+    }
+
+    
+    export(){}
+
+
+}
+
+class Helpers{
+    static sortPupils(data){
+        let sorted = Object.values(data).sort((a,b) =>{
+            return a.info.name.localeCompare(b.info.name,"uk"); 
+        })
+        return sorted;
+    }
+    static sortClasses(data){
+        let sorted = Object.keys(data).sort((a,b) =>{
+            return Number(a.replace(/\-./g,"")) - Number(b.replace(/\-./g,"")); 
+        })
+        return sorted; // sorted
+    }
+
+
+}
+
+class TableElement{
+    constructor(rows,title){
+        this.rows = rows;
+        this.title = title;
+        this.createTable();
+        this.renderBody();
+    }
+    createTable(){
+        this.table = document.createElement("div");
+        this.table.classList.add("table");
+
+
+        this.tableBody = document.createElement("div")
+        this.tableBody.classList.add("table__body")
+        this.table.insertAdjacentElement("beforeend",this.tableBody);
+    }
+    renderBody(){
+        for(let i = 0; i < this.rows.length; i++){
+            let row = `
+            <div class="table__row">
+            `
+
+            for(let j = 0; j<this.rows[i].length;j++){
+                if(i == 0){ //headers
+                    row += this.createCell({value:this.rows[i][j],color:"#ffffff",price:0})
+                }else{
+                    row += this.createCell(this.rows[i][j]);
+                }
+            }
+            row+= `</div>`
+            this.tableBody.insertAdjacentHTML("beforeend",row);
+        }
+    }
+
+    createCell({value,color,price}){
+        return `
+        <div class="table__cell" data-bgColor="${color}" data-price="${price}">${value}</div>
+        `
+    }
+
+}
+
+class adminRange{
+    constructor(range,classes){
+        this.range = range,
+        this.possibleClasses = classes
+        this.range.tableControls.addEventListener("click",this.handleClick.bind(this))
+        this.renderClassesButtons();
+    }
+
+    handleClick(event){
+        let target = event.target;
+        let inputType = target.getAttribute("data-type");
+
+        switch(inputType){
+            case "chooseClass":
+                this.chooseClass(target);
+                break;
+            case "chooseAllClasses":
+                this.chooseAllClasses();
+                break;
+        }
+    }
+
+    renderClassesButtons(){
         let classes = `
         <section id="form__classes" class="form__block">
-            <button id="classes__all" class="form__button">
+            <button id="classes__all" class="form__button" data-type="chooseAllClasses">
                 Вибрати всі класи
             </button>`
 
@@ -591,55 +578,40 @@ class Range{
             parralel+= "</div>"
             classesBody+=parralel;
         }
+
+
         classesBody+="</div>"
         classes += classesBody;
         classes += "</section>";
 
-
-        controls += classes;
-        controls += dateControls;
-        controls += fileTypeControls;
-
-        this.tableControls.innerHTML = controls;
+        this.range.tableControls.querySelector(".form__title").insertAdjacentHTML("afterend",classes);
     }
 
-    updateDate(target){
-        let id = target.getAttribute("id");
-        if(id = "end-date"){
-            this.endDate = target.value;
+    chooseClass(target){
+        let value = target.getAttribute("data-classid");
+        let index = this.range.classes.findIndex(elem=>elem==value)
+        if(index != -1){
+            this.range.classes.splice(index,1);
+            target.classList.remove("chosen");
         }else{
-            this.startDate = target.value;
+            this.range.classes.push(value);
+            target.classList.add("chosen");
         }
     }
 
-    updateFileFormat(target){
-        this.fileFormat = target.value;
-    }
-
-    async request(){
-        let data = {
-            start:this.startDate,
-            end:this.endDate,
-
-        }
-
-        let response = await fetch(url,{
-            credentials:"include",
-            method:type,
-            body:JSON.stringify(data),
-            headers:{
-                "Content-Type":"application/json"
-            }
+    chooseAllClasses(){
+        this.range.classes.length = 0;
+        this.range.tableControls.querySelectorAll(`[data-type="chooseClass"]`).forEach(elem=>{
+            this.chooseClass(elem);
         })
-        checkForRedirect(response,window);
-        if(!response.ok){
-            throw formatErrors(response)
-        }else{
-            return await response.json()
-        }
     }
-    renderBody(){}
-
-    export(){}
-
 }
+
+document.addEventListener("DOMContentLoaded",(event)=>{
+    let data = window.serverData;
+    let tables = document.querySelector("#export__tables");
+    let tablesControls = document.querySelector("#tables__controls")
+    let range = new adminRange(new Range(tables,tablesControls,[]),data)
+})
+
+setUpErrorHandling(window);

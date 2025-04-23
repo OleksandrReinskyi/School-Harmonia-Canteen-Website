@@ -2,61 +2,61 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #export__forms .form__block .form__button, main #export__forms .form__block.file-input__block .file__label {
+main #tables__controls .form__block .form__button, main #tables__controls .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
   cursor: pointer;
 }
 
-main #export__forms .form__block .form__input {
+main #tables__controls .form__block .form__input {
   padding: 0.7rem 0.5rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
 }
 
-main #export__forms .form__block .form__input {
+main #tables__controls .form__block .form__input {
   color: #fff;
   background-color: #003459;
   border: 2px solid #00a8e8;
 }
-main #export__forms .form__block .form__input:focus {
+main #tables__controls .form__block .form__input:focus {
   border-color: #fff;
 }
 
-main #export__forms .form__block.file-input__block {
+main #tables__controls .form__block.file-input__block {
   flex-wrap: wrap;
   width: 50%;
 }
-main #export__forms .form__block.file-input__block > *:not(:last-child) {
+main #tables__controls .form__block.file-input__block > *:not(:last-child) {
   margin-bottom: 0.3rem;
 }
-main #export__forms .form__block.file-input__block .file__label {
+main #tables__controls .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #export__forms .form__block.file-input__block .form__button, main #export__forms .form__block.file-input__block .file__label {
+main #tables__controls .form__block.file-input__block .form__button, main #tables__controls .form__block.file-input__block .file__label {
   flex-grow: 1;
   width: 100%;
 }
-main #export__forms .form__block.file-input__block .file__container .file__input {
+main #tables__controls .form__block.file-input__block .file__container .file__input {
   display: none;
 }
-main #export__forms .form__block.file-input__block .file__container .input__filename {
+main #tables__controls .form__block.file-input__block .file__container .input__filename {
   font-size: 1.1rem;
 }
 
-main #export__forms .form__block.file-input__block .file__label {
+main #tables__controls .form__block.file-input__block .file__label {
   background-color: #007f5f;
   border: 1.5px solid #00b894;
 }
 
-main #export__forms .form__block.file-input__block .file__label.label__delete {
+main #tables__controls .form__block.file-input__block .file__label.label__delete {
   background-color: #9b2226;
   border: 1.5px solid #e63946;
 }
 
 /*--------Minor elements--------*/
-main #export__forms .form__title {
+main #tables__controls .form__title {
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -65,21 +65,21 @@ main #export__forms .form__title {
 }
 
 /*--------Blocks-----------*/
-main #export__forms {
+main #tables__controls {
   height: auto;
   width: 90%;
   margin: 2rem auto;
   padding: 2.5rem 1.5rem;
 }
 @media screen and (max-width: 767px) {
-  main #export__forms {
+  main #tables__controls {
     width: 100%;
     padding-left: 0.7rem;
     padding-right: 0.7rem;
   }
 }
 
-main #export__forms {
+main #tables__controls {
   background-color: #003459;
   border: 2px #00a8e8 solid;
   display: flex;
@@ -87,22 +87,22 @@ main #export__forms {
   align-items: center;
   justify-content: center;
 }
-main #export__forms > *:not(:last-child) {
+main #tables__controls > *:not(:last-child) {
   margin: 0px 0px 1.5rem 0px;
 }
-main #export__forms .form__block {
+main #tables__controls .form__block {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
 }
-main #export__forms .form__block .form__label {
+main #tables__controls .form__block .form__label {
   max-width: 100%;
   align-self: flex-start;
   margin-bottom: 0.5rem;
   font-size: 1.2rem;
 }
-main #export__forms .form__block .form__button {
+main #tables__controls .form__block .form__button {
   width: 100%;
   border: 1.5px solid #00a8e8;
   background-color: #fff;
@@ -110,19 +110,19 @@ main #export__forms .form__block .form__button {
   font-size: 1.2rem;
 }
 @media (hover: hover) {
-  main #export__forms .form__block .form__button:hover {
+  main #tables__controls .form__block .form__button:hover {
     background-color: #003459;
     color: #fff;
   }
 }
-main #export__forms .form__block .form__input {
+main #tables__controls .form__block .form__input {
   height: 100%;
   width: 100%;
 }
-main #export__forms .form__block .form__password {
+main #tables__controls .form__block .form__password {
   width: 100%;
 }
-main #export__forms .form__block .password__container {
+main #tables__controls .form__block .password__container {
   height: 100%;
   min-width: 100%;
   position: relative;
@@ -131,7 +131,7 @@ main #export__forms .form__block .password__container {
   justify-content: flex-end;
   align-items: center;
 }
-main #export__forms .form__block .password__container .form__show-password {
+main #tables__controls .form__block .password__container .form__show-password {
   position: absolute;
   background-color: #003459;
   display: flex;
@@ -143,21 +143,21 @@ main #export__forms .form__block .password__container .form__show-password {
   cursor: pointer;
 }
 @media screen and (max-width: 767px) {
-  main #export__forms {
+  main #tables__controls {
     border-left: none;
     border-right: none;
   }
-  main #export__forms .form__block {
+  main #tables__controls .form__block {
     min-width: 80%;
   }
-  main #export__forms .form__block .form__label {
+  main #tables__controls .form__block .form__label {
     margin-bottom: 0.5rem;
     align-self: flex-start;
   }
-  main #export__forms .form__block .form__input, main #export__forms .form__block .password__container {
+  main #tables__controls .form__block .form__input, main #tables__controls .form__block .password__container {
     width: 100%;
   }
-  main #export__forms .form__block .form__button {
+  main #tables__controls .form__block .form__button {
     width: 100%;
   }
 }
@@ -197,24 +197,24 @@ main {
     padding-right: 0rem;
   }
 }
-main #export__forms {
+main #tables__controls {
   font-size: 1.2rem;
 }
-main #export__forms #form__file-type {
+main #tables__controls #form__file-type {
   align-items: start;
   flex-direction: column;
   align-items: center;
 }
-main #export__forms #form__file-type > *:not(:last-child) {
+main #tables__controls #form__file-type > *:not(:last-child) {
   margin-bottom: 1rem;
 }
-main #export__forms #form__file-type .form__subBlock {
+main #tables__controls #form__file-type .form__subBlock {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-items: center;
 }
-main #export__forms #form__file-type .form__subBlock input {
+main #tables__controls #form__file-type .form__subBlock input {
   position: relative;
   appearance: none;
   border: 3px #fff solid;
@@ -227,7 +227,7 @@ main #export__forms #form__file-type .form__subBlock input {
   border-radius: 50px;
   background-color: #fff;
 }
-main #export__forms #form__file-type .form__subBlock input::after, main #export__forms #form__file-type .form__subBlock input::before {
+main #tables__controls #form__file-type .form__subBlock input::after, main #tables__controls #form__file-type .form__subBlock input::before {
   content: "";
   position: absolute;
   background-color: #007f5f;
@@ -235,34 +235,121 @@ main #export__forms #form__file-type .form__subBlock input::after, main #export_
   background-color: #003459;
   transition: all 0.3s ease;
 }
-main #export__forms #form__file-type .form__subBlock input:checked {
+main #tables__controls #form__file-type .form__subBlock input:checked {
   background-color: #fff;
 }
-main #export__forms #form__file-type .form__subBlock input:checked::before, main #export__forms #form__file-type .form__subBlock input:checked::after {
+main #tables__controls #form__file-type .form__subBlock input:checked::before, main #tables__controls #form__file-type .form__subBlock input:checked::after {
   opacity: 100%;
 }
-main #export__forms #form__file-type .form__subBlock input::after, main #export__forms #form__file-type .form__subBlock input::before {
+main #tables__controls #form__file-type .form__subBlock input::after, main #tables__controls #form__file-type .form__subBlock input::before {
   height: 70%;
   width: 70%;
   border-radius: 50px;
 }
-main #export__forms #form__file-type .form__subBlock label {
+main #tables__controls #form__file-type .form__subBlock label {
   margin: 0 0 0 0.4rem;
   font-size: 1.4rem;
 }
-main #export__forms .form__block > *:not(:last-child) {
-  margin-bottom: 0.5rem;
+main #tables__controls > *:not(:last-child) {
+  margin-bottom: 2rem;
 }
-main #export__forms .form__block .block__hint {
+main #tables__controls .form__block > *:not(:last-child) {
+  margin-bottom: 0.7rem;
+}
+main #tables__controls .form__block .block__hint {
   font-style: italic;
 }
-main #export__forms .form__block .form__input {
+main #tables__controls .form__block .form__input {
   font-size: 1.1rem;
 }
-main #export__forms input, main #export__forms select, main #export__forms label, main #export__forms option {
+main #tables__controls .form__block .form__subBlock {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox] {
+  position: relative;
+  appearance: none;
+  border: 3px #fff solid;
+  transition: all 0.3s ease;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]::after, main #tables__controls .form__block .form__subBlock [type=checkbox]::before {
+  content: "";
+  position: absolute;
+  background-color: #007f5f;
+  opacity: 0;
+  background-color: #003459;
+  transition: all 0.3s ease;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]:checked {
+  background-color: #fff;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]:checked::before, main #tables__controls .form__block .form__subBlock [type=checkbox]:checked::after {
+  opacity: 100%;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]::after, main #tables__controls .form__block .form__subBlock [type=checkbox]::before {
+  width: 1rem;
+  height: 3px;
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]::before {
+  transform: rotate(-45deg);
+}
+main #tables__controls .form__block .form__subBlock [type=checkbox]::after {
+  transform: rotate(45deg);
+}
+main #tables__controls .form__block .form__subBlock [type=radio] {
+  position: relative;
+  appearance: none;
+  border: 3px #fff solid;
+  transition: all 0.3s ease;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+}
+main #tables__controls .form__block .form__subBlock [type=radio]::after, main #tables__controls .form__block .form__subBlock [type=radio]::before {
+  content: "";
+  position: absolute;
+  background-color: #007f5f;
+  opacity: 0;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+main #tables__controls .form__block .form__subBlock [type=radio]:checked {
+  background-color: #fff;
+}
+main #tables__controls .form__block .form__subBlock [type=radio]:checked::before, main #tables__controls .form__block .form__subBlock [type=radio]:checked::after {
+  opacity: 100%;
+}
+main #tables__controls .form__block .form__subBlock [type=radio]::after, main #tables__controls .form__block .form__subBlock [type=radio]::before {
+  height: 70%;
+  width: 70%;
+  border-radius: 50px;
+}
+main #tables__controls .form__block .form__subBlock .form__label {
+  margin-bottom: 0;
+  margin-left: 0.3rem;
+  align-self: center;
+}
+main #tables__controls #date-controls .form__subBlock {
+  flex-direction: column;
+}
+main #tables__controls #date-controls .form__subBlock label {
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  margin-left: 0;
+}
+main #tables__controls input, main #tables__controls select, main #tables__controls label, main #tables__controls option {
   cursor: pointer;
 }
-main #export__forms > *:not(:last-child()) {
+main #tables__controls > *:not(:last-child()) {
   margin-bottom: 1.8rem;
 }
 @media screen and (max-width: 1023px) {
