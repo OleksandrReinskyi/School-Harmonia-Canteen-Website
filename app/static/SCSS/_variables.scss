@@ -483,7 +483,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     .table__row{
         display: flex;
         flex-direction: row;
-
         >*:not(:last-child){
             margin-right: 1rem;
         }
@@ -518,9 +517,7 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
 
     .table__body{
-        >.table__row:not(:last-child){
-            margin-bottom: 1rem;
-        }
+
 
         
 

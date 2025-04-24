@@ -1,15 +1,16 @@
 @use "../variables" as *;
 
+body{
+}
 main{
-    @include contentWrapper();
+    width: 100vw ;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+
     #tables__controls{
 
         font-size: 1.2rem;
         @extend %normalForm;
+        width: 60%;
         #form__file-type{
             align-items: start;
             flex-direction: column;
@@ -88,11 +89,110 @@ main{
         }
 
     }
-    @media screen and (max-width: ($pcScreenSize - 1px)) {
 
-        #export__forms{
+    #export__tables{
+        width: max-content;
+        .table{
+            margin: 4rem 0;
             width: 100%;
+            position: relative;
+            @extend %normalTable;
+
+            >*{
+                min-width: max-content;
+            }
+
+            .table__row{
+                padding: 0 !important;
+                margin: 0 !important;
+                .table__cell{
+                    position: relative;
+                    padding: 1rem 0.5rem ;
+                    width: 4rem;
+                    margin: 0;
+                    border-right: 1px solid #000;
+                    &.cell__name,&.cell__price,&.cell__orders{   
+                        width: 8rem;
+  
+                    }
+                    &.cell__number{
+                        width: 2.2rem;
+                        position: sticky;
+                        left: 0rem;
+                        padding-left: 0.5rem;
+                        z-index: $zIndexDefault;
+
+                    }
+                    &.cell__name{
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        position: sticky;
+                        left: 2.2rem;
+                        padding-left: 0.5rem;
+                        z-index: $zIndexDefault;
+                    }
+                    &.cell__date,&.cell__price,&.cell__orders{
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                     &::before{
+                        content: attr(data-price);
+                        position: absolute;
+                        left: 0;
+                        top:0;
+                        width: 100%;
+                        height: 100%;
+                        background-color: $blocksBg;
+                        color: $textColor;
+                        transition: $changeTransition;
+                        opacity: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                
+                    &.active{
+                        &::before{
+                            opacity: 100%;
+                        }
+                    }
+
+                }
+            }
+
+            .table__header{
+                position: sticky;
+                top: $headerHeight;
+                padding: 0;
+                z-index: $zIndexImp;
+                margin-bottom: 0;
+            }
+
+            .table__title{
+                margin-left: 2.5rem;
+                position:sticky;
+                left: 0;
+                width: max-content;
+                font-size: 2rem;
+                color: $blocksBg;
+            }
         }
     }
 
+
+
+
+    @media screen and (max-width: ($pcScreenSize - 1px)) {
+        padding-left: 0;
+        padding-right: 0;
+        #tables__controls{
+            width: 100%;
+        }
+
+    }
+
 }
+

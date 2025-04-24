@@ -9,6 +9,7 @@ function handleToggleClick(elements){
 
 }   
 
+
 function handleRemoveClick(elements){
     elements.split(",").forEach(element => {
         let elem = document.querySelector(element);
@@ -73,6 +74,8 @@ document.addEventListener("DOMContentLoaded",(event)=>{
         let removeTarget = target.getAttribute("data-removeTarget");
 
         let passwordTarget = target.getAttribute("data-passwordShow")
+
+        let price = target.getAttribute("data-price")
         if(dropTarget){
             handleToggleClick(dropTarget);
         }
@@ -81,6 +84,9 @@ document.addEventListener("DOMContentLoaded",(event)=>{
         }
         if(passwordTarget){
             handleShowPassword(passwordTarget,target)
+        }
+        if(price){
+            target.classList.toggle("active")
         }
     })
 
@@ -91,6 +97,9 @@ document.addEventListener("DOMContentLoaded",(event)=>{
             handleFileInputDisplayName(target);
         }
     })
+
+
+
 
     /**
      * If there is already a file in input display info about it

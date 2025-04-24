@@ -10,6 +10,7 @@ main{
             .table__row{
                 .table__cell,.table__cell>*{
                     font-size: 1.2rem !important;
+                    cursor: pointer;
                 }
                 .cell__name{
                     width:75%;

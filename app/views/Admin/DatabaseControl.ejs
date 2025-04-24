@@ -6,7 +6,12 @@
     
 <%- include("../partials/Header.ejs")%>
 <main>
-    <form id="backup__form">
+    <form id="make-backup__form">
+        <div class="form__block">
+            <button type="submit" class="form__button">Зробити резервну копію бази даних</button>
+        </div>
+    </form>
+    <form id="restore-backup__form">
         <div class="form__block">
             <p class="form__label">Виберіть версію бази даних, яку ви хочете відновити:</p> 
             <select name="backup" id="restore__select" class="form__input">
@@ -19,8 +24,8 @@
         <div class="form__block">
             <button type="submit" class="form__button">Відновити</button>
         </div>
-
     </form>
+
 </main>
 <%- include("../partials/Footer.ejs")%>
 <%- include("../partials/ServerData.ejs")%>

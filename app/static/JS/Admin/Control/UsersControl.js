@@ -230,8 +230,8 @@ const pupilPrivilege = document.querySelector("#pupil__privilege");
 
 let pupilColumns = {
     id:0,
-    name:0, // 1
-    class:1, //2
+    name:1, 
+    class:2
 }
 
 function formatStudents(rows){
@@ -240,16 +240,15 @@ function formatStudents(rows){
         let item = rows[i];
         if(item.length == 0) continue
 
-
         let pupilClass = Number((item[pupilColumns.class].trim()).replace(/\-.+$/,""));
         
         if(pupilClass<5){ // skip if pupil belongs to primary school
             continue;
         }
         let pupil  = {
-            id: `#${i}` , //item[pupilColumns.id]
-            name: item[teacherColumns.name],
-            class: item[teacherColumns.class].trim()
+            id: item[pupilColumns.id] , 
+            name: item[pupilColumns.name],
+            class: item[pupilColumns.class].trim()
         }
         data.push(pupil)
         

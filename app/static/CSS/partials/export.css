@@ -2,7 +2,7 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #tables__controls .form__block .form__button, main #tables__controls .form__block.file-input__block .file__label {
+main #export__tables .table .table__footer .table__row .table__cell button, main #tables__controls .form__block .form__button, main #tables__controls .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
@@ -162,43 +162,92 @@ main #tables__controls .form__block .password__container .form__show-password {
   }
 }
 
+main #export__tables .table {
+  color: #000;
+  width: 100%;
+  position: relative;
+}
+main #export__tables .table > *:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+main #export__tables .table .table__row {
+  display: flex;
+  flex-direction: row;
+}
+main #export__tables .table .table__row > *:not(:last-child) {
+  margin-right: 1rem;
+}
+main #export__tables .table .table__row .cell__number {
+  width: 5%;
+  text-align: start;
+  color: #003459;
+}
+main #export__tables .table .table__row .cell__button {
+  width: 20%;
+  text-align: end;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+main #export__tables .table .table__header {
+  text-align: center;
+  color: #003459;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-bottom: 3px solid #00a8e8;
+  border-top: 3px solid #00a8e8;
+  padding: 1.5rem 0.5rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+main #export__tables .table .table__header .table__row .table__cell {
+  text-align: start;
+}
+main #export__tables .table .table__body .table__row {
+  border-bottom: 1px solid #003459;
+  padding: 1rem 0;
+}
+main #export__tables .table .table__body .table__row .table__cell {
+  display: flex;
+  align-items: center;
+}
+main #export__tables .table .table__body .table__row .table__cell > * {
+  width: 100%;
+}
+main #export__tables .table .table__footer {
+  position: sticky;
+  top: 5.15rem;
+  left: 0;
+  z-index: 1;
+}
+main #export__tables .table .table__footer .table__row {
+  background-color: #fff;
+  padding: 10px 0;
+  justify-content: space-between;
+}
+main #export__tables .table .table__footer .table__row .table__cell {
+  min-width: 45%;
+}
+main #export__tables .table .table__footer .table__row .table__cell button {
+  border: 1.5px solid #00a8e8;
+  background-color: #003459;
+  color: #fff;
+  font-size: 1.2rem;
+  width: 100%;
+  font-size: 1.2rem;
+}
+@media (hover: hover) {
+  main #export__tables .table .table__footer .table__row .table__cell button:hover {
+    background-color: #fff;
+    color: #003459;
+  }
+}
+
 main {
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-@media screen and (min-width: 1024px) {
-  main {
-    max-width: 1000px;
-    width: 80%;
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-@media screen and (max-width: 1023px) and (min-width: 768px) {
-  main {
-    max-width: 100vw;
-    width: 100%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-@media screen and (max-width: 767px) {
-  main {
-    max-width: 100vw;
-    width: 100%;
-    padding-left: 0rem;
-    padding-right: 0rem;
-  }
+  width: 100vw;
 }
 main #tables__controls {
   font-size: 1.2rem;
+  width: 60%;
 }
 main #tables__controls #form__file-type {
   align-items: start;
@@ -352,8 +401,91 @@ main #tables__controls input, main #tables__controls select, main #tables__contr
 main #tables__controls > *:not(:last-child()) {
   margin-bottom: 1.8rem;
 }
+main #export__tables {
+  width: max-content;
+}
+main #export__tables .table {
+  margin: 4rem 0;
+  width: 100%;
+  position: relative;
+}
+main #export__tables .table > * {
+  min-width: max-content;
+}
+main #export__tables .table .table__row {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+main #export__tables .table .table__row .table__cell {
+  position: relative;
+  padding: 1rem 0.5rem;
+  width: 4rem;
+  margin: 0;
+  border-right: 1px solid #000;
+}
+main #export__tables .table .table__row .table__cell.cell__name, main #export__tables .table .table__row .table__cell.cell__price, main #export__tables .table .table__row .table__cell.cell__orders {
+  width: 8rem;
+}
+main #export__tables .table .table__row .table__cell.cell__number {
+  width: 2.2rem;
+  position: sticky;
+  left: 0rem;
+  padding-left: 0.5rem;
+  z-index: 1;
+}
+main #export__tables .table .table__row .table__cell.cell__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: sticky;
+  left: 2.2rem;
+  padding-left: 0.5rem;
+  z-index: 1;
+}
+main #export__tables .table .table__row .table__cell.cell__date, main #export__tables .table .table__row .table__cell.cell__price, main #export__tables .table .table__row .table__cell.cell__orders {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+main #export__tables .table .table__row .table__cell::before {
+  content: attr(data-price);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #003459;
+  color: #fff;
+  transition: all 0.3s ease;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main #export__tables .table .table__row .table__cell.active::before {
+  opacity: 100%;
+}
+main #export__tables .table .table__header {
+  position: sticky;
+  top: 5.15rem;
+  padding: 0;
+  z-index: 2;
+  margin-bottom: 0;
+}
+main #export__tables .table .table__title {
+  margin-left: 2.5rem;
+  position: sticky;
+  left: 0;
+  width: max-content;
+  font-size: 2rem;
+  color: #003459;
+}
 @media screen and (max-width: 1023px) {
-  main #export__forms {
+  main {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  main #tables__controls {
     width: 100%;
   }
 }

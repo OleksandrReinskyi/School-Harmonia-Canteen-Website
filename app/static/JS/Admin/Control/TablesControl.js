@@ -233,14 +233,6 @@ class Data{
     }
 }
 
-async function sendBackUpRequest(){
-    let response = await fetch("/control/database/backup",{
-        credentials:'include',
-        method:"GET"
-    })
-
-    alert(await response.text())
-}
 
 const data = window.serverData;
 
@@ -265,8 +257,5 @@ document.addEventListener("DOMContentLoaded",(event)=>{
     let shiftObj = new Table(shiftTable,"users/shifts",sampleShiftKeys);
     shiftObj.addElements(data.shifts)
 
-    // if(confirm("Чи ви бажаєте зробити резервну копію бази даних?")){ // make backup if some major changes may occur
-    //     sendBackUpRequest()
-    // }
 })
 

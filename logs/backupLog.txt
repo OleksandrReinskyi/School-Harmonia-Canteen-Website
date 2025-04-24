@@ -138,3 +138,9 @@ Error: -- Warning: column statistics not supported by the server.
 [21.04.2025, 09:20:04] - BACKUP db\backup_1745216404224.sql.gz 
 Result:  
 Error: -- Warning: column statistics not supported by the server.
+
+
+
+[24.04.2025, 23:05:13] - BACKUP db\backup_1745525112926.sql.gz 
+Result:  
+Error: -- Warning: column statistics not supported by the server.

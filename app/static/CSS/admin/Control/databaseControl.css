@@ -2,61 +2,61 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #backup__form .form__block .form__button, main #backup__form .form__block.file-input__block .file__label {
+main #make-backup__form .form__block .form__button, main #restore-backup__form .form__block .form__button, main #make-backup__form .form__block.file-input__block .file__label, main #restore-backup__form .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
   cursor: pointer;
 }
 
-main #backup__form .form__block .form__input {
+main #make-backup__form .form__block .form__input, main #restore-backup__form .form__block .form__input {
   padding: 0.7rem 0.5rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
 }
 
-main #backup__form .form__block .form__input {
+main #make-backup__form .form__block .form__input, main #restore-backup__form .form__block .form__input {
   color: #fff;
   background-color: #003459;
   border: 2px solid #00a8e8;
 }
-main #backup__form .form__block .form__input:focus {
+main #make-backup__form .form__block .form__input:focus, main #restore-backup__form .form__block .form__input:focus {
   border-color: #fff;
 }
 
-main #backup__form .form__block.file-input__block {
+main #make-backup__form .form__block.file-input__block, main #restore-backup__form .form__block.file-input__block {
   flex-wrap: wrap;
   width: 50%;
 }
-main #backup__form .form__block.file-input__block > *:not(:last-child) {
+main #make-backup__form .form__block.file-input__block > *:not(:last-child), main #restore-backup__form .form__block.file-input__block > *:not(:last-child) {
   margin-bottom: 0.3rem;
 }
-main #backup__form .form__block.file-input__block .file__label {
+main #make-backup__form .form__block.file-input__block .file__label, main #restore-backup__form .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #backup__form .form__block.file-input__block .form__button, main #backup__form .form__block.file-input__block .file__label {
+main #make-backup__form .form__block.file-input__block .form__button, main #restore-backup__form .form__block.file-input__block .form__button, main #make-backup__form .form__block.file-input__block .file__label, main #restore-backup__form .form__block.file-input__block .file__label {
   flex-grow: 1;
   width: 100%;
 }
-main #backup__form .form__block.file-input__block .file__container .file__input {
+main #make-backup__form .form__block.file-input__block .file__container .file__input, main #restore-backup__form .form__block.file-input__block .file__container .file__input {
   display: none;
 }
-main #backup__form .form__block.file-input__block .file__container .input__filename {
+main #make-backup__form .form__block.file-input__block .file__container .input__filename, main #restore-backup__form .form__block.file-input__block .file__container .input__filename {
   font-size: 1.1rem;
 }
 
-main #backup__form .form__block.file-input__block .file__label {
+main #make-backup__form .form__block.file-input__block .file__label, main #restore-backup__form .form__block.file-input__block .file__label {
   background-color: #007f5f;
   border: 1.5px solid #00b894;
 }
 
-main #backup__form .form__block.file-input__block .file__label.label__delete {
+main #make-backup__form .form__block.file-input__block .file__label.label__delete, main #restore-backup__form .form__block.file-input__block .file__label.label__delete {
   background-color: #9b2226;
   border: 1.5px solid #e63946;
 }
 
 /*--------Minor elements--------*/
-main #backup__form .form__title {
+main #make-backup__form .form__title, main #restore-backup__form .form__title {
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -65,21 +65,21 @@ main #backup__form .form__title {
 }
 
 /*--------Blocks-----------*/
-main #backup__form {
+main #make-backup__form, main #restore-backup__form {
   height: auto;
   width: 90%;
   margin: 2rem auto;
   padding: 2.5rem 1.5rem;
 }
 @media screen and (max-width: 767px) {
-  main #backup__form {
+  main #make-backup__form, main #restore-backup__form {
     width: 100%;
     padding-left: 0.7rem;
     padding-right: 0.7rem;
   }
 }
 
-main #backup__form {
+main #make-backup__form, main #restore-backup__form {
   background-color: #003459;
   border: 2px #00a8e8 solid;
   display: flex;
@@ -87,22 +87,22 @@ main #backup__form {
   align-items: center;
   justify-content: center;
 }
-main #backup__form > *:not(:last-child) {
+main #make-backup__form > *:not(:last-child), main #restore-backup__form > *:not(:last-child) {
   margin: 0px 0px 1.5rem 0px;
 }
-main #backup__form .form__block {
+main #make-backup__form .form__block, main #restore-backup__form .form__block {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
 }
-main #backup__form .form__block .form__label {
+main #make-backup__form .form__block .form__label, main #restore-backup__form .form__block .form__label {
   max-width: 100%;
   align-self: flex-start;
   margin-bottom: 0.5rem;
   font-size: 1.2rem;
 }
-main #backup__form .form__block .form__button {
+main #make-backup__form .form__block .form__button, main #restore-backup__form .form__block .form__button {
   width: 100%;
   border: 1.5px solid #00a8e8;
   background-color: #fff;
@@ -110,19 +110,19 @@ main #backup__form .form__block .form__button {
   font-size: 1.2rem;
 }
 @media (hover: hover) {
-  main #backup__form .form__block .form__button:hover {
+  main #make-backup__form .form__block .form__button:hover, main #restore-backup__form .form__block .form__button:hover {
     background-color: #003459;
     color: #fff;
   }
 }
-main #backup__form .form__block .form__input {
+main #make-backup__form .form__block .form__input, main #restore-backup__form .form__block .form__input {
   height: 100%;
   width: 100%;
 }
-main #backup__form .form__block .form__password {
+main #make-backup__form .form__block .form__password, main #restore-backup__form .form__block .form__password {
   width: 100%;
 }
-main #backup__form .form__block .password__container {
+main #make-backup__form .form__block .password__container, main #restore-backup__form .form__block .password__container {
   height: 100%;
   min-width: 100%;
   position: relative;
@@ -131,7 +131,7 @@ main #backup__form .form__block .password__container {
   justify-content: flex-end;
   align-items: center;
 }
-main #backup__form .form__block .password__container .form__show-password {
+main #make-backup__form .form__block .password__container .form__show-password, main #restore-backup__form .form__block .password__container .form__show-password {
   position: absolute;
   background-color: #003459;
   display: flex;
@@ -143,21 +143,21 @@ main #backup__form .form__block .password__container .form__show-password {
   cursor: pointer;
 }
 @media screen and (max-width: 767px) {
-  main #backup__form {
+  main #make-backup__form, main #restore-backup__form {
     border-left: none;
     border-right: none;
   }
-  main #backup__form .form__block {
+  main #make-backup__form .form__block, main #restore-backup__form .form__block {
     min-width: 80%;
   }
-  main #backup__form .form__block .form__label {
+  main #make-backup__form .form__block .form__label, main #restore-backup__form .form__block .form__label {
     margin-bottom: 0.5rem;
     align-self: flex-start;
   }
-  main #backup__form .form__block .form__input, main #backup__form .form__block .password__container {
+  main #make-backup__form .form__block .form__input, main #restore-backup__form .form__block .form__input, main #make-backup__form .form__block .password__container, main #restore-backup__form .form__block .password__container {
     width: 100%;
   }
-  main #backup__form .form__block .form__button {
+  main #make-backup__form .form__block .form__button, main #restore-backup__form .form__block .form__button {
     width: 100%;
   }
 }

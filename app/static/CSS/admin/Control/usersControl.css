@@ -208,9 +208,6 @@ main #privilege__forms .table__header, main #class__forms .table__header, main #
 main #privilege__forms .table__header .table__row .table__cell, main #class__forms .table__header .table__row .table__cell, main #shift__forms .table__header .table__row .table__cell {
   text-align: start;
 }
-main #privilege__forms .table__body > .table__row:not(:last-child), main #class__forms .table__body > .table__row:not(:last-child), main #shift__forms .table__body > .table__row:not(:last-child) {
-  margin-bottom: 1rem;
-}
 main #privilege__forms .table__body .table__row, main #class__forms .table__body .table__row, main #shift__forms .table__body .table__row {
   border-bottom: 1px solid #003459;
   padding: 1rem 0;

@@ -17,7 +17,7 @@ class PupilsTable{
 
     renderTable(){
         this.startPupils.sort((a,b)=>{
-            return a._name.localeCompare(b._name);
+            return a._name.localeCompare(b._name,"uk");
         })
         
         let tbody = this.table.querySelector(".table__body");

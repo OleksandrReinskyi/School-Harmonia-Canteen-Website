@@ -51,9 +51,6 @@ main #orders #orders__table .table__header {
 main #orders #orders__table .table__header .table__row .table__cell {
   text-align: start;
 }
-main #orders #orders__table .table__body > .table__row:not(:last-child) {
-  margin-bottom: 1rem;
-}
 main #orders #orders__table .table__body .table__row {
   border-bottom: 1px solid #003459;
   padding: 1rem 0;
@@ -100,6 +97,7 @@ main #orders {
 }
 main #orders #orders__table .table__row .table__cell, main #orders #orders__table .table__row .table__cell > * {
   font-size: 1.2rem !important;
+  cursor: pointer;
 }
 main #orders #orders__table .table__row .cell__name {
   width: 75%;

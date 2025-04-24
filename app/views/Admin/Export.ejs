@@ -3,24 +3,16 @@
 <body>
     <%- include("../partials/Header.ejs")%>
     <main>
-        <div id="export__forms">
 
-
-        </div>
-        <div id="tables__controls">
-            <h2 class="form__title">Експорт даних</h2>
-
-        </div>
-
-        <div id="export__tables">
-
-        </div>
+        <%- include("../partials/Export.ejs")%>
+        
     </main>
     <%- include("../partials/Footer.ejs")%>
     
     <script defer src="../../utils/xlsx.bundle.js"></script>
     <script defer src="../../utils/docx.bundle.js"></script>
-    <script src="../JS/ExportLogic.js" type="module"></script>
+    <script defer src="/JS/Admin/Export.js" type="module"></script>
+
     <%- include("../partials/ServerData.ejs")%>
 
 </body>
