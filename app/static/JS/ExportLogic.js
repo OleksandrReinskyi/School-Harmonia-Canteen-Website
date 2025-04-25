@@ -122,8 +122,14 @@ export class Range{
 
         switch(inputType){
             case "export":
-                if(this.fileFormat.toLowerCase()=="word") this.exportInWord();
-                if(this.fileFormat.toLowerCase()=="excel") this.exportInExcel();
+                if(Object.keys(this.tableRows).length == 0) {
+                    throw formatSciptWarning("Для експорту спочатку завантажте дані з сервера!")
+                }
+                if(!this.fileFormat){
+                    throw formatSciptWarning("Оберіть формат експорту")
+                }
+                if(this.fileFormat.toLowerCase()=="word") this.exportInWord()
+                else if(this.fileFormat.toLowerCase()=="excel") this.exportInExcel();
                 break;
             case "showInfo":
                 await this.showInfo();

@@ -133,11 +133,14 @@ h3 {
 }
 #errorMessage > div {
   position: relative;
-  padding: 1rem 2rem;
+  padding: 1rem 2.5rem 1rem 1rem;
   background-color: #9b2226;
   border: 2px solid #e63946;
   margin: 1rem auto 0px auto;
   width: 60%;
+}
+#errorMessage > div P {
+  line-height: 1.2em;
 }
 #errorMessage > div button {
   position: absolute;
@@ -178,11 +181,14 @@ h3 {
 }
 #successMessage > div {
   position: relative;
-  padding: 1rem 2rem;
+  padding: 1rem 2.5rem 1rem 1rem;
   background-color: #007f5f;
   border: 2px solid #00b894;
   margin: 1rem auto 0px auto;
   width: 60%;
+}
+#successMessage > div P {
+  line-height: 1.2em;
 }
 #successMessage > div button {
   position: absolute;

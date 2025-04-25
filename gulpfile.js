@@ -25,7 +25,7 @@ const paths = {
         "app/**/*.js",
         "index.js"
     ],
-    cssFiles: ["app/static/CSS/*.css"],
+    cssFiles: ["app/static/CSS/*.css", "app/static/CSS/**/*.css"],
     cssFolder:["app/static/CSS"],
     scssFiles: ["app/static/SCSS/*.scss","app/static/SCSS/**/*.scss"]
 

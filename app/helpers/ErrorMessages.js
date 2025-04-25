@@ -14,11 +14,11 @@ class DetailedError extends Error{
 export let idValidityError =  new DetailedError("У Вас немає доступу до користувачів, дані яких Ви намагаєтесь змінити!",403);
 export let timeError =  new DetailedError("Нажаль замовляти після 9 години не можна!",409);
 export let scriptError = function (e){
-    return `Сталася помилка на користувацькій частині, повідомте про неї адміністратора! \n \n Назва помилки: ${e.name}\n Текст помилки: ${e.message}\n`
+    return `Сталася помилка на частині користувача, повідомте про неї розробника! \n \n Назва помилки: ${e.name}\n Текст помилки: ${e.message}\n \n Причина: ${e.stack}`
 }
 
 export let loginError = new DetailedError("Неправильний логін або пароль!",404)
-export let unforseenError = new DetailedError("Йой, сталася непередбачувана помилка на сервері, повідомте про неї адміністратора!",500)
+export let unforseenError = new DetailedError("Йой, сталася непередбачувана помилка на сервері, повідомте про неї розробника!",500)
 export let userTypeError = new DetailedError("Такого типу користувача не існує!",404)
 export let accessError = new DetailedError("У вас немає доступу до даної сторінки!",403)
 export let successMessage = new DetailedError("Ваш запит успішно опрацьовано!",200)
@@ -27,7 +27,7 @@ export let invalidPasswordError = new DetailedError("Неправильний п
 export let weekendForbiddenError = new DetailedError("Нажаль замовляти на вихідні не можна!", 409)
 export let userNotFoundError = new DetailedError("Такого користувача не знайдено!",404);
 
-export let menuPriceError = new DetailedError('Сукупна ціна блюд відріняється від ціни, яку сплачують не пільговики на момент створення меню!',409)
+export let menuPriceError = new DetailedError('Сукупна ціна блюд відріняється від ціни, яку сплачують не пільговики в день створення меню!',409)
 
 class ServerError extends Error{
     constructor(message){

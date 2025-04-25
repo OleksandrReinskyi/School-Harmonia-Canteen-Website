@@ -146,7 +146,6 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     left: 0;
     width: 100%;
     z-index: $zIndexPopUp;
-
     opacity: 0%;
     pointer-events: none;
     transition: $changeTransition;
@@ -156,13 +155,16 @@ $headerHeight:($burgerHeight__HeaderPaddingTop + 2*$headerVerticalPadding) + 0.4
     }
     >div{
         position: relative;
-        padding: 1rem 2rem;
+        padding: 1rem 2.5rem 1rem 1rem;
         background-color: $bgColor;
         border: 2px solid $borderColor;
 
         margin: 1rem auto 0px auto;
         width: 60%;
 
+        P{
+            line-height: 1.2em;
+        }
 
         button{
            @include closeWindow__button($textColor,$borderColor,$bgColor)
