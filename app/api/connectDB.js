@@ -16,7 +16,11 @@ class Database {
                 database:process.env.DB_DATABASE,
                 port:process.env.DB_PORT,
                 waitForConnections: true,
+                charset: 'utf8mb4',
                 connectionLimit: 10,
+            });
+            this.pool.on('connection', (connection) => {
+                connection.query("SET NAMES utf8mb4 COLLATE utf8mb4_general_ci");
             });
             Database.instance = this;
         }
@@ -25,6 +29,7 @@ class Database {
     }
 
     getPool() {
+
         return this.pool;
     }
 }

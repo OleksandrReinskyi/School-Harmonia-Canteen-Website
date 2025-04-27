@@ -1,5 +1,7 @@
 DROP DATABASE IF EXISTS sashar05_project;
-CREATE DATABASE sashar05_project;
+CREATE DATABASE sashar05_project
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_unicode_ci;
 USE sashar05_project;
 
 CREATE TABLE shift(

@@ -57,7 +57,7 @@ function buildCssFiles(){
 }
 
 function buildImages(){
-    return src(paths.images)
+    return src(paths.images,{encoding:false})
     .pipe(dest(paths.dist+"/"+"app/static/imgs"))
 }
 
