@@ -5,8 +5,6 @@ import fs from "fs"
 import { backupsPath } from "../../helpers/data.js";
 import { backupDBOnce, formatBackupDate, logBackup } from "../../services/control/database.js";
 import { successMessage } from "../../helpers/ErrorMessages.js";
-import { myIniFileUse } from "../../helpers/data.js";
-
 
 
 
@@ -17,15 +15,20 @@ import { myIniFileUse } from "../../helpers/data.js";
 export function retrieveBackup(req,res,next){
     let fileName = path.join(backupsPath,req.body.filename);
     
-    let retrieveDatabase = `gzip -d -c -k ${fileName} | mysql ${myIniFileUse} ${process.env.DB_DATABASE}`;
+    let retrieveDatabase = `gzip -d -c -k ${fileName} | mysql --defaults-extra-file="${process.env.DB_INIFILEPATH}" ${process.env.DB_DATABASE}`;
+
 
     exec(retrieveDatabase,(err,stdout,stderr)=>{
-        logBackup(err,stdout,stderr,`RESTORE ${fileName}`)
+        logBackup(err,stdout,stderr,`RESTORE ${fileName}`); 
+        if(stderr || err){
+            res.status(backupError.code).send(backupError.message);
+            return
+        }
+        res.status(successMessage.code).send(successMessage.message);
     });
 
-    res.status(successMessage.code).send(successMessage.message)
     
-}
+} 
 
 
 
@@ -38,6 +41,6 @@ export function getView(req,res,next){
 
 
 export async function backupDB(req,res,next){
-    backupDBOnce();
-    res.status(successMessage.code).send(successMessage.message);
+
+    await backupDBOnce(res);
 }

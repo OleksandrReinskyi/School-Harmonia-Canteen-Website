@@ -29,6 +29,8 @@ export let userNotFoundError = new DetailedError("Такого користув�
 
 export let menuPriceError = new DetailedError('Сукупна ціна блюд відріняється від ціни, яку сплачують не пільговики в день створення меню!',409)
 
+export let backupError = new DetailedError("Сталася помилка при резервному копіюванні! Перегляньте відповідний файл!",500)
+
 class ServerError extends Error{
     constructor(message){
         super(message);

@@ -1,6 +1,6 @@
-DROP DATABASE IF EXISTS project;
-CREATE DATABASE project;
-USE project;
+DROP DATABASE IF EXISTS sashar05_project;
+CREATE DATABASE sashar05_project;
+USE sashar05_project;
 
 CREATE TABLE shift(
     id integer PRIMARY KEY AUTO_INCREMENT,

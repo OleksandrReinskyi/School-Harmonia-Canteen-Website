@@ -1,4 +1,4 @@
-<%- include("partials/head.ejs",{title:"Головна", stylesheets:["CSS/global/home.css","CSS/global/globals.css", (info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ? "CSS/admin/prompt.css" : "")]})%>
+<%- include("partials/Head.ejs",{title:"Головна", stylesheets:["CSS/global/home.css","CSS/global/globals.css", (info.access["canControlMenu"] || info.access["canViewDashboard"] || info.access["canOrderForAll"] ? "CSS/admin/prompt.css" : "")]})%>
 
 <body>
 <%- include("partials/Header.ejs")%>

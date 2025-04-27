@@ -27,7 +27,8 @@ const paths = {
     ],
     cssFiles: ["app/static/CSS/*.css", "app/static/CSS/**/*.css"],
     cssFolder:["app/static/CSS"],
-    scssFiles: ["app/static/SCSS/*.scss","app/static/SCSS/**/*.scss"]
+    scssFiles: ["app/static/SCSS/*.scss","app/static/SCSS/**/*.scss"],
+    images : ["app/static/imgs/*.png"]
 
 }
 
@@ -53,6 +54,11 @@ function buildCssFiles(){
     .pipe(autoPrefixer({overrideBrowserlist:["last 5 version"]}))
     .pipe(cleanCss())
     .pipe(dest(paths.dist+"/app/static/CSS"))
+}
+
+function buildImages(){
+    return src(paths.images)
+    .pipe(dest(paths.dist+"/"+"app/static/imgs"))
 }
 
 function cleanDist(){
@@ -82,5 +88,5 @@ function watching(){
 
 
 
-export let build = series(cleanDist,parallel(buildGeneralFiles,buildJSServerFiles,buildHTMLFiles,buildCssFiles))
+export let build = series(cleanDist,parallel(buildGeneralFiles,buildJSServerFiles,buildHTMLFiles,buildCssFiles,buildImages))
 export let watchDev = watching;

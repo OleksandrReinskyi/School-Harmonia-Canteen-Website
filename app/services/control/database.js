@@ -3,10 +3,10 @@ import fs from "fs";
 import schedule from "node-schedule"
 import {exec} from "child_process"
 import pool from "../../api/connectDB.js"
-
+import os from "os"
 import { backupsPath } from "../../helpers/data.js";
-import { myIniFileUse } from "../../helpers/data.js";
 import { insertSnapshot } from "../../models/sqlqueries.js";
+import { backupError, successMessage } from "../../helpers/ErrorMessages.js";
 
 const backupLifespanDays = 7;
 const regularBackupingDate = "20 9 * * 1-5";
@@ -56,7 +56,6 @@ export function setUpDBBackuping(){
  */
 
 export function setUpDBClearing(){
-    // schedule.scheduleJob(regularClearDateFirstSemester,clearDatabase)
     schedule.scheduleJob(regularClearDateSecondSemester,clearDatabase)
 
 }
@@ -76,6 +75,7 @@ export async function clearDatabase(){
     for await(let table of tables){
        await pool.query(`DELETE FROM \`${table}\` WHERE 1 = 1;`,[]);
     }
+    
     logBackup(null,"",null,"CLEAR");
 }
 
@@ -83,18 +83,40 @@ export async function clearDatabase(){
  * Backups database once using mysqldump and gzip for compression
  */
 
-export function backupDBOnce(){
+export async function backupDBOnce(res){
     let timestamp = Date.now()
     let filePath = path.join(backupsPath,`backup_${timestamp}.sql.gz`);
 
-    let dumpDatabase = `mysqldump ${myIniFileUse} --single-transaction --quick ${process.env.DB_DATABASE} | gzip > ${filePath}`;
+    let dumpDatabase;
 
-    exec(dumpDatabase,(err,stdout,stderr)=>{
-        logBackup(err,stdout,stderr,`BACKUP ${filePath}`)
+    let definerRemoveCommand = "sed -E 's/DEFINER[ ]*=[ ]*[^*]*\*/\*/g' " //removes definer statements in MYSQL dump file so any user can restore a backup
+
+    if(os.type()=="Linux"){
+        dumpDatabase = `mysqldump  --defaults-extra-file="${process.env.DB_INIFILEPATH}" --single-transaction --quick --column-statistics=0 ${process.env.DB_DATABASE} | ${definerRemoveCommand} | gzip > ${filePath}`;
+    }else{
+        dumpDatabase = `mysqldump  --defaults-extra-file="${process.env.DB_INIFILEPATH}" --single-transaction --quick --column-statistics=0 ${process.env.DB_DATABASE} | gzip > ${filePath}`;;
+    }
+ 
+
+    // Other methods to handle errors are not working.
+    await exec(dumpDatabase,(err,stdout,stderr)=>{
+        logBackup(err,stdout,stderr,`BACKUP ${filePath}`); 
+        if(res){ //eg. if the backup is not automated
+            if(stderr || err){
+                res.status(backupError.code).send(backupError.message);
+                return
+            }
+            res.status(successMessage.code).send(successMessage.message);
+        }
+
+
+
     })
     deleteOldBackups();
-} 
+    
 
+} 
+ 
 /**
  * Deletes backups that are older than 7 days.
  */

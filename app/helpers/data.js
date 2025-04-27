@@ -6,8 +6,6 @@ export const SQLTables = { // must have the same values as SQL tables
 
 export let backupsPath = "db";  //folder where backups of database are stored
 
-export let myIniFileUse = `--defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini"`
-
 export let transliterationObj = {
     "А": "A", "Б": "B", "В": "V", "Г": "H", "Ґ": "G", "Д": "D", "Е": "E", "Є": "Ye", 
     "Ж": "Zh", "З": "Z", "И": "Y", "І": "I", "Ї": "Yi", "Й": "Y", "К": "K", "Л": "L", 

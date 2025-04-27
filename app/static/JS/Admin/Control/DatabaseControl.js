@@ -16,7 +16,7 @@ async function restoreBackup(event){
     }
     event.preventDefault();
 
-    let formData = new FormData(backupForm);
+    let formData = new FormData(restoreBackupForm);
     let response = await fetch("/control/database",{
         method:"POST",
         credentials:"include",
@@ -46,7 +46,7 @@ async function sendBackUpRequest(event){
     })
     checkForRedirect(response,window);
     if(!response.ok){
-        throw formatErrors(response);
+        throw await formatErrors(response);
     }
     displaySuccess(await response.text(),document)
 }

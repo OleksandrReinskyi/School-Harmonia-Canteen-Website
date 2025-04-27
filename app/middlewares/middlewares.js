@@ -1,8 +1,7 @@
 import fs from "fs"
-import { verifyJWT, redirectJWT } from "../services/jwtservice.js";
+import { redirectJWT } from "../services/jwtservice.js";
 import path from 'path'
-import { accessError, unforseenError } from "../helpers/ErrorMessages.js";
-import pool from "../api/connectDB.js"
+import { unforseenError } from "../helpers/ErrorMessages.js";
 import { getPermissions } from "../api/userPermissions.js";
 
 

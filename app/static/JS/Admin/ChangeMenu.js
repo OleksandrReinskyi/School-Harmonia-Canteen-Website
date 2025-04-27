@@ -9,7 +9,6 @@ import { formatData, formatDecimalInput } from "../../../helpers/Helpers.js";
 let {Document,Table,Paragraph, TextRun,TableRow,TableCell, HeadingLevel, AlignmentType, VerticalAlign,Packer,WidthType, TableBorders} = window.docx; // webpack assigns this one to window only if the .bundle.js file is included into html through <script>  
 
 let {ingridients,menu} = window.serverData;
-console.log(menu)
 class Helpers{
     /**
      * Makes data more convenient to search
