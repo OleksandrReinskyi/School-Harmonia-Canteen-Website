@@ -109,6 +109,8 @@ main #orders #orders__table .table__row .cell__name > * {
   text-overflow: ellipsis;
 }
 main #orders #orders__table .table__body .table__row {
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
   cursor: pointer;
 }
 main #orders #orders__table .table__body .table__row .table__cell {

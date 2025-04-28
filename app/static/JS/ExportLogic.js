@@ -13,7 +13,7 @@ let {Document,Table,Paragraph, TextRun,TableRow,TableCell, AlignmentType, Vertic
 
 export class Range{
 
-    constructor(tablesBody,tablesControls,classes){
+    constructor(tablesBody,tablesControls,classes,privileges){
         this.startDate = null;
         this.endDate = null;
         this.classes = classes;
@@ -27,12 +27,15 @@ export class Range{
         this.renderControls();
 
         this.tableRows = {};
+        this.privileges = privileges;
+        this.privilegeRows = {}
 
         this.tableControls.addEventListener("change",this.handleChange.bind(this))
         this.tableControls.addEventListener("click",this.handleClick.bind(this))
         
 
         this.tables = [];
+        this.renderPrivilegesTable();
 
 
     }
@@ -189,15 +192,37 @@ export class Range{
         }
     }
 
+
+    renderPrivilegesTable(){
+        this.privilegeRows["Пільги"] = [[{value:"ID",price:false,color:"#FFFFFF"},{value:"Назва",price:false,color:"#FFFFFF"}]]; //headers
+
+        for(let index in this.privileges){ //make rows
+            let item = this.privileges[index];
+            this.privilegeRows["Пільги"].push(
+                [{value:item.id,price:false,color:item.color},
+                    {value:item._name,price:false,color:item.color}]
+            )
+        }
+        for(let row in this.privilegeRows){
+            let table = new TableElement(this.privilegeRows[row],row);
+            
+            this.tables.push(table);
+            this.tablesBody.insertAdjacentElement("beforeend",table.table);
+        }
+    }
+
     renderTables(){
+        
         this.tables.length = 0;
         this.tablesBody.innerHTML = "";
-
+        this.renderPrivilegesTable();
         for(let row in this.tableRows){
             let table = new TableElement(this.tableRows[row],row);
             this.tables.push(table);
             this.tablesBody.insertAdjacentElement("beforeend",table.table);
         }
+
+
     }
 
 

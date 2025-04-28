@@ -16,7 +16,6 @@ export async function getView(req,res,next){
     })})
 }
 
-
 /**
  * Creates logins and passwords for every student, based on object from client [id,name,class] and inserts them into DB. Sends back the report containing created logins and passwords
  */
@@ -280,21 +279,23 @@ export async function classesUpdateInsert(req,res,next,type) {
     }
 
     let data = req.body;
-    let message = "";
+    let message = successMessage.message;
+    let code = successMessage.code;
 
     for await (let i of data) {   
 
         let shiftCheck = await checkIfElementDoesntExist("SELECT * FROM shift WHERE id = ?",i.shift_id,i._name,"клас",i.shift_id,"зміна");
 
         if(shiftCheck){
-            message += shiftCheck;
+            message = shiftCheck;
+            code = 404;
         }else{
             await pool.query(query,[i._name,i.shift_id,i.id])
 
         }
 
     }
-    res.status(successMessage.code).send(message.length != 0 ? message : successMessage.message)
+    res.status(code).send(message)
 }
 
 /**

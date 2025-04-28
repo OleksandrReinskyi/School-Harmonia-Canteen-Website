@@ -123,3 +123,18 @@ select price that was snapshotted at the date of menu (for past menus) or the cu
 export async function getMenuPrice(day,month,year){
     return (await pool.query(snapshotsQuery,[day,month,year]))[0][0]?.prices[idOfNotPrivileged] || (await pool.query(`SELECT price FROM privilege WHERE id = ?`,[idOfNotPrivileged]))[0][0].price ;
 }
+
+export async function getPrivilegeSnapshot(day,month,year){
+    let snapshot = (await pool.query(snapshotsQuery,[day,month,year]))[0][0]?.prices;
+    let data = {};
+    if(!snapshot){
+        let current = (await pool.query("SELECT * FROM privilege;"))[0] ;
+        for(let i of current){
+            data[i.id] = i.price;
+        }
+
+    }else{
+        data = snapshot;
+    }
+    return data;
+}

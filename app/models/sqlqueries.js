@@ -39,7 +39,7 @@ export let menuOrder = `SELECT id,_name FROM menu WHERE _day = ? AND _month = ? 
 
 export let ingridientsOrder = `SELECT * FROM menu_ingridients WHERE menu_id = ?; `;
 
-export let classOrders = `SELECT ppl.id as user_id, _name,
+export let classOrders = `SELECT ppl.id as user_id, _name, privileged,
         CASE 
             WHEN ord.user_id IS NOT NULL THEN true
             ELSE false

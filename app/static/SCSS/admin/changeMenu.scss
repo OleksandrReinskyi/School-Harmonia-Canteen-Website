@@ -24,6 +24,7 @@ main{
                 display: flex;
                 width: 100%;
                 flex-direction: row;
+                align-items: center;
                 >*{
                     flex-grow: 1;
                     text-align: center;
@@ -31,6 +32,8 @@ main{
                 >*:not(:last-child){
                     margin-right: 1rem;
                 }
+
+
             }
         }
 

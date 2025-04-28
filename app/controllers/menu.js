@@ -1,7 +1,6 @@
 import { updateMenu, ingridientsInMenu, insertIngridients, insertMenu, menuQuery, deleteAllIngridients, snapshotsQuery } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
 import { menuPriceError, successMessage } from "../helpers/ErrorMessages.js";
-import { idOfNotPrivileged } from "../helpers/data.js";
 import { getMenuPrice } from "../models/sqlmodels.js";
 
 /**
@@ -20,15 +19,13 @@ export async function getMenuUpdatePage(req,res){
 
     if(menu){
         ingridients = (await pool.query(ingridientsInMenu,[menu.id]))[0];
-        menu.price = notPrivilegePrice;
     }else{
         menu = {
             id:null,
-            price: 0,
             _name:""
         };
     }
-    menu.maxPrice = notPrivilegePrice;
+    menu.price = notPrivilegePrice;
 
     menu.date = date;
 
@@ -68,14 +65,13 @@ export async function insertIngridientsIntoMenu(req,res){
  */
 
 export async function updateMenuInfo(req,res){
-    const {_name,price} = req.body;
+    const {_name,ingridientsPrice} = req.body;
     const date = req.body.date;
     const menuId = req.body.id;
     let message = {};
-
     let notPrivilegePrice = await getMenuPrice(date.day,date.month,date.year);
 
-    if(price!=notPrivilegePrice){
+    if(ingridientsPrice!=notPrivilegePrice && ingridientsPrice){
         res.status(menuPriceError.code).send(menuPriceError.message);
         return;
     }
@@ -85,7 +81,8 @@ export async function updateMenuInfo(req,res){
 
         message.menuId = result[0].insertId;
     }else{
-        await pool.query(updateMenu,[_name,price,menuId])
+
+        await pool.query(updateMenu,[_name,menuId])
         message.message = successMessage.message;
     }
 

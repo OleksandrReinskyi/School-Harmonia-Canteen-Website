@@ -210,6 +210,7 @@ main #menu #menu__info #info__data {
   display: flex;
   width: 100%;
   flex-direction: row;
+  align-items: center;
 }
 main #menu #menu__info #info__data > * {
   flex-grow: 1;

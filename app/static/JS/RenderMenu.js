@@ -1,4 +1,3 @@
-import { scriptError } from "../../helpers/ErrorMessages.js";
 import {formatData} from "../../helpers/Helpers.js"
 
 
@@ -30,9 +29,8 @@ function renderMenuInfo(info){
     return `
     <div id="menu__info">
         <h1 id="menu__name">${info.name}</h1>
-        <h2 id="menu__date"> ${formatData(info.day,info.month,info.year)}</h2>
         <h2 id="menu__price">${info.price} грн</h2>
-
+        <h2 id="menu__date"> ${formatData(info.day,info.month,info.year)}</h2>
     </div>
     `
 }
@@ -58,12 +56,8 @@ function createMenuItem(item){
     `
 }
 
-if(window.serverData == undefined){
-    alert(scriptError("ServerData is undefined"))
-}else{
+document.addEventListener("DOMContentLoaded",(addEventListener)=>{
     const {menu} = window.serverData;
-    document.addEventListener("DOMContentLoaded",(addEventListener)=>{
-        renderMenu(menu)
-     }) 
-}
+    renderMenu(menu)
+}) 
  

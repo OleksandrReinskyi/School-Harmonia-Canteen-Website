@@ -4,13 +4,16 @@ import { formatClassesByParallel, formatData } from "../helpers/Helpers.js";
 import { idOfNotPrivileged } from "../helpers/data.js";
 
 export async function getView(req,res){
+    let data = {};
+    data.currentPrivileges = (await pool.query("SELECT id,_name,color FROM privilege"))[0]; 
     if(res.locals.info.access["canExportForAll"]){ // renders view and passes data with this structure {"parallelName:[classes]"}
         let allClasses = (await pool.query("SELECT id,_name FROM class;"))[0]; 
-        let data = formatClassesByParallel(allClasses);
+        data.classes = formatClassesByParallel(allClasses);
         res.render("Admin/Export.ejs",{data:JSON.stringify(data)})
         return;
     }else if(res.locals.info.access["canExport"]){
-        res.render("Teacher/Export.ejs",{data:JSON.stringify({class_tutor:res.locals.info.class_tutor})})
+        data.class_tutor = res.locals.info.class_tutor;
+        res.render("Teacher/Export.ejs",{data:JSON.stringify(data)})
         return;
     }
 

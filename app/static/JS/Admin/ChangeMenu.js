@@ -123,7 +123,7 @@ class MenuData{
     constructor(info){
         this.info = info;
         this.view = new MenuView(document.querySelector("#menu__info"),document.querySelector("#menu__body"),this)
-
+        this.info.ingridientsPrice = 0;
         this.currentIngridients = [];
 
     }
@@ -137,7 +137,12 @@ class MenuData{
         for(let i of this.currentIngridients){
             newPrice = (newPrice*100 + i.price*100)/100; // avoid floating number error
         }
-        this.info.price = newPrice;
+        if(newPrice == 0){ // eg. if ingridients are left blank 
+            this.info.ingridientsPrice = null;
+            this.view.renderMenuInfo();
+            return;
+        }; 
+        this.info.ingridientsPrice = newPrice;
         this.view.renderMenuInfo();
     }
 
@@ -180,7 +185,7 @@ class MenuData{
      * Sends all requests to servers;
      */
     async sendAllRequests(){ 
-        if(this.info.price != this.info.maxPrice) throw formatSciptWarning(menuPriceError.message + `\n Потрібна ціна: ${this.info.maxPrice}`);
+        if(this.info.price != this.info.ingridientsPrice && this.info.ingridientsPrice) throw formatSciptWarning(menuPriceError.message + `\n Потрібна ціна: ${this.info.price}`);
 
         let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
         let currentFormatted = Helpers.normalizeData(this.currentIngridients)
@@ -336,8 +341,8 @@ class MenuView{
             <div class="form__block">
                 <input type="text" class="form__input" required name="name" id="info__name" value="${this.menuData.info._name}" placeholder="Введіть назву"> 
             </div>
-            <div id="info__data">
-                <h3 id="info__price"> Ціна: ${this.menuData.info.price}</h3>
+            <div id="info__data" >
+                <h3 id="info__price">Ціна: ${this.menuData.info.price}</h3>
                 <h3 id="info__date"> ${formatData(date.day,date.month,date.year)}</h3>
             </div>
             
@@ -346,6 +351,7 @@ class MenuView{
             
        this.menuInfo.insertAdjacentHTML("afterbegin",contents);
        this.menuInfo.querySelector("#info__name").addEventListener("input",(event)=>{this.inputName(event,this)})
+
     }
 
     /**
@@ -355,6 +361,7 @@ class MenuView{
         let value = event.target.value;
         obj.menuData.info._name = value;
     }
+
 }
 
 /**
@@ -422,20 +429,16 @@ class IngridientView {
     /**
      * Allows the user to enter only float data with only 2 chars after decimal point. Triggered when the input in each ingridient is changed. 
      */
-    formatInput(event){
-        let value = event.target.value;
-        event.target.value = formatDecimalInput(value);
-        return value;
-    }
+
 
     changePrice(event,obj){
-        let price = this.formatInput(event);
-        obj.dataClass.price = price;
+        event.target.value = formatDecimalInput(event.target.value);
+        obj.dataClass.price = event.target.value;
         obj.dataClass.menu.calculatePrice()
     }
     changeWeight(event, obj){
-        let weight = this.formatInput(event);
-        obj.dataClass.weight = weight;    
+        event.target.weight = formatDecimalInput(event.target.value);
+        obj.dataClass.weight = event.target.value;
     }
     changeName(event,obj){
         obj.dataClass._name = event.target.value;

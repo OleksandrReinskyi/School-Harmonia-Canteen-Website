@@ -31,6 +31,8 @@ export let menuPriceError = new DetailedError('Сукупна ціна блюд 
 
 export let backupError = new DetailedError("Сталася помилка при резервному копіюванні! Повідомте про це розробника!",500)
 
+export let orderingPastDeadline = new DetailedError("Ви внесли зміни у замовлення після 9:15!\nПовідомте про це працівників їдальні особисто!",200)
+
 class ServerError extends Error{
     constructor(message){
         super(message);

@@ -1,6 +1,6 @@
 import pool from "../api/connectDB.js"
 import { idOfNotPrivileged } from "../helpers/data.js";
-import { getMenuPrice } from "../models/sqlmodels.js";
+import { getMenuPrice, getPrivilegeSnapshot } from "../models/sqlmodels.js";
 import { pupilOrder,menuOrder,ingridientsOrder,classOrders, insertOrder, deleteOrder } from "../models/sqlqueries.js";
 /**
  * Modifies cliend data object, so it contais menu and boolean if pupil ordered for today
@@ -11,6 +11,17 @@ export async function getViewPupil(req,res,clientData,day,month,year,userId){
         let pupilsOrder = (await pool.query(pupilOrder,[day,month,year,userId]))[0][0];
 
         clientData.menu = await getMenu(day,month,year);
+
+        let price = await getMenuPrice(day,month,year);
+        let pupilPrivilege = (await pool.query("SELECT privileged FROM pupil WHERE id = ?",[res.locals.info.id]))[0][0].privileged;
+
+        if(pupilPrivilege!=idOfNotPrivileged){
+            let privilegesForOrderDay = await getPrivilegeSnapshot(day,month,year);
+            price = "Пільга: "+privilegesForOrderDay[pupilPrivilege];
+        }
+
+        clientData.menu.info.price = price
+
         if(pupilsOrder){
             clientData.ordered = true;
         }else{
@@ -30,7 +41,6 @@ async function getMenu(day,month,year){
 
     let thisDayIngridients;
     let thisDayMenu = (await pool.query(menuOrder,[day,month,year]))[0][0]; 
-    let notPrivilegePrice = await getMenuPrice(day,month,year);
     
     if(!thisDayMenu){
         menu = {
@@ -45,7 +55,6 @@ async function getMenu(day,month,year){
                 month:month,
                 year:year,
                 id:thisDayMenu.id,
-                price: notPrivilegePrice,
                 name:thisDayMenu._name,
             },
             ingridients: thisDayIngridients
@@ -62,8 +71,14 @@ async function getMenu(day,month,year){
 export async function getViewTeacherAdmin(req,res,day,month,year,className,clientData) {
     clientData.menu = await getMenu(day,month,year);
 
+    let currentPrivilegesInfo = (await pool.query("SELECT * FROM privilege;"))[0];
+
+    clientData.menu.info.price = await getMenuPrice(day,month,year);
+
     let pupils = (await pool.query(classOrders,[day,month,year,className]))[0]
+
     clientData.pupils = pupils
+    clientData.privilegesInfo = currentPrivilegesInfo;
 
     res.render("Teacher/Order.ejs",{data:clientData});
 }

@@ -492,3 +492,14 @@ Error:
 [27.04.2025, 15:20:55] - RESTORE db\backup_1745756357251.sql.gz 
 Result:  
 Error: 
+
+
+[28.04.2025, 19:30:18] - BACKUP db\backup_1745857818410.sql.gz 
+Result:  
+Error: mysqldump: [ERROR] unknown variable 'defaults-extra-file=C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini'.
+
+
+
+[28.04.2025, 19:30:40] - BACKUP db\backup_1745857840186.sql.gz 
+Result:  
+Error: 

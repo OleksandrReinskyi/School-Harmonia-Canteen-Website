@@ -92,9 +92,9 @@ export async function backupDBOnce(res){
     let definerRemoveCommand = "sed -E 's/DEFINER[ ]*=[ ]*[^*]*\*/\*/g' " //removes definer statements in MYSQL dump file so any user can restore a backup
 
     if(os.type()=="Linux"){
-        dumpDatabase = `mysqldump  --defaults-extra-file="${process.env.DB_INIFILEPATH}" --single-transaction --quick --column-statistics=0 ${process.env.DB_DATABASE} | ${definerRemoveCommand} | gzip > ${filePath}`;
+        dumpDatabase = `mysqldump --defaults-extra-file="${process.env.DB_INIFILEPATH}" --column-statistics=0 --single-transaction --quick  ${process.env.DB_DATABASE} | ${definerRemoveCommand} | gzip > ${filePath}`;
     }else{
-        dumpDatabase = `mysqldump  --defaults-extra-file="${process.env.DB_INIFILEPATH}" --single-transaction --quick --column-statistics=0 ${process.env.DB_DATABASE} | gzip > ${filePath}`;;
+        dumpDatabase = `mysqldump --defaults-extra-file="${process.env.DB_INIFILEPATH}" --column-statistics=0 --single-transaction --quick  ${process.env.DB_DATABASE} | gzip > ${filePath}`;;
     }
  
 

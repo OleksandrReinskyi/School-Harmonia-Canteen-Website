@@ -1,6 +1,6 @@
 
 let hourOrderLimit = 9;
-let minuteOrderLimit = 20;
+let minuteOrderLimit = 15;
 /**
  * Adds zeros to the date for it to be shown in this format: xx.xx.xxxx
  * **The name must be "formatDate", but at the time of noticing it, this function is being used in various different places, so renaming it there would be a pain in the ass
@@ -100,7 +100,7 @@ export function formatDecimalInput(value){
         let afterDot = parts[1].slice(0,2);
         val = parts[0] + "." + afterDot;
     }
-    return val;
+    return Number(val);
 }
 
 

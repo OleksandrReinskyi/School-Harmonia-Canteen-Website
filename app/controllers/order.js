@@ -1,5 +1,5 @@
 import { SQLaccessTypes} from "../helpers/data.js";
-import { successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
+import { orderingPastDeadline, successMessage, timeError, weekendForbiddenError } from "../helpers/ErrorMessages.js";
 import {timeCheck, weekEndCheck } from "../helpers/Helpers.js";
 import { checkOrderByParams } from "../models/sqlmodels.js";
 import { getViewPupil, getViewTeacherAdmin, handleStudentDelete, handleStudentInsert, handleTeacherAdminDelete, handleTeacherAdminInsert } from "../services/order.js";
@@ -54,16 +54,22 @@ export async function requestFromUser(req,res){
     let body = req.body;
     let checkFunction;
 
+    let message = successMessage;
+
     if(weekEndCheck(body.day,body.month,body.year)){
         res.status(weekendForbiddenError.code).send(weekendForbiddenError.message);
         return
     }
 
-    if(!timeCheck(body.day,body.month,body.year) && (!info.access[SQLaccessTypes.orderForAll])){
-        res.status(timeError.code).send(timeError.message);
-        return;
-    }
+    if(!timeCheck(body.day,body.month,body.year)){
+        if(info.access[SQLaccessTypes.orderForSelf]){
+            res.status(timeError.code).send(timeError.message);
+            return;
+        }else if(info.access[SQLaccessTypes.orderForClass]){
+            message = orderingPastDeadline;
+        }
 
+    }
 
 
     if(req.method == "DELETE"){
@@ -83,8 +89,5 @@ export async function requestFromUser(req,res){
         }
     }
 
-
-
-
-    res.status(successMessage.code).send(successMessage.message)
+    res.status(message.code).send(message.message)
 }
