@@ -180,7 +180,7 @@ class MenuData{
      * Sends all requests to servers;
      */
     async sendAllRequests(){ 
-        if(this.info.price != this.info.maxPrice) throw formatSciptWarning(menuPriceError.message);
+        if(this.info.price != this.info.maxPrice) throw formatSciptWarning(menuPriceError.message + `\n Потрібна ціна: ${this.info.maxPrice}`);
 
         let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
         let currentFormatted = Helpers.normalizeData(this.currentIngridients)

@@ -41,15 +41,23 @@ export async function login(req,res) {
             name:user._name,
             login:user._login
         };
+        let expiryTime;
 
         if(type==SQLTables.teacher){
             jwtObject.class_tutor = user.class_tutor;
+            expiryTime =  "30m" 
         }else if(type==SQLTables.pupil){
             jwtObject._class = user._class;
+            expiryTime =  "30m"
+        }else{
+            expiryTime = "24h"; // for admins
         }
+
+
+
         jwt.sign(jwtObject,process.env.JWT_SECRET,{
             algorithm: "HS256",
-            expiresIn: "15m"  
+            expiresIn: expiryTime
         },(err,token)=>{
                 if(err) throw err;
                 res.cookie("token",token,{
