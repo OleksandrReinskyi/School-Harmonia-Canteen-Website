@@ -4,7 +4,7 @@ import fs from "fs"
 
 import { backupsPath } from "../../helpers/data.js";
 import { backupDBOnce, formatBackupDate, logBackup } from "../../services/control/database.js";
-import { successMessage } from "../../helpers/ErrorMessages.js";
+import { backupError, successMessage } from "../../helpers/ErrorMessages.js";
 
 
 

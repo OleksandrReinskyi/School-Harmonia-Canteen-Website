@@ -13,52 +13,61 @@ const uglify = uglifyImport.default
 const scss = gulpScssImport(scssImport);
 
 const paths = {
-    generalFiles: [".env",
-        "db/*",
-        "logs/*",
-        "package.json"],
-    dist: ["../dist"],
-    htmlFiles: ["app/views/*.ejs",
-        "app/views/**/*.ejs"],
-    jsServerFiles: [
-        "app/**/**/*.js",
-        "app/**/*.js",
-        "index.js"
-    ],
-    cssFiles: ["app/static/CSS/*.css", "app/static/CSS/**/*.css"],
-    cssFolder:["app/static/CSS"],
-    scssFiles: ["app/static/SCSS/*.scss","app/static/SCSS/**/*.scss"],
-    images : ["app/static/imgs/*.png"]
+    dev:{
+        generalFiles: [".env",
+            "db/*",
+            "logs/*",
+            "package.json"],
+        htmlFiles: ["app/views/*.ejs",
+            "app/views/**/*.ejs"],
+        jsServerFiles: [
+            "app/**/**/*.js",
+            "app/**/*.js",
+            "index.js"
+        ],
+        cssFiles: ["app/static/CSS/*.css", "app/static/CSS/**/*.css"],
+        cssFolder:["app/static/CSS"],
+        scssFiles: ["app/static/SCSS/*.scss","app/static/SCSS/**/*.scss"],
+        images : ["app/static/imgs/*.png"]
+    },
+    dist:{
+        dist: ["../dist"],
+        imagesFolder:[`${this.dist.dist}/app/static/imgs`],
+        appFolder:[`${this.dist.dist}/app`],
+        cssFolder:[`${this.dist.dist}/app/static/CSS`],
+
+    }
+
 
 }
 
 function buildGeneralFiles(){
-    return src(paths.generalFiles,{base:"."})
-    .pipe(dest(paths.dist))
+    return src(paths.dev.generalFiles,{base:"."})
+    .pipe(dest(paths.dist.dist))
     
 }
 
 function buildHTMLFiles(){
-    return src(paths.htmlFiles,{base:"app"})
-    .pipe(dest(paths.dist+"/app")) 
+    return src(paths.dev.htmlFiles,{base:"app"})
+    .pipe(dest(paths.dist.appFolder)) 
 }
 
 function buildJSServerFiles(){
     return src(paths.jsServerFiles,{base:"dist"})
     .pipe(uglify())
-    .pipe(dest(paths.dist+"/app"))
+    .pipe(dest(paths.dist.appFolder))
 }
 
 function buildCssFiles(){
     return src(paths.cssFiles)
     .pipe(autoPrefixer({overrideBrowserlist:["last 5 version"]}))
     .pipe(cleanCss())
-    .pipe(dest(paths.dist+"/app/static/CSS"))
+    .pipe(dest(paths.dist.cssFolder))
 }
 
 function buildImages(){
-    return src(paths.images,{encoding:false})
-    .pipe(dest(paths.dist+"/"+"app/static/imgs"))
+    return src(paths.dev.images,{encoding:false})
+    .pipe(dest(paths.dist.imagesFolder))
 }
 
 function cleanDist(){
@@ -70,18 +79,18 @@ function cleanDist(){
 // --------- SCSS to CSS convertion into dev folder ----------------
 
 function cleanCSSFolder(){
-    return src(paths.cssFolder,{allowEmpty:true,read:false})
+    return src(paths.dev.cssFolder,{allowEmpty:true,read:false})
     .pipe(clean())
 }
 
 function convertCSSFiles(){
-    return src(paths.scssFiles,{base:"app/static/SCSS"})
+    return src(paths.dev.scssFiles,{base:"app/static/SCSS"})
     .pipe(scss({outputStyle:"compressed"}).on("error",scss.logError))
-    .pipe(dest(paths.cssFolder))
+    .pipe(dest(paths.dev.cssFolder))
 }
 
 function watching(){
-    watch(paths.scssFiles,series(cleanCSSFolder,convertCSSFiles))
+    watch(paths.dev.scssFiles,series(cleanCSSFolder,convertCSSFiles))
 }
 
 

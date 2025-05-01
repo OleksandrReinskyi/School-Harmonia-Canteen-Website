@@ -61,8 +61,4 @@ app.use("/profile",profileRouter)
 
 app.use("/export",exportRouter)
 
-setUpDBBackuping();
-setUpDBClearing();
-setUpSnapshots();
-
 app.use(errorLogger)

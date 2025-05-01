@@ -9,12 +9,6 @@ import { insertSnapshot } from "../../models/sqlqueries.js";
 import { backupError, successMessage } from "../../helpers/ErrorMessages.js";
 
 const backupLifespanDays = 7;
-const regularBackupingDate = "20 9 * * 1-5";
-
-const regularClearDateFirstSemester = "0 0 2 1 *";
-const regularClearDateSecondSemester = "0 0 2 6 *";
-
-const regularSnapshottingDate = "0 23 * * *";
 
 /**
  * Logs info about backup and retrieval operations into logs/backupLog
@@ -42,27 +36,6 @@ export function logBackup(err,stdout,stderr,type){
  */
 export function formatBackupDate(timestapm){
     return new Date(Number(timestapm.replace("backup_","").replace(".sql.gz",""))).toLocaleString("uk",{timeZone:"EET"});
-}
-
-/**
- * Sets up regular backuping of database;
- */
-export function setUpDBBackuping(){
-    schedule.scheduleJob(regularBackupingDate,backupDBOnce)
-}
-
-/**
- * Sets up regular deletion of all rows in tables
- */
-
-export function setUpDBClearing(){
-    schedule.scheduleJob(regularClearDateSecondSemester,clearDatabase)
-
-}
-
-
-export async function setUpSnapshots(){
-    schedule.scheduleJob(regularSnapshottingDate,createPrivilegeSnapshots);
 }
 
 
@@ -108,9 +81,6 @@ export async function backupDBOnce(res){
             }
             res.status(successMessage.code).send(successMessage.message);
         }
-
-
-
     })
     deleteOldBackups();
     
