@@ -1,8 +1,8 @@
-DROP DATABASE IF EXISTS sashar05_project;
-CREATE DATABASE sashar05_project
+DROP DATABASE IF EXISTS rggarm01_canteen;
+CREATE DATABASE rggarm01_canteen
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
-USE sashar05_project;
+USE rggarm01_canteen;
 
 CREATE TABLE shift(
     id integer PRIMARY KEY AUTO_INCREMENT,
@@ -178,10 +178,6 @@ INSERT INTO privilege VALUES(5,"Без пільги","#ffffff",60);
 
 
 INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,5,1);
-
-INSERT INTO pupil VALUES("O#125","vasyl","vasyl","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",1,1,1);
-INSERT INTO pupil VALUES("O#124","jaroslav","jaryk","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",3,2,1);
-INSERT INTO pupil VALUES("O#126","noname","noname","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",3,5,1);
 
 INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO",2); 
 

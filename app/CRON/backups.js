@@ -1,3 +1,3 @@
 import { backupDBOnce } from "../services/control/database.js";
 
-await backupDBOnce(undefined);
+backupDBOnce(undefined);

@@ -12,6 +12,8 @@ import autoPrefixer from "gulp-autoprefixer"
 const uglify = uglifyImport.default
 const scss = gulpScssImport(scssImport);
 
+const distPath = "../dist"
+
 const paths = {
     dev:{
         generalFiles: [".env",
@@ -31,10 +33,9 @@ const paths = {
         images : ["app/static/imgs/*.png"]
     },
     dist:{
-        dist: ["../dist"],
-        imagesFolder:[`${this.dist.dist}/app/static/imgs`],
-        appFolder:[`${this.dist.dist}/app`],
-        cssFolder:[`${this.dist.dist}/app/static/CSS`],
+        imagesFolder:[`${distPath}/app/static/imgs`],
+        appFolder:[`${distPath}/app`],
+        cssFolder:[`${distPath}/app/static/CSS`],
 
     }
 
@@ -43,7 +44,7 @@ const paths = {
 
 function buildGeneralFiles(){
     return src(paths.dev.generalFiles,{base:"."})
-    .pipe(dest(paths.dist.dist))
+    .pipe(dest(distPath))
     
 }
 
@@ -53,13 +54,13 @@ function buildHTMLFiles(){
 }
 
 function buildJSServerFiles(){
-    return src(paths.jsServerFiles,{base:"dist"})
+    return src(paths.dev.jsServerFiles,{base:"dist"})
     .pipe(uglify())
     .pipe(dest(paths.dist.appFolder))
 }
 
 function buildCssFiles(){
-    return src(paths.cssFiles)
+    return src(paths.dev.cssFiles)
     .pipe(autoPrefixer({overrideBrowserlist:["last 5 version"]}))
     .pipe(cleanCss())
     .pipe(dest(paths.dist.cssFolder))
@@ -71,7 +72,7 @@ function buildImages(){
 }
 
 function cleanDist(){
-    return src(paths.dist,{allowEmpty:true,read:false})
+return src(distPath,{allowEmpty:true,read:false})
     .pipe(clean({force:true}))
 }
 

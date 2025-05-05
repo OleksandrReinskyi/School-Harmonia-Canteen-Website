@@ -22,7 +22,6 @@ import databaseRouter from "./app/routers/control/database.js"
 import exportRouter from "./app/routers/export.js"
 
 import { errorHandler } from "./app/helpers/Helpers.js";
-import { setUpDBClearing, setUpDBBackuping, setUpSnapshots } from "./app/services/control/database.js";
 
 dotenv.config();
 
