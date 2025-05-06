@@ -16,8 +16,8 @@ formReset.addEventListener("submit",async (event)=>{
     let response = await fetch(url,{
         method:"POST",
         body:JSON.stringify({
-            oldPassword:oldInput.value,
-            newPassword: newInput.value
+            oldPassword:oldInput.value.trim(),
+            newPassword: newInput.value.trim()
         }),
         credentials:"include",
         headers:{"Content-Type":"application/json"}

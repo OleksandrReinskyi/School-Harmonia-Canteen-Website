@@ -170,15 +170,10 @@ INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
 INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false,true);
 INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,false);
 
-INSERT INTO privilege VALUES(1,"ст.10","#F3E447",5);
+INSERT INTO privilege VALUES(1,"ст.10","#F3E447",10);
 INSERT INTO privilege VALUES(2,"ВПО ","#F78688",0);
 INSERT INTO privilege VALUES(3,"УБД","#4DC0E6",0);
 INSERT INTO privilege VALUES(4,"Малозабезпечені діти","#EA9A42",0);
-INSERT INTO privilege VALUES(5,"Без пільги","#ffffff",60);
-
-
-INSERT INTO pupil VALUES("O#123","oleksandr","alex","$2b$10$7s7EoATh5CUESAyWWRy96.8jbpqG4Mxd3hETjRukqdhTcjnvT48W6",2,5,1);
-
-INSERT INTO teacher VALUES(22,"olena",2,"olena","$2b$10$H/zJY0onrTu95OGHDrMzWOys8P.pi6WJBsx5ihoauZKkfZf/r0QxO",2); 
+INSERT INTO privilege VALUES(5,"Без пільги","#ffffff",65);
 
 INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi",3);

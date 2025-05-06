@@ -31,7 +31,7 @@ export function createLogin(name,id){
     let login = transliterate(surname)+transliterate(firstName[0])+transliterate(fatherName[0]);
 
     if(id){
-        login += id.replace(/^.?\#/g,"");
+        login += id.replace(/\D/g,"");
     }
     return login
     

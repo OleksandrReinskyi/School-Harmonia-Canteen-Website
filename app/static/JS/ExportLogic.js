@@ -7,7 +7,7 @@ import { checkForRedirect, formatErrors, formatSciptWarning, setUpErrorHandling 
 
 
 const XLSX = window.xlsx;
-let {Document,Table,Paragraph, TextRun,TableRow,TableCell, AlignmentType, VerticalAlign,Packer,WidthType, ShadingType, PageBreak} = window.docx;
+let {Document,Table,Paragraph, TextRun,TableRow,TableCell, AlignmentType, VerticalAlign,Packer,WidthType, ShadingType, PageBreak, PageOrientation} = window.docx;
 
 
 
@@ -254,7 +254,7 @@ export class Range{
                         price:false
                     },
                     {
-                        value: pupil.info.name,
+                        value: pupil.info.name.split(" ").splice(0,2).join(" "),
                         color:color,
                         price:false
                     }
@@ -276,7 +276,7 @@ export class Range{
                     row.push(rowValue);
                     generalPrice+=price;
                     index++;
-                    generalOrders += order.ordered == "+" ? 1 : 0
+                    generalOrders += order.orderedInfo
                 }
 
                 if(this.showPrice){
@@ -302,7 +302,7 @@ export class Range{
 
     
     exportInWord(){
-        let maxColumns = 13;
+        let maxColumns = 37;
         let dataForDocuments = [];
 
         for(let cls in this.tableRows){
@@ -332,7 +332,9 @@ export class Range{
                         
                         dataForTables[tableIndex][rowIndex].push(Helpers.createCell(String(classData[rowIndex][1].value),classData[rowIndex][1].color,true))
                     }
-                    dataForTables[tableIndex][rowIndex].push(Helpers.createCell(String(classData[rowIndex][cellIndex].value),classData[rowIndex][cellIndex].color,false))
+                    let isCellImportant = cellIndexInNewTable==0||cellIndexInNewTable==1 ||cellIndexInNewTable == (classData[rowIndex].length-1) || cellIndex == (classData[rowIndex].length-2); 
+
+                    dataForTables[tableIndex][rowIndex].push(Helpers.createCell(String(classData[rowIndex][cellIndex].value),classData[rowIndex][cellIndex].color,isCellImportant))
                     
                 }
                 
@@ -344,7 +346,22 @@ export class Range{
         }
 
         let sections = [
-            {children:[]}
+            {
+                properties:{
+                    page:{
+                        size:{
+                            orientation: PageOrientation.LANDSCAPE
+                        },
+                        margin: {
+                            top: 350,     
+                            bottom: 350,
+                            left: 250,      
+                            right: 250,     
+                        }
+                    }
+                },
+                children:[]
+            }
         ]
 
         for(let doc of dataForDocuments){
@@ -354,7 +371,7 @@ export class Range{
                         text:doc.title.trim(),
                         bold: true,
                         font: "Times New Roman", 
-                        size: 48,
+                        size: 28,
                     },
                 )
                 ],
@@ -367,6 +384,7 @@ export class Range{
             for(let table of doc.tables){
                 let createdTable = new Table({
                     rows:[...Helpers.createRows(table)],
+                    layout: "autofit",
                     width:{
                         size:100,
                         type:WidthType.PERCENTAGE
@@ -488,36 +506,33 @@ class Helpers{
         })
         return sorted; 
     }
-    static createCell(text,color,isFirstCell){
-        let widthForFirstCell = {
-            size:20,
-            type: WidthType.PERCENTAGE
-        }
-        let widthForOtherCells = {
-            size:20,
-            type: WidthType.AUTO
-        }
-    
+    static createCell(text,color,importantCell){
         let cell = new TableCell({
             children:[
                 new Paragraph({
                     children:[
                         new TextRun({
                             text:text.trim(),
-                            bold: text.trim() == "+" ? true : false,
+                            bold: importantCell,
                             font: "Times New Roman", 
-                            size: 22,
-                            break:1
+                            size: importantCell ? 24 : 20
                         },
                     )
                     ],
-                    alignment:AlignmentType.CENTER
+                    alignment:AlignmentType.CENTER,
+                    spacing: { before: 0, after: 0 },
+                    line: { line: 240, lineRule: "exact" }
                 })
             ], 
             shading: { fill: color ? color : "ffffff" , type: ShadingType.CLEAR },
-            width: isFirstCell ? widthForFirstCell : widthForOtherCells,
+            width:{size:10,type: WidthType.AUTO},
             verticalAlign:VerticalAlign.CENTER,
-            alignment: AlignmentType.CENTER,
+            margins: {
+                top: 25,
+                bottom: 25,
+                left: 50,
+                right: 50,
+              },
         })
     
         return cell;

@@ -7,11 +7,15 @@ import { errorHandler } from "../helpers/Helpers.js";
 import { getView, login } from "../controllers/login.js";
 
 const loginLimiter = rateLimit({
-    windowMs:10*60*1000,
-    max:7,
+    windowMs:5*60*1000,
+    max:10,
     message:"Забагато спроб входу. Спробуйте ще раз за 10 хвилин",
     standardHeaders:true,
-    legacyHeaders:false
+    legacyHeaders:false,
+    skipSuccessfulRequests:true,
+    keyGenerator:(req,res)=>{
+        return req.body.userName || req.ip
+    }
 })
 
 const router = new express.Router();

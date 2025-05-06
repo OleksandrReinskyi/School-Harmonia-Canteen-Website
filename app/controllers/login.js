@@ -32,7 +32,6 @@ export async function getView(req,res,next) {
 export async function login(req,res) {
     let {userName,userPassword} = req.body;
     let user = (await checkPasswordByLogin(userName,userPassword));
-    
 
     if(user){
         let type = user.user_type

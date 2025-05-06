@@ -3,6 +3,8 @@ import { checkForRedirect, formatErrors, formatSciptWarning, setUpErrorHandling 
 
 const supportedFiles = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-excel"];
 
+let startRow = 1;
+
 /**
  * Gets the first file in form
  * @param {Element} form 
@@ -183,7 +185,7 @@ let teacherColumns = {
 
 function formatTeachers(rows){
     let data = [];
-    for(let i = 2; i<rows.length; i++){
+    for(let i = startRow; i<rows.length; i++){
         let item = rows[i];
         if(!item[teacherColumns.class]){ //skip if teacher is not a class tutor
             continue;
@@ -236,7 +238,7 @@ let pupilColumns = {
 
 function formatStudents(rows){
     let data = [];
-    for(let i = 2; i<rows.length; i++){
+    for(let i = startRow; i<rows.length; i++){
         let item = rows[i];
         if(item.length == 0) continue
 

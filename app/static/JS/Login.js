@@ -12,8 +12,8 @@ async function login(event){
     const response = await fetch("/login",{
         method:"POST",
         body:JSON.stringify({
-            userName:inputName.value,
-            userPassword: inputPassword.value
+            userName:inputName.value.trim(),
+            userPassword: inputPassword.value.trim()
         }),
         headers:{"Content-Type":"application/json"},
         credentials:"include"
@@ -30,3 +30,4 @@ async function login(event){
 setUpErrorHandling(window)
 
 form.addEventListener("submit",login)
+

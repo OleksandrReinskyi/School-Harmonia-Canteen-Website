@@ -2,6 +2,11 @@ import { invalidPasswordError, successMessage, userNotFoundError } from "../help
 import { checkPasswordByLogin } from "../models/sqlmodels.js";
 import { generateHashedPassword } from "../models/sqlmodels.js";
 import pool from "../api/connectDB.js"
+
+
+const passwordLength = 8;
+
+
 /**
  * Pretty self-explanatory, ain't it, fella?
  */
@@ -24,10 +29,14 @@ export async function changePasword(req,res){
 
     let {oldPassword,newPassword} = req.body;
 
+    if(newPassword.trim().length < passwordLength){
+        res.status(400).send(`Пароль повинен мати щонайменше ${passwordLength} символів!`);
+        return;
+    }
+
     let user = await checkPasswordByLogin(info.login,oldPassword);
 
     if(user){
-        console.log(user)
         const chagePasswordQuery = `
         UPDATE ${user.table} SET _password = ? WHERE id = ?;`
         let hashedPassword = await generateHashedPassword(newPassword);
@@ -49,6 +58,12 @@ export async function changePasword(req,res){
 export async function changePupilsPassword(req,res) {
 
     let {login,teacherPassword,newPupilPassword} = req.body;
+
+    if(newPupilPassword.trim().length < passwordLength){
+        res.status(400).send(`Пароль повинен мати щонайменше ${passwordLength} символів!`);
+        return;
+    }
+
     if(!(await checkPasswordByLogin(res.locals.info.login,teacherPassword))){
         res.status(invalidPasswordError.code).send(invalidPasswordError.message);
         return;
@@ -68,3 +83,5 @@ export async function changePupilsPassword(req,res) {
     res.status(successMessage.code).send(successMessage.message);
 
 }
+
+

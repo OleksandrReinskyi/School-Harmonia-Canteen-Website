@@ -3,21 +3,6 @@ import { idOfNotPrivileged } from "../helpers/data.js";
 export let singleClassQuery = `SELECT id,_name,class,privileged FROM pupil WHERE class=?`
 
 
-
-export let classOrdersForDayMonthExport = `SELECT ppl.id,
-            CASE 
-                WHEN ord.user_id IS NOT NULL THEN ""
-                ELSE "Н"
-            END AS ordered
-            FROM pupil AS ppl
-            Left JOIN \`order\` AS ord
-                ON ppl.id = ord.user_id
-                AND ord._day = ?
-                AND ord._month = ?
-                AND ord._year = ? 
-            WHERE ppl.class = ?
-            `;
-
 export let exportQuery = `SELECT ppl.id,ord.user_privilegeId,
             CASE 
                 WHEN ord.user_id IS NOT NULL THEN "+"

@@ -35,4 +35,5 @@ export const SQLaccessTypes = {
     changePasswordClass:"canChangePasswordForClass"
 }
 
-export let idOfNotPrivileged = 5;
+export const idOfNotPrivileged = 5;
+

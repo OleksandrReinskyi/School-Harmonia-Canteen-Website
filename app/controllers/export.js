@@ -83,16 +83,28 @@ export async function exportData(req,res,next) {
                 }
             }
 
-            if(!headers[index]){ // form headers with one functions
-                headers.push(formatData(buffer.getUTCDate(),buffer.getUTCMonth(),null));
+            if(!headers[index]){ // form headers 
+                headers.push(buffer.getUTCDate());
             }
 
             let orders = (await pool.query(exportQuery,[buffer.getUTCDate(),buffer.getUTCMonth(),buffer.getUTCFullYear(),cls]))[0];
             
             for(let order of orders){
+                let orderedValue = order.ordered;
+                let orderedInfo = Boolean(order.ordered); // Because text value changes (space for privileged pupils when they order) additional info about existance of the order is added to count them in the end 
+                if(classObj[order.id]?.info.privileged != idOfNotPrivileged ){ //put H where pupil didn't order if pupil is privileged
+                    if(!order.ordered ){
+                        orderedValue = "Н"
+                        orderedInfo = 0;
+                    }else{
+                        orderedValue = ""
+                        orderedInfo = 1;
+                    }
+                }
                 classObj[order.id]?.orders.push({ 
-                    ordered:order.ordered,
-                    privilege:order.user_privilegeId
+                    ordered:orderedValue,
+                    privilege:order.user_privilegeId,
+                    orderedInfo: orderedInfo
                 })
             }
             

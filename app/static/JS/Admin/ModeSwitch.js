@@ -21,9 +21,9 @@ window.displayPrompt = function(event){
     let dashboardAdress = "dashboard";
     let classesAdress = "classes";
     
-    menuButton.setAttribute("href",linkInfo.replace("order",menuAdress))
-    dashboardButton.setAttribute("href",linkInfo.replace("order",dashboardAdress))
-    classesButton.setAttribute("href",linkInfo.replace("order",classesAdress))
+    menuButton?.setAttribute("href",linkInfo.replace("order",menuAdress))
+    dashboardButton?.setAttribute("href",linkInfo.replace("order",dashboardAdress))
+    classesButton?.setAttribute("href",linkInfo.replace("order",classesAdress))
 
     prompt.classList.add("active");
 }
