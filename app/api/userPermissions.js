@@ -17,6 +17,9 @@ export async function getPermissions(userLogin) {
     const permissions = (await pool.query("SELECT * FROM user_type WHERE id = ?",[userInfo.user_type]))[0][0];
 
     permissionsCache.set(userLogin,permissions);
-
+    setTimeout(function(){
+        permissionsCache.delete(userLogin);
+    },30*60*1000) //clear after 30 minutes
+    
     return permissions;
 }   

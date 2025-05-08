@@ -134,11 +134,10 @@ export async function pupilChangePrivilege(req,res,next) {
         
             await pool.query(updateStudentPrivilege,[data.privilege,data.id])
             
-            let date = new Date(); // clear orders that are older than today to reset users_privilegeId field in order table
-            await pool.query("DELETE FROM \`order\` WHERE user_id = ? AND _day > ? AND _month >= ? AND _year >= ?;",[data.id,date.getDate(),date.getMonth(),date.getFullYear()]);
+            let date = new Date(); // change orders info that the pupil is now privileged
+            await pool.query("UPDATE \`order\` SET user_privilegeId = ? WHERE user_id = ? AND _day > ? AND _month >= ? AND _year >= ?;",[data.privilege,data.id,date.getDate(),date.getMonth(),date.getFullYear()]);
         }
     }
-
     
     res.status(code).send(message);
 

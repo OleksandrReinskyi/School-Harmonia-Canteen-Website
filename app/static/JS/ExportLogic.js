@@ -32,7 +32,7 @@ export class Range{
 
         this.tableControls.addEventListener("change",this.handleChange.bind(this))
         this.tableControls.addEventListener("click",this.handleClick.bind(this))
-        
+
 
         this.tables = [];
         this.renderPrivilegesTable();
@@ -187,7 +187,6 @@ export class Range{
         if(!response.ok){
             throw formatErrors(response)
         }else{
-            //?????
             return await response.json()
         }
     }
@@ -264,7 +263,12 @@ export class Range{
                 let generalPrice = 0;
                 let generalOrders = 0;
                 for(let order of pupil.orders){
-                    let price = order.privilege && this.showPrice ? privileges[index][order.privilege] : false;
+                    let price = false;
+                    if(this.showPrice && order.orderedInfo){
+                        price = Number(privileges[index][order.privilege]);
+                        generalPrice+=price;
+                    }
+
 
                     let orderDayColor = currentPrivileges.find(elem => elem.id == order.privilege)?.color;
                     
@@ -274,9 +278,9 @@ export class Range{
                         price: price 
                     }
                     row.push(rowValue);
-                    generalPrice+=price;
+                   
                     index++;
-                    generalOrders += order.orderedInfo
+                    generalOrders += Number(order.orderedInfo)
                 }
 
                 if(this.showPrice){
@@ -332,7 +336,7 @@ export class Range{
                         
                         dataForTables[tableIndex][rowIndex].push(Helpers.createCell(String(classData[rowIndex][1].value),classData[rowIndex][1].color,true))
                     }
-                    let isCellImportant = cellIndexInNewTable==0||cellIndexInNewTable==1 ||cellIndexInNewTable == (classData[rowIndex].length-1) || cellIndex == (classData[rowIndex].length-2); 
+                    let isCellImportant = cellIndexInNewTable==0||cellIndexInNewTable==1 ||cellIndexInNewTable == (classData[rowIndex].length-1) || (cellIndex == (classData[rowIndex].length-2) && this.showPrice); 
 
                     dataForTables[tableIndex][rowIndex].push(Helpers.createCell(String(classData[rowIndex][cellIndex].value),classData[rowIndex][cellIndex].color,isCellImportant))
                     

@@ -29,5 +29,8 @@ async function login(event){
 
 setUpErrorHandling(window)
 
-form.addEventListener("submit",login)
+form.addEventListener("submit",(event)=>{
+    inputPassword.setAttribute("type","password")
+    login(event)
+})
 

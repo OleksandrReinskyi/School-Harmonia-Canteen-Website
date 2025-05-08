@@ -83,7 +83,7 @@ export async function updateMenuInfo(req,res){
     }else{
 
         await pool.query(updateMenu,[_name,menuId])
-        message.message = successMessage.message;
+        message.menuId = menuId;
     }
 
     res.status(successMessage.code).send(JSON.stringify(message))

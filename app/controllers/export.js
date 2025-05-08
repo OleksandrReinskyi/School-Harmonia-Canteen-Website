@@ -72,7 +72,7 @@ export async function exportData(req,res,next) {
             if(price){
                 if(!privileges[index]){ //dont want to run cycle twice, so to get snapshots of prices use the same function
                     let snapshots = (await pool.query(snapshotsQuery,[buffer.getUTCDate(),buffer.getUTCMonth(),buffer.getUTCFullYear()]))[0][0];
-                    if(snapshots) privileges[index] = snapshots.prices;
+                    if(snapshots) privileges[index] = JSON.parse(snapshots.prices);
                     else{
                         let obj = {};
                         for(let priv of currentPrivileges){

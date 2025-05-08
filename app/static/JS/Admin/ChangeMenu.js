@@ -187,9 +187,11 @@ class MenuData{
     async sendAllRequests(){ 
         if(this.info.price != this.info.ingridientsPrice && this.info.ingridientsPrice) throw formatSciptWarning(menuPriceError.message + `\n Потрібна ціна: ${this.info.price}`);
 
-        let menuId = await Helpers.sendMenuRequest(this.info) || this.info.id; //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
+        this.info.id =  await Helpers.sendMenuRequest(this.info); //menuId has the value of menuId in server response if there was no menu on this date (so it was created on server) or the value of current menuId 
+
         let currentFormatted = Helpers.normalizeData(this.currentIngridients)
-        await Helpers.sendIngridientRequest(currentFormatted,this.info.date,menuId,"POST", "/menu/ingridientsUpdate");
+        await Helpers.sendIngridientRequest(currentFormatted,this.info.date,this.info.id,"POST", "/menu/ingridientsUpdate");
+        
     }
 
 
