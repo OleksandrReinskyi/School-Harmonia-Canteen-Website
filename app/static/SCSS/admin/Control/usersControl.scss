@@ -8,7 +8,15 @@ main{
     }
 
 
-
+    #disk__info{
+        @extend %normalForm;
+        margin-bottom: 0;
+        a{
+            display: inline-block;
+            @include normalButton($bodyBg,$blocksBg,$blocksBg,$textColor);
+            width: 100%;
+        }
+    }
     #teacher__forms{
         @extend %normalForm;
 

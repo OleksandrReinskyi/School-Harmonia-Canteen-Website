@@ -75,3 +75,14 @@ export function checkAccessWrapper(accessName){
         checkAccess(req,res,next,accessName);
     }
 }
+
+
+/**Enable search engines only on login page */
+export function enableRobots(req,res,next){
+    if(req.originalUrl=="/login"){
+        res.locals.allowRobots = true;
+    }else{
+        res.locals.allowRobots = false;
+    }
+    next()
+}

@@ -1,12 +1,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+
+    <meta name="description" content="garmfood - сайт Рівненського ліцею 'Гармонія', що використовується для ведення обліку даних щодо замовлень в сфері шкільного харчування.">
+    <meta name="keywords" content="garmfood, рівненський ліцей, РЛ, Гармонія, Гармонійна Їдальня">
+
     <link rel="icon" href="/imgs/siteLogo.png" type="image/x-icon">
-    <title><%= title || "Гармонія Food" %></title>
+    <title><%= title || "Гармонійна Їдальня" %></title>
     <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
     <% if (stylesheets) { %>
         <% stylesheets.forEach(function(sheet) { %>
             <link rel="stylesheet" href="<%= sheet %>">
         <% }) %>
     <% } %>
+
+    <% if(allowRobots){%>
+        <meta name="robots" content="index, nofollow">
+    <% }else{%>
+        <meta name="robots" content="noindex, nofollow">
+    <%}%>
 </head>

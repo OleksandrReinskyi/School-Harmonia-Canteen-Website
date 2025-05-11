@@ -7,7 +7,7 @@ import dotenv from "dotenv"
 
 import connectServer from "./app/api/connectServer.js";
 
-import { errorLogger, redirectMiddleware } from "./app/middlewares/middlewares.js";
+import { enableRobots, errorLogger, redirectMiddleware } from "./app/middlewares/middlewares.js";
 
 import loginRouter from "./app/routers/login.js";
 import homeRouter from "./app/routers/home.js"
@@ -30,6 +30,7 @@ const app = express();
 connectServer(app);
 
 app.use(redirectMiddleware)
+app.use(enableRobots)
 
 
 app.use("/login",loginRouter)
@@ -60,4 +61,6 @@ app.use("/profile",profileRouter)
 
 app.use("/export",exportRouter)
 
+
 app.use(errorLogger)
+

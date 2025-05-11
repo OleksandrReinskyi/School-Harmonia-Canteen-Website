@@ -1,6 +1,6 @@
-import { exportQuery, getPrivilegedInfo, singleClassQuery, snapshotsQuery } from "../models/sqlqueries.js";
+import { exportQuery, getPrivilegedInfo, singleClassQuery, singlePupilQuery, snapshotsQuery } from "../models/sqlqueries.js";
 import pool from "../api/connectDB.js"
-import { formatClassesByParallel, formatData } from "../helpers/Helpers.js";
+import { formatClassesByParallel } from "../helpers/Helpers.js";
 import { idOfNotPrivileged } from "../helpers/data.js";
 
 export async function getView(req,res){
@@ -11,11 +11,17 @@ export async function getView(req,res){
         data.classes = formatClassesByParallel(allClasses);
         res.render("Admin/Export.ejs",{data:JSON.stringify(data)})
         return;
-    }else if(res.locals.info.access["canExport"]){
+    }else if(res.locals.info.access["canExportForClass"]){
         data.class_tutor = res.locals.info.class_tutor;
         res.render("Teacher/Export.ejs",{data:JSON.stringify(data)})
         return;
+    }else if(res.locals.info.access["canExportForSelf"]){
+        let id = res.locals.info.id;
+        data.class = (await pool.query("SELECT * FROM pupil WHERE id = ?",[id]))[0][0].class
+        res.render("Pupil/Export.ejs",{data:JSON.stringify(data)})
+        return;
     }
+    
 
 }
 
@@ -44,13 +50,23 @@ export async function exportData(req,res,next) {
     let exportObj = {};
     let headers = [];
 
+    if(res.locals.info.access["canExportForClass"]){ // eliminate the possibility of input change from teacher
+        classes = [res.locals.info.class_tutor]
+    }
+
     for await(let cls of classes){
         let buffer = new Date(startDate.toUTCString());
         let classObj={};
         let classInfo = (await pool.query("SELECT * FROM class WHERE id=?",[cls]))[0][0];
 
         
-        let pupils = (await pool.query(singleClassQuery,[cls]))[0]
+        let pupils; 
+
+        if(res.locals.info.access["canExportForSelf"]){ //select only one pupil from database 
+            pupils = (await pool.query(singlePupilQuery,[res.locals.info.id]))[0]
+        }else{
+            pupils = (await pool.query(singleClassQuery,[cls]))[0]
+        }
     
         // Get pupils and sort out according to the request
         for(let i of pupils){ 

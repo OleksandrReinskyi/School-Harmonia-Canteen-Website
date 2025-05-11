@@ -1,6 +1,5 @@
 import path  from "path";
 import fs from "fs";
-import schedule from "node-schedule"
 import {exec} from "child_process"
 import pool from "../../api/connectDB.js"
 import os from "os"
@@ -58,7 +57,7 @@ export async function clearDatabase(){
 
 export async function backupDBOnce(res){
     let timestamp = Date.now()
-    let filePath = path.join(backupsPath,`backup_${timestamp}.sql.gz`);
+    let filePath = "\""+path.join(backupsPath,`backup_${timestamp}.sql.gz`)+"\"";
 
     let dumpDatabase;
 

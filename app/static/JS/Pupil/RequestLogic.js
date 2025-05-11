@@ -6,7 +6,7 @@ const orderStatus =  document.getElementById("order__status");
 const orderSubmit = document.getElementById("order__submit");
 
 let orderedStatusMessage = "Замовлено!";
-let orderedSubmitMessage = `<span class="item__standOut">Відмінити</span> замовлення`
+let orderedSubmitMessage = `<span class="item__standOut">Скасувати</span> замовлення`
 let notOrderedSubmitMessage = "Замовити"
 let notOrderedMessage = `<span class="item__standOut">НЕ</span> замовлено!`;
 

@@ -13,7 +13,7 @@ import { backupError, successMessage } from "../../helpers/ErrorMessages.js";
  */
 
 export function retrieveBackup(req,res,next){
-    let fileName = path.join(backupsPath,req.body.filename);
+    let fileName = "\""+path.join(backupsPath,req.body.filename)+"\"";
     
     let retrieveDatabase = `gzip -d -c -k ${fileName} | mysql --defaults-extra-file="${process.env.DB_INIFILEPATH}" ${process.env.DB_DATABASE}`;
 

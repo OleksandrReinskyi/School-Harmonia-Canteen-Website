@@ -2,25 +2,25 @@
 /*----------Header variables-------------*/
 /*---------Main variables------------------*/
 /*--------Elements------------*/
-main #privilege__forms .table__footer .table__row .table__cell button, main #class__forms .table__footer .table__row .table__cell button, main #shift__forms .table__footer .table__row .table__cell button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button, main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+main #disk__info a, main #privilege__forms .table__footer .table__row .table__cell button, main #class__forms .table__footer .table__row .table__cell button, main #shift__forms .table__footer .table__row .table__cell button, main #disk__info .form__block .form__button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button, main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #disk__info .form__block.file-input__block .file__label, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   transition: all 0.5s ease;
   padding: 0.5rem 0.5rem;
   text-align: center;
   cursor: pointer;
 }
 
-main #privilege__forms .cell__name > input, main #class__forms .cell__name > input, main #shift__forms .cell__name > input, main #privilege__forms .cell__price > input, main #class__forms .cell__shiftid input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+main #privilege__forms .cell__name > input, main #class__forms .cell__name > input, main #shift__forms .cell__name > input, main #privilege__forms .cell__price > input, main #class__forms .cell__shiftid input, main #disk__info .form__block .form__input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
   padding: 0.7rem 0.5rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
 }
 
-main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+main #disk__info .form__block .form__input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
   color: #fff;
   background-color: #003459;
   border: 2px solid #00a8e8;
 }
-main #teacher__forms .form__block .form__input:focus, main #pupil__forms .form__block .form__input:focus {
+main #disk__info .form__block .form__input:focus, main #teacher__forms .form__block .form__input:focus, main #pupil__forms .form__block .form__input:focus {
   border-color: #fff;
 }
 
@@ -30,39 +30,39 @@ main #privilege__forms .cell__name > input, main #class__forms .cell__name > inp
   border: 2px solid #00a8e8;
 }
 
-main #teacher__forms .form__block.file-input__block, main #pupil__forms .form__block.file-input__block {
+main #disk__info .form__block.file-input__block, main #teacher__forms .form__block.file-input__block, main #pupil__forms .form__block.file-input__block {
   flex-wrap: wrap;
   width: 50%;
 }
-main #teacher__forms .form__block.file-input__block > *:not(:last-child), main #pupil__forms .form__block.file-input__block > *:not(:last-child) {
+main #disk__info .form__block.file-input__block > *:not(:last-child), main #teacher__forms .form__block.file-input__block > *:not(:last-child), main #pupil__forms .form__block.file-input__block > *:not(:last-child) {
   margin-bottom: 0.3rem;
 }
-main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+main #disk__info .form__block.file-input__block .file__label, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   flex-grow: 1;
 }
-main #teacher__forms .form__block.file-input__block .form__button, main #pupil__forms .form__block.file-input__block .form__button, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+main #disk__info .form__block.file-input__block .form__button, main #teacher__forms .form__block.file-input__block .form__button, main #pupil__forms .form__block.file-input__block .form__button, main #disk__info .form__block.file-input__block .file__label, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   flex-grow: 1;
   width: 100%;
 }
-main #teacher__forms .form__block.file-input__block .file__container .file__input, main #pupil__forms .form__block.file-input__block .file__container .file__input {
+main #disk__info .form__block.file-input__block .file__container .file__input, main #teacher__forms .form__block.file-input__block .file__container .file__input, main #pupil__forms .form__block.file-input__block .file__container .file__input {
   display: none;
 }
-main #teacher__forms .form__block.file-input__block .file__container .input__filename, main #pupil__forms .form__block.file-input__block .file__container .input__filename {
+main #disk__info .form__block.file-input__block .file__container .input__filename, main #teacher__forms .form__block.file-input__block .file__container .input__filename, main #pupil__forms .form__block.file-input__block .file__container .input__filename {
   font-size: 1.1rem;
 }
 
-main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
+main #disk__info .form__block.file-input__block .file__label, main #teacher__forms .form__block.file-input__block .file__label, main #pupil__forms .form__block.file-input__block .file__label {
   background-color: #007f5f;
   border: 1.5px solid #00b894;
 }
 
-main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #teacher__forms .form__block.file-input__block .file__label.label__delete, main #pupil__forms .form__block.file-input__block .file__label.label__delete {
+main #privilege__forms .cell__button button, main #class__forms .cell__button button, main #shift__forms .cell__button button, main #disk__info .form__block.file-input__block .file__label.label__delete, main #teacher__forms .form__block.file-input__block .file__label.label__delete, main #pupil__forms .form__block.file-input__block .file__label.label__delete {
   background-color: #9b2226;
   border: 1.5px solid #e63946;
 }
 
 /*--------Minor elements--------*/
-main #privilege__forms .form__title, main #class__forms .form__title, main #shift__forms .form__title, main #teacher__forms .form__title, main #pupil__forms .form__title {
+main #privilege__forms .form__title, main #class__forms .form__title, main #shift__forms .form__title, main #disk__info .form__title, main #teacher__forms .form__title, main #pupil__forms .form__title {
   font-size: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -71,21 +71,21 @@ main #privilege__forms .form__title, main #class__forms .form__title, main #shif
 }
 
 /*--------Blocks-----------*/
-main #teacher__forms, main #pupil__forms {
+main #disk__info, main #teacher__forms, main #pupil__forms {
   height: auto;
   width: 90%;
   margin: 2rem auto;
   padding: 2.5rem 1.5rem;
 }
 @media screen and (max-width: 767px) {
-  main #teacher__forms, main #pupil__forms {
+  main #disk__info, main #teacher__forms, main #pupil__forms {
     width: 100%;
     padding-left: 0.7rem;
     padding-right: 0.7rem;
   }
 }
 
-main #teacher__forms, main #pupil__forms {
+main #disk__info, main #teacher__forms, main #pupil__forms {
   background-color: #003459;
   border: 2px #00a8e8 solid;
   display: flex;
@@ -93,22 +93,22 @@ main #teacher__forms, main #pupil__forms {
   align-items: center;
   justify-content: center;
 }
-main #teacher__forms > *:not(:last-child), main #pupil__forms > *:not(:last-child) {
+main #disk__info > *:not(:last-child), main #teacher__forms > *:not(:last-child), main #pupil__forms > *:not(:last-child) {
   margin: 0px 0px 1.5rem 0px;
 }
-main #teacher__forms .form__block, main #pupil__forms .form__block {
+main #disk__info .form__block, main #teacher__forms .form__block, main #pupil__forms .form__block {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
 }
-main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
+main #disk__info .form__block .form__label, main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
   max-width: 100%;
   align-self: flex-start;
   margin-bottom: 0.5rem;
   font-size: 1.2rem;
 }
-main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
+main #disk__info .form__block .form__button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
   width: 100%;
   border: 1.5px solid #00a8e8;
   background-color: #fff;
@@ -116,19 +116,19 @@ main #teacher__forms .form__block .form__button, main #pupil__forms .form__block
   font-size: 1.2rem;
 }
 @media (hover: hover) {
-  main #teacher__forms .form__block .form__button:hover, main #pupil__forms .form__block .form__button:hover {
+  main #disk__info .form__block .form__button:hover, main #teacher__forms .form__block .form__button:hover, main #pupil__forms .form__block .form__button:hover {
     background-color: #003459;
     color: #fff;
   }
 }
-main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
+main #disk__info .form__block .form__input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input {
   height: 100%;
   width: 100%;
 }
-main #teacher__forms .form__block .form__password, main #pupil__forms .form__block .form__password {
+main #disk__info .form__block .form__password, main #teacher__forms .form__block .form__password, main #pupil__forms .form__block .form__password {
   width: 100%;
 }
-main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
+main #disk__info .form__block .password__container, main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
   height: 100%;
   min-width: 100%;
   position: relative;
@@ -137,7 +137,7 @@ main #teacher__forms .form__block .password__container, main #pupil__forms .form
   justify-content: flex-end;
   align-items: center;
 }
-main #teacher__forms .form__block .password__container .form__show-password, main #pupil__forms .form__block .password__container .form__show-password {
+main #disk__info .form__block .password__container .form__show-password, main #teacher__forms .form__block .password__container .form__show-password, main #pupil__forms .form__block .password__container .form__show-password {
   position: absolute;
   background-color: #003459;
   display: flex;
@@ -149,21 +149,21 @@ main #teacher__forms .form__block .password__container .form__show-password, mai
   cursor: pointer;
 }
 @media screen and (max-width: 767px) {
-  main #teacher__forms, main #pupil__forms {
+  main #disk__info, main #teacher__forms, main #pupil__forms {
     border-left: none;
     border-right: none;
   }
-  main #teacher__forms .form__block, main #pupil__forms .form__block {
+  main #disk__info .form__block, main #teacher__forms .form__block, main #pupil__forms .form__block {
     min-width: 80%;
   }
-  main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
+  main #disk__info .form__block .form__label, main #teacher__forms .form__block .form__label, main #pupil__forms .form__block .form__label {
     margin-bottom: 0.5rem;
     align-self: flex-start;
   }
-  main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input, main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
+  main #disk__info .form__block .form__input, main #teacher__forms .form__block .form__input, main #pupil__forms .form__block .form__input, main #disk__info .form__block .password__container, main #teacher__forms .form__block .password__container, main #pupil__forms .form__block .password__container {
     width: 100%;
   }
-  main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
+  main #disk__info .form__block .form__button, main #teacher__forms .form__block .form__button, main #pupil__forms .form__block .form__button {
     width: 100%;
   }
 }
@@ -282,6 +282,23 @@ main {
 }
 main > * {
   width: 100%;
+}
+main #disk__info {
+  margin-bottom: 0;
+}
+main #disk__info a {
+  display: inline-block;
+  border: 1.5px solid #00a8e8;
+  background-color: #fff;
+  color: #003459;
+  font-size: 1.2rem;
+  width: 100%;
+}
+@media (hover: hover) {
+  main #disk__info a:hover {
+    background-color: #003459;
+    color: #fff;
+  }
 }
 main #pupil__forms #pupil__privilege .form__input {
   margin-bottom: 1rem;

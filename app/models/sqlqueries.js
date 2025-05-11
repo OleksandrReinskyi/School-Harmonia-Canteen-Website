@@ -1,7 +1,7 @@
 import { idOfNotPrivileged } from "../helpers/data.js";
 
 export let singleClassQuery = `SELECT id,_name,class,privileged FROM pupil WHERE class=?`
-
+export let singlePupilQuery = "SELECT id,_name,class,privileged FROM pupil WHERE id=?"
 
 export let exportQuery = `SELECT ppl.id,ord.user_privilegeId,
             CASE 

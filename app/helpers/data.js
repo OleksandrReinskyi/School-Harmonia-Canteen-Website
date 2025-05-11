@@ -4,7 +4,7 @@ export const SQLTables = { // must have the same values as SQL tables
     admin:3
 }
 
-export let backupsPath = "db";  //folder where backups of database are stored
+export let backupsPath = process.env.DB_BACKUPPATH;  //folder where backups of database are stored
 
 export let transliterationObj = {
     "А": "A", "Б": "B", "В": "V", "Г": "H", "Ґ": "G", "Д": "D", "Е": "E", "Є": "Ye", 
@@ -30,8 +30,9 @@ export const SQLaccessTypes = {
     users:"canControlUsers",
     db:"canControlDB",
     menu:"canControlMenu",
-    export: "canExport",
-    exportAll: "canExportForAll",
+    exportForSelf: "canExportForSelf",
+    exportForClass:"canExportForClass",
+    exportForAll: "canExportForAll",
     changePasswordClass:"canChangePasswordForClass"
 }
 

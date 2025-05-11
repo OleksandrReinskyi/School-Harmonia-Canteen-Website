@@ -27,7 +27,8 @@ CREATE TABLE user_type(
     canControlUsers BOOLEAN NOT NULL DEFAULT FALSE,
     canControlDB BOOLEAN NOT NULL DEFAULT FALSE,
     canControlMenu BOOLEAN NOT NULL DEFAULT FALSE,
-    canExport BOOLEAN NOT NULL DEFAULT FALSE,
+    canExportForSelf BOOLEAN NOT NULL DEFAULT FALSE,
+    canExportForClass BOOLEAN NOT NULL DEFAULT FALSE,
     canExportForAll BOOLEAN NOT NULL DEFAULT FALSE,
     canChangePasswordForClass BOOLEAN NOT NULL DEFAULT FALSE
 );
@@ -166,9 +167,9 @@ INSERT INTO class VALUES(26,"11-Б",3);
 INSERT INTO class VALUES(27,"11-В",2);
 
 
-INSERT INTO user_type(id,_name,canOrderForSelf) VALUES(1,"pupil",true);
-INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,true,false,true);
-INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,true,true,false);
+INSERT INTO user_type(id,_name,canOrderForSelf,canExportForSelf) VALUES(1,"pupil",true,true);
+INSERT INTO user_type VALUES(2,"teacher",false,true,false,false,false,false,false,false,true,false,true);
+INSERT INTO user_type VALUES(3,"superAdmin",false,true,true,true,true,true,true,false,false,true,false);
 
 INSERT INTO privilege VALUES(1,"ст.10","#F3E447",10);
 INSERT INTO privilege VALUES(2,"ВПО ","#F78688",0);
@@ -177,3 +178,6 @@ INSERT INTO privilege VALUES(4,"Малозабезпечені діти","#EA9A4
 INSERT INTO privilege VALUES(5,"Без пільги","#ffffff",65);
 
 INSERT INTO admin VALUES(28,"admin","admin","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi",3);
+
+INSERT INTO pupil VALUES(1,"alex","alex","$2b$10$BVFOHn4Yme0Nogwebtd6eeG9ncum4PNKbn1TiJeufQ8Cfn8jqrQGi",1,5,1);
+

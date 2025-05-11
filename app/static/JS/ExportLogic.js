@@ -13,7 +13,7 @@ let {Document,Table,Paragraph, TextRun,TableRow,TableCell, AlignmentType, Vertic
 
 export class Range{
 
-    constructor(tablesBody,tablesControls,classes,privileges){
+    constructor(tablesBody,tablesControls,classes,privileges,isPupil){
         this.startDate = null;
         this.endDate = null;
         this.classes = classes;
@@ -21,6 +21,8 @@ export class Range{
         this.showPrice = null;
         this.showNormal = null;
         this.showPrivileged = null;
+
+        this.isPupil = isPupil;
         
         this.tablesBody = tablesBody;
         this.tableControls = tablesControls;
@@ -43,26 +45,7 @@ export class Range{
     renderControls(){
         let controls = ``;
 
-        let otherControls = `
-        <div class="form__block">
-            <div class="form__subBlock">
-                <input type="checkbox" id="price-checkbox" data-type="price"> 
-                <label for="price-checkbox" class="form__label"> Відобразити ціну</label>
-            </div>
-            <div class="form__subBlock">
-                <input type="checkbox" id="normal-checkbox" data-type="normal"> 
-                <label for="normal-checkbox" class="form__label"> Відобразити не пільговиків</label>
-            </div>
-            <div class="form__subBlock">
-                <input type="checkbox" id="privileged-checkbox" data-type="privileged"> 
-                <label for="privileged-checkbox" class="form__label"> Відобразити пільговиків</label>
-            </div>
-            <div class="form__subBlock">
-                <button class="form__button" data-type="showInfo">Показати</button>
-            </div>
-        </div>
-        `
-
+        let otherControls="";
         let dateControls = `
         <div class="form__block" id="date-controls">
             <div class="form__subBlock">
@@ -73,11 +56,36 @@ export class Range{
                 <label for="end-date" class="form__label">Кінець: </label>
                 <input type="date" class="form__input" id="end-date" data-type="date">
             </div>
-
-        </div>
-
         
-        `
+    `
+
+        let showButton = `
+                <div class="form__subBlock">
+                    <button class="form__button" data-type="showInfo">Показати</button>
+                </div>`
+
+        if(!this.isPupil){
+            otherControls=`
+            <div class="form__block">
+                <div class="form__subBlock">
+                    <input type="checkbox" id="price-checkbox" data-type="price"> 
+                    <label for="price-checkbox" class="form__label"> Відобразити ціну</label>
+                </div>
+                <div class="form__subBlock">
+                    <input type="checkbox" id="normal-checkbox" data-type="normal"> 
+                    <label for="normal-checkbox" class="form__label"> Відобразити не пільговиків</label>
+                </div>
+                <div class="form__subBlock">
+                    <input type="checkbox" id="privileged-checkbox" data-type="privileged"> 
+                    <label for="privileged-checkbox" class="form__label"> Відобразити пільговиків</label>
+                </div>
+                ${showButton}
+            </div>`
+        }else{
+           dateControls+=showButton 
+        }
+
+        dateControls+="</div>"
 
         let fileTypeControls = `
         <div class="form__block">
@@ -306,7 +314,7 @@ export class Range{
 
     
     exportInWord(){
-        let maxColumns = 37;
+        let maxColumns = 31;
         let dataForDocuments = [];
 
         for(let cls in this.tableRows){
@@ -428,8 +436,6 @@ export class Range{
 }
 
 
-
-
 export class adminRange{
     constructor(range,classes){
         this.range = range,
@@ -494,6 +500,15 @@ export class adminRange{
         this.range.tableControls.querySelectorAll(`[data-type="chooseClass"]`).forEach(elem=>{
             this.chooseClass(elem);
         })
+    }
+}
+
+export class pupilRange{
+    constructor(range){
+        this.range = range;
+        this.range.showPrice = true;
+        this.range.showPrivileged = true;
+        this.range.showNormal = true;
     }
 }
 

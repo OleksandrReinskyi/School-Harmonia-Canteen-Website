@@ -1,0 +1,44 @@
+
+
+
+[11.05.2025, 21:25:44] - BACKUP E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746987944111.sql.gz 
+Result:  
+Error: ���������: No such file or directory
+�������\Side: No such file or directory
+quests\RISE\Project\RISE\db\backup_1746987944111.sql.gz: No such file or directory
+gzip: gzip: gzip: -- Warning: column statistics not supported by the server.
+mysqldump: Got errno 22 on write
+Command failed: mysqldump --defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini" --skip-comments --single-transaction --quick  rggarm01_canteen | gzip > E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746987944111.sql.gz
+���������: No such file or directory
+�������\Side: No such file or directory
+quests\RISE\Project\RISE\db\backup_1746987944111.sql.gz: No such file or directory
+gzip: gzip: gzip: -- Warning: column statistics not supported by the server.
+mysqldump: Got errno 22 on write
+
+
+
+[11.05.2025, 21:26:29] - BACKUP E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746987989279.sql.gz 
+Result:  
+Error: ���������: No such file or directory
+�������\Side: No such file or directory
+quests\RISE\Project\RISE\db\backup_1746987989279.sql.gz: No such file or directory
+gzip: gzip: gzip: -- Warning: column statistics not supported by the server.
+mysqldump: Got errno 22 on write
+Command failed: mysqldump --defaults-extra-file="C:\\ProgramData\\MySQL\\MySQL Server 8.0\\my.ini" --skip-comments --single-transaction --quick  rggarm01_canteen | gzip > E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746987989279.sql.gz
+���������: No such file or directory
+�������\Side: No such file or directory
+quests\RISE\Project\RISE\db\backup_1746987989279.sql.gz: No such file or directory
+gzip: gzip: gzip: -- Warning: column statistics not supported by the server.
+mysqldump: Got errno 22 on write
+
+
+
+[11.05.2025, 21:27:39] - BACKUP "E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746988059172.sql.gz" 
+Result:  
+Error: -- Warning: column statistics not supported by the server.
+
+
+
+[11.05.2025, 21:28:34] - RESTORE "E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\RISE\db\backup_1746988059172.sql.gz" 
+Result:  
+Error: 
