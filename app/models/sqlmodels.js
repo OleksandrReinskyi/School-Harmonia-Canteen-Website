@@ -121,7 +121,14 @@ export async function generateHashedPassword(password){
 select price that was snapshotted at the date of menu (for past menus) or the current price (for future menus)
 */ 
 export async function getMenuPrice(day,month,year){
-    return (await pool.query(snapshotsQuery,[day,month,year]))[0][0]?.prices[idOfNotPrivileged] || (await pool.query(`SELECT price FROM privilege WHERE id = ?`,[idOfNotPrivileged]))[0][0].price ;
+    let snapshottedPrice = (await pool.query(snapshotsQuery,[day,month,year]))[0][0]?.prices;
+    
+    if(snapshottedPrice){
+        return JSON.parse(snapshottedPrice)[idOfNotPrivileged]
+    }else{
+        let val =  (await pool.query(`SELECT price FROM privilege WHERE id = ?`,[idOfNotPrivileged]))[0][0].price
+        return val;
+    }
 }
 
 export async function getPrivilegeSnapshot(day,month,year){
@@ -134,7 +141,7 @@ export async function getPrivilegeSnapshot(day,month,year){
         }
 
     }else{
-        data = snapshot;
+        data = JSON.parse(snapshot);
     }
     return data;
 }

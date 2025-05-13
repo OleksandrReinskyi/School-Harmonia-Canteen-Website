@@ -1,0 +1,78 @@
+
+
+
+ 0: Tue May 13 2025 19:42 
+ METHOD: POST, URL: http://localhost:3000/login  
+ Error: connect ECONNREFUSED 127.0.0.1:3306
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at checkPasswordByLogin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:20:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/login.js:34:17)
+
+
+ 1: Tue May 13 2025 19:43 
+ METHOD: POST, URL: http://localhost:3000/login  
+ Error: connect ECONNREFUSED 127.0.0.1:3306
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at checkPasswordByLogin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:20:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/login.js:34:17)
+
+
+ 2: Tue May 13 2025 19:43 
+ METHOD: POST, URL: http://localhost:3000/login  
+ Error: connect ECONNREFUSED 127.0.0.1:3306
+    at PromisePool.query (E:\Рейнський Олександр Юрійович\Side quests\RISE\Project\rise\node_modules\mysql2\lib\promise\pool.js:36:22)
+    at checkPasswordByLogin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:20:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async login (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/login.js:34:17)
+
+
+ 0: Tue May 13 2025 20:12 
+ METHOD: GET, URL: http://localhost:3000/order?day=5&month=4&year=2025&class=1  
+ SyntaxError: "undefined" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getMenuPrice (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:124:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getViewTeacherAdmin (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/services/order.js:76:34)
+    at async getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/order.js:36:9)
+
+
+ 0: Tue May 13 2025 20:17 
+ METHOD: GET, URL: http://localhost:3000/order?day=12&month=4&year=2025  
+ SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getPrivilegeSnapshot (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:139:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getViewPupil (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/services/order.js:19:41)
+    at async getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/order.js:31:9)
+
+
+ 0: Tue May 13 2025 20:18 
+ METHOD: GET, URL: http://localhost:3000/order?day=12&month=4&year=2025  
+ SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getPrivilegeSnapshot (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:139:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getViewPupil (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/services/order.js:19:41)
+    at async getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/order.js:31:9)
+
+
+ 1: Tue May 13 2025 20:18 
+ METHOD: GET, URL: http://localhost:3000/order?day=12&month=4&year=2025  
+ SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getPrivilegeSnapshot (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:139:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getViewPupil (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/services/order.js:19:41)
+    at async getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/order.js:31:9)
+
+
+ 0: Tue May 13 2025 20:18 
+ METHOD: GET, URL: http://localhost:3000/order?day=12&month=4&year=2025  
+ SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getPrivilegeSnapshot (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/models/sqlmodels.js:141:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async getViewPupil (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/services/order.js:19:41)
+    at async getView (file:///E:/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%AE%D1%80%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87/Side%20quests/RISE/Project/rise/app/controllers/order.js:31:9)
